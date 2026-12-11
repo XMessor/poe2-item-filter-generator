@@ -81,7 +81,10 @@ file = "overrides.csv"
 file = "not_in_game.csv"
 
 [output]
-version = "v1.0"                # filter version in every file header
+# Release scheme (user 2026-12-12): v<PoE2 release>, updates within one game release get a
+# letter suffix (v1.0-a, v1.0-b, ...). The file names keep the game release (v1.0_*), so a
+# player's filter selection survives an update.
+version = "v1.0-a"              # filter version in every file header = the GitHub release tag
 # Maintainer build output = the ready-made samples in the repo (user 2026-11-25). A build with
 # --profile and no --out writes into <profile>/filters instead, so a player never overwrites them.
 folder = "filter_samples"
