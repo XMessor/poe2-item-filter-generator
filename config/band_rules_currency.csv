@@ -8,7 +8,6 @@ Greater Orb of Augmentation,exact,*,14,crafting_magic,46,-,-,-,1b,1b,1b,1b,1b,1b
 Perfect Orb of Augmentation,exact,*,14,crafting_magic,72,-,-,-,-,-,2bi,2bi,2bi,2bi,
 Artificer's Shard,exact,*,14,crafting_forging,5,1,0,0,0,0,0,0,0,0,
 Artificer's Orb,exact,*,14,crafting_forging,5,2,2,1,1,1,1,1,1,1,
-Alchemy Shard,exact,*,14,crafting_rare,1,1,1,1,0,0,0,0,0,0,
 Orb of Alchemy,exact,*,14,crafting_rare,5,2,2,2,2,2,2,2,2,2,
 Chance Shard,exact,*,14,crafting_rare,1,1,1,1,0,0,0,0,0,0,
 Orb of Chance,exact,*,14,crafting_rare,12,2,2,2,2,2,2,2,2,2,
@@ -28,7 +27,7 @@ Divine Orb,exact,*,1,,35,-,-,5bi,5bi,5bi,5bi,5bi,5bi,5bi,
 Fracturing Orb,exact,*,1,,1,5bi,5bi,5bi,5bi,5bi,5bi,5bi,5bi,5bi,drop_level from RePoE is not a real limit
 Mirror of Kalandra,exact,*,1,,35,-,-,5bi,5bi,5bi,5bi,5bi,5bi,5bi,
 Hinekora's Lock,exact,*,1,,46,-,-,-,5i,5i,5i,5i,5i,5i,
-Starlit Ore,exact,*,1,,1,4i,4i,4i,4i,4i,4i,4i,4i,4i,
+Starlit Ore,contains,*,1,,1,4i,4i,4i,4i,4i,4i,4i,4i,4i,1.0: Venerable / Revered / Veridical / Warding Starlit Ore (user 2026-12-11)
 Exceptional Verisium,exact,*,4,,65,-,-,-,-,3,3,3,3,3,
 Verisium,exact,*,14,crafting_verisium,13,1,1,1,1,1,1,1,1,1,
 Alloy,contains,Stackable Currency,14,crafting_verisium,,2,2,2,2,2,2,2,2,2,drop_level varies per item

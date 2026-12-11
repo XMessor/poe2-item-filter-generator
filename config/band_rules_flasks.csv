@@ -16,6 +16,7 @@ Giant Mana Flask,exact,Mana Flasks,any,12,mana_flask,23,0,1,H,H,H,H,H,H,H,
 Colossal Mana Flask,exact,Mana Flasks,any,12,mana_flask,30,0,2,0,H,H,H,H,H,H,
 Gargantuan Mana Flask,exact,Mana Flasks,any,12,mana_flask,40,0,2,1,0,H,H,H,H,H,
 Transcendent Mana Flask,exact,Mana Flasks,any,12,mana_flask,50,0,2,1,1,H,H,H,H,H,
+Anemic Flask,exact,Mana Flasks,any,12,mana_flask,60,0,2,1,2,0,0,0,0,0,
 Ultimate Mana Flask,exact,Mana Flasks,any,12,mana_flask,60,0,2,1,2,0,0,0,0,0,
 *,class,Charms,rare,12,charm,5,1,1,1,1,1,1,1,1,1,rare only; uniques go to the Unique+ rule
 *,class,Charms,normal_magic,12,charm,5,H,H,H,H,H,H,H,H,H,hidden; still passes the salvage rule (quality)

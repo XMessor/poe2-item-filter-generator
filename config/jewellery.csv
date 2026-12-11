@@ -46,4 +46,5 @@ Twisted Amulet,Amulet,155 155 155 255,Grey,PrefixSuffixAllowed
 Lament Amulet,Amulet,155 155 155 255,Grey,PrefixSuffixAllowed
 Portent Amulet,Amulet,155 155 155 255,Grey,PrefixSuffixAllowed
 Absent Amulet,Amulet,155 155 155 255,Grey,PrefixSuffixAllowed
+Scarlet Pendant,Amulet,255 0 0 255,Red,1.0: skill mana costs converted to life costs (user 2026-12-11)
 *,Belt,155 155 155 255,Grey,class rule as in v0.5

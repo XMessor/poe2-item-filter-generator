@@ -10,7 +10,7 @@
 # from when --repoe-version is not given (user 2026-11-25: player commands stay the same across
 # updates); /update-poe2 sets it after the user approves a new version.
 [repoe]
-version = "0.5.5.9"
+version = "poe2db-2026-12-11"                           # poe2db snapshot (primary source since 1.0, user 2026-12-11)
 folder = ".infodump"
 file_pattern = "repoe_poe2_{version}_{file}.json"
 base_url = "https://repoe-fork.github.io/poe2/"
@@ -359,11 +359,11 @@ medium_quality = 7      # Q >= max(7, q+1) -> level 1; Q > q -> level 0 only whi
 
 # Equipment tiering (.docs/filtering_philosophy.md -> 5. Equipment progression in detail).
 [equipment]
-# The equipment classes of the earlier v0.5 prototype; other RePoE classes are left to
-# their own sections or the catch-all.
+# The equipment classes of the earlier v0.5 prototype, plus Daggers and Traps (new 1.0 bases,
+# user 2026-12-11); other classes are left to their own sections or the catch-all.
 classes = ["Bows", "Crossbows", "One Hand Maces", "Two Hand Maces", "Quarterstaves", "Spears",
            "One Hand Swords", "Two Hand Swords", "One Hand Axes", "Two Hand Axes",
-           "Sceptres", "Staves", "Wands", "Talismans",
+           "Sceptres", "Staves", "Wands", "Daggers", "Talismans", "Traps",
            "Foci", "Quivers", "Bucklers", "Crest Shields", "Targes", "Tower Shields",
            "Body Armours", "Boots", "Gloves", "Helmets"]
 family = "2"
