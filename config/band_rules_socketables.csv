@@ -33,19 +33,6 @@ Warding Rune of Reinforcement,exact,13,15,2,2,2,2,2,2,2,2,2,warding rune of
 Warding Rune of Salvaging,exact,13,30,-,2,2,2,2,2,2,2,2,warding rune of
 Warding Rune of Stability,exact,13,30,-,2,2,2,2,2,2,2,2,warding rune of
 Warding Rune of Symbiosis,exact,13,30,-,2,2,2,2,2,2,2,2,warding rune of
-Rune of Accumulation,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Acrobatics,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Confrontation,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Consistency,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Culmination,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Foundations,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Reach,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Renown,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Vital Flame,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of Vitality,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of the Blossom,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of the Hunt,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
-Rune of the Prism,exact,13,15,2,2,2,2,2,2,2,2,2,rune of
 Perfect Adept Rune,exact,13,65,-,-,-,-,3,3,3,3,3,perfect rune
 Perfect Body Rune,exact,13,65,-,-,-,-,3,3,3,3,3,perfect rune
 Perfect Charging Rune,exact,13,65,-,-,-,-,3,3,3,3,3,perfect rune
@@ -222,69 +209,6 @@ Katla's Gloom,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
 Kolr's Hunt,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
 Kurgal's Gaze,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
 Lady Hestra's Rune of Winter,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of A Worthy Foe,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Adonia's Ego,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Alkem Eira,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Amor Mandragora,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Ashrend,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Blackbraid,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Brain Rattler,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Bramblejack,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Briarpatch,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Briskwrap,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Bristleboar,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Brynhand's Mark,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Bushwhack,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Candlemaker,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Chernobog's Pillar,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Crown of Thorns,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Cursecarver,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Deathblow,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Deidbell,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Dionadair,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Duality,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Dunkelhalt,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Dusk Vigil,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Edyrn's Tusks,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Elevore,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Erian's Cobble,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Ezomyte Peak,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Facebreaker,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Foxshade,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Greymake,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Hoghunt,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Horns of Bynden,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Hrimnor's Hymn,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Ironbound,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Keeper of the Arc,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Kingsguard,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Legionstride,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Lifesprig,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Mj,contains,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Northpaw,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Oaksworn,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Obern's Bastion,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Olrovasara,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Quill Rain,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Rondel de Ezo,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Runeseeker's Call,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Serle's Grit,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Spiteful Floret,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Starkonja's Head,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Svalinn,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of The Blood Thorn,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of The Knight-errant,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of The Sentry,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of The Smiling Knight,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of The Unleashed,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of The Vile Knight,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Trampletoe,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Trenchtimbre,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Twisted Empyrean,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Tyranny's Grip,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Wanderlust,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Wings of Caelyn,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
-Legacy of Wulfsbane,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
 Medved's Tending,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
 Passion of Aldur,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65
 Quipolatl's Thesis,exact,13,65,-,-,-,-,4bi,4bi,4bi,4bi,4bi,named 65

@@ -54,10 +54,10 @@ def band_cells(levels, band_max, rule, bands, support_low_from):
         raise
 
 
-def lineage_rows(repoe_path, bands):
+def lineage_rows(repoe_path, structure_path, bands):
     """One level-4 row per Lineage support gem, sorted by name."""
     try:
-        by_class = load_names(repoe_path)
+        by_class = load_names(repoe_path, structure_path)
         names = by_class.get(LINEAGE_CLASS, {})
         all_names = set().union(*by_class.values())   # BaseType match spans every class
         rows = []
@@ -83,7 +83,7 @@ def build_rows(bands, args):
                 raise ValueError(f"{name}: {len(band_max)} maxima for {len(bands)} bands")
             for level, cells in band_cells(levels, band_max, rule, bands, args.support_low_from).items():
                 rows.append([name, "contains", str(family), str(level)] + cells + [""])
-        return rows + lineage_rows(args.repoe_base_items, bands)
+        return rows + lineage_rows(args.repoe_base_items, args.structure, bands)
     except Exception as error:
         print(f"\033[91mRow build failed: {error}\033[0m")
         raise

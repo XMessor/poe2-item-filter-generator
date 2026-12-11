@@ -29,6 +29,11 @@ catalog_pattern = "catalog_{version}.json"
 [overrides]
 file = "overrides.csv"
 
+# Bases RePoE marks `released` that are not in the game (user 2026-12-11): left out of the catalog
+# and the rule generators, so no section, tiering, simulation or diff sees them. Format: config/README.md.
+[not_in_game]
+file = "not_in_game.csv"
+
 [output]
 version = "v1.0"                # filter version in every file header
 # Maintainer build output = the ready-made samples in the repo (user 2026-11-25). A build with

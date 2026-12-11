@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 from engine.build import build_sections
-from engine.catalog import load_catalog
+from engine.catalog import excluded_bases, load_catalog
 from engine.logsetup import get_logger
 from engine.profile import load_config
 from engine.simulate import SampleItem, first_match
@@ -143,8 +143,9 @@ def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # the report uses non-ASCII text
         config_dir, structure = load_config(args.config)
-        old =load_catalog(args.project_root, structure["repoe"], args.old_version)
-        new = load_catalog(args.project_root, structure["repoe"], args.new_version)
+        excluded = excluded_bases(config_dir, structure)
+        old = load_catalog(args.project_root, structure["repoe"], args.old_version, excluded)
+        new = load_catalog(args.project_root, structure["repoe"], args.new_version, excluded)
         changes = compare(old, new)
         built, _skipped = build_sections(structure, config_dir, new, set(), "names")
         covered = coverage(changes["added"], built, structure["output"]["bands"])

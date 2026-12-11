@@ -128,6 +128,7 @@ A player profile (`--profile profiles/<name>`) holds only the files the player c
 |---|---|
 | `structure.toml` | Master structural config: RePoE path pattern, output filenames, 9 bands, section order, importance scale, `default_background`, 16 sound families, colour categories, attribute borders, salvage thresholds, equipment & jewellery parameters. |
 | `overrides.csv` | Update-safe manual overrides applied to matching rows across any band rule CSV before building. |
+| `not_in_game.csv` | Bases RePoE marks `released` that never drop in the game; `catalog.load_catalog()` and the `rulegen/` name loader leave them out. |
 | `base_exceptions.csv` | Implicit prefix exceptions granting `+1` tier boosts (capped at `3` for Normal/Magic, `4` for Rare). |
 | `jewellery.csv` | Explicit border and minimap colour rules per Ring/Amulet base (`*` for all Belts). |
 | `band_rules_{unique,currency,jewels_quest,gold,catch_all}.csv` | Hand-edited rule CSVs (direct sources of truth). |

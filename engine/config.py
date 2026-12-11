@@ -20,7 +20,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from engine.catalog import load_catalog, resolve_version
+from engine.catalog import excluded_bases, load_catalog, resolve_version
 from engine.logsetup import get_logger
 from engine.profile import STRUCTURE_FILE, load_config
 
@@ -406,7 +406,7 @@ def check_structure(structure, config_dir, catalog):
 def check_profile_files(structure, config_dir):
     """Warning for each profile file that no setting refers to: the build would ignore it."""
     try:
-        used = {STRUCTURE_FILE, structure["overrides"]["file"]}
+        used = {STRUCTURE_FILE, structure["overrides"]["file"], structure["not_in_game"]["file"]}
         for section in structure["output"]["sections"]:
             used.update([section["source"]] + section.get("extra", []))
         return [Finding("warning", name, 0, "profile file is not used by any section - misspelt name?")
@@ -475,7 +475,8 @@ def main():
     try:
         config_dir, structure = load_config(args.config, args.profile)
         catalog = load_catalog(args.project_root, structure["repoe"],
-                               resolve_version(args.repoe_version, structure["repoe"]))
+                               resolve_version(args.repoe_version, structure["repoe"]),
+                               excluded_bases(config_dir, structure))
         errors = print_report(validate(config_dir, structure, catalog))
         sys.exit(1 if errors else 0)
     except SystemExit:

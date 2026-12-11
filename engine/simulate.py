@@ -19,7 +19,7 @@ import sys
 from dataclasses import dataclass
 
 from engine.build import build_sections
-from engine.catalog import load_catalog, resolve_version
+from engine.catalog import excluded_bases, load_catalog, resolve_version
 from engine.logsetup import get_logger
 from engine.profile import load_config
 
@@ -183,7 +183,8 @@ def main():
     try:
         config_dir, structure = load_config(args.config, args.profile)
         catalog = load_catalog(args.project_root, structure["repoe"],
-                               resolve_version(args.repoe_version, structure["repoe"]))
+                               resolve_version(args.repoe_version, structure["repoe"]),
+                               excluded_bases(config_dir, structure))
         built_names, _skipped = build_sections(structure, config_dir, catalog, set(), "names")
         built_drop, _skipped = build_sections(structure, config_dir, catalog, set(), "droplevel")
         total = 0

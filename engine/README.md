@@ -37,6 +37,8 @@ the settings are in [`../config/`](../config/).
   source.
 - A manual fix of a generated item goes into `overrides.csv`, which the engine applies last, so it
   survives regeneration. Format: [`../config/README.md`](../config/README.md).
+- A base RePoE lists but the game never drops goes into `not_in_game.csv`: the catalog and the
+  rule generators both leave it out (`catalog.excluded_bases`).
 
 ## Running
 

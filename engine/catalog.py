@@ -17,9 +17,11 @@ HOW:  Only `released` items with a real name are kept ([DNT placeholders dropped
       Usage: python -E -s -m engine.catalog [--repoe-version 0.5.5.9] [--structure ...] [--export] [--dry-run]
 """
 import argparse
+import csv
 import json
 import sys
 import tomllib
+import unicodedata
 from collections import Counter
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -55,7 +57,6 @@ class Catalog:
     version: str
     bases: list
     repoe_to_filter: dict
-
     def names(self, filter_class=None, repoe_class=None):
         """Names of the bases, optionally restricted to one class (either namespace)."""
         try:
@@ -175,20 +176,56 @@ def resolve_version(cli_version, repoe_config):
         raise
 
 
-def load_catalog(project_root, repoe_config, version):
-    """Catalog of one version: from the RePoE snapshot if present, else from the reduced catalog."""
+def load_catalog(project_root, repoe_config, version, excluded=frozenset()):
+    """Catalog of one version: from the RePoE snapshot if present, else from the reduced catalog.
+
+    `excluded`: (name, RePoE class) pairs left out (excluded_bases: the not-in-game list).
+    """
     try:
         if snapshot_path(project_root, repoe_config, version, "base_items").exists():
             LOGGER.info("catalog %s from the RePoE snapshot", version)
-            return load_repoe(project_root, repoe_config, version)
-        path = catalog_path(project_root, repoe_config, version)
-        if not path.exists():
-            raise FileNotFoundError(f"no catalog for version {version}: neither "
-                                    f"{snapshot_path(project_root, repoe_config, version, 'base_items')} nor {path}")
-        LOGGER.info("catalog %s from the reduced catalog %s", version, path)
-        return read_reduced(path)
+            catalog = load_repoe(project_root, repoe_config, version)
+        else:
+            path = catalog_path(project_root, repoe_config, version)
+            if not path.exists():
+                raise FileNotFoundError(f"no catalog for version {version}: neither "
+                                        f"{snapshot_path(project_root, repoe_config, version, 'base_items')} nor {path}")
+            LOGGER.info("catalog %s from the reduced catalog %s", version, path)
+            catalog = read_reduced(path)
+        catalog.bases = [base for base in catalog.bases if (ascii_fold(base.name), base.repoe_class) not in excluded]
+        return catalog
     except Exception:
         LOGGER.exception("load_catalog failed: version=%r root=%r", version, project_root)
+        raise
+
+
+# ----------------------------------------------------------------------------------------------
+# Not-in-game list
+# WHAT: reading config/not_in_game.csv (structure.toml [not_in_game] file) into (name, class) pairs.
+# WHY:  RePoE marks some bases `released` that never drop in the game (user, 2026-12-11). One list,
+#       read by the catalog and by the rule generators, keeps them out of every section, the
+#       equipment tiering, the simulation and the diff alike.
+# HOW:  `config_dir` is a ConfigLayers or a plain folder Path: both answer `/ name` with a Path,
+#       so a player profile can replace the list like any other config file. The CSV is ASCII
+#       only (config/README.md), so names are compared ASCII-folded: "Mjolner" matches "Mjölner".
+# ----------------------------------------------------------------------------------------------
+def ascii_fold(name):
+    """The name with accents dropped ("Mjölner" -> "Mjolner"), as the ASCII-only list spells it."""
+    try:
+        return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+    except Exception:
+        LOGGER.exception("ascii_fold failed: name=%r", name)
+        raise
+
+
+def excluded_bases(config_dir, structure):
+    """Frozenset of (ASCII-folded name, RePoE class id) pairs from the not-in-game list."""
+    try:
+        path = config_dir / structure["not_in_game"]["file"]
+        with open(path, encoding="utf-8", newline="") as handle:
+            return frozenset((row["name"], row["item_class"]) for row in csv.DictReader(handle))
+    except Exception:
+        LOGGER.exception("excluded_bases failed: config=%s", config_dir)
         raise
 
 

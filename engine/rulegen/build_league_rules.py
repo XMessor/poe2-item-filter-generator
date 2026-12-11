@@ -15,6 +15,12 @@ import json
 import re
 import sys
 import tomllib
+from pathlib import Path
+
+# The rule generators run as scripts (regen_all.py); the project root on the path lets them
+# share the catalog's item filter and not-in-game list instead of copying them.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from engine.catalog import ascii_fold, excluded_bases, is_kept  # noqa: E402
 
 ESSENCE_SPECIAL = r"^Essence of (Delirium|Horror|Hysteria|Insanity|the Abyss|the Breach)$"
 # (label, family, regex, item class, fixed cells or None, cell from drop level)
@@ -49,14 +55,17 @@ GROUPS = [
 MIN_DROP = {"omen 80": 80}
 
 
-def load_names(repoe_path):
-    """Return {name: drop_level} for released items per item class (duplicates collapsed)."""
+def load_names(repoe_path, structure_path):
+    """Return {name: drop_level} per item class: the catalog's kept items (engine.catalog.is_kept)
+    minus the not-in-game list next to structure.toml (duplicates collapsed)."""
     try:
+        with open(structure_path, "rb") as handle:
+            excluded = excluded_bases(Path(structure_path).parent, tomllib.load(handle))
         with open(repoe_path, encoding="utf-8") as handle:
             items = json.load(handle)
         by_class = {}
         for entry in items.values():
-            if entry["release_state"] != "released" or not entry["name"] or entry["name"].startswith("["):
+            if not is_kept(entry) or (ascii_fold(entry["name"]), entry["item_class"]) in excluded:
                 continue
             names = by_class.setdefault(entry["item_class"], {})
             names[entry["name"]] = min(entry["drop_level"], names.get(entry["name"], 999))
@@ -117,7 +126,7 @@ def run(groups, min_drop):
         if any(fixed and len(fixed) != len(bands) for *_rest, fixed, _cell in groups):
             print("\033[91mFixed cell count does not match band count.\033[0m")
             sys.exit(1)
-        rows, counts = assign_rows(load_names(args.repoe_base_items), bands, groups, min_drop)
+        rows, counts = assign_rows(load_names(args.repoe_base_items, args.structure), bands, groups, min_drop)
         print("\033[93mgroup counts:\033[0m", counts)
         header = ["name", "match", "family", "drop_level"] + [f"{b['min']}-{b['max']}" for b in bands] + ["note"]
         buffer = io.StringIO()

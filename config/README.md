@@ -25,6 +25,7 @@ repository.
 | `band_rules_catch_all.csv` | CSV, ASCII only | The catch-all: the last section of the filter, it only catches unmatched items |
 | `band_rules_map_items.csv` | CSV, ASCII only | Map items: Waystones per tier, the rest per class (generated: `engine/rulegen/build_map_rules.py`) |
 | `overrides.csv` | CSV, ASCII only | Manual fixes of single rows (see below); empty by default |
+| `not_in_game.csv` | CSV, ASCII only | Bases RePoE lists as released that never drop in the game (see below) |
 | `base_exceptions.csv` | CSV, ASCII only | The implicit exception list: implicit id (without the final digit), class, label, effect |
 | `jewellery.csv` | CSV, ASCII only | Border and icon colour of rings and amulets by implicit; `*` = class rule (belts) |
 | `structure.toml` | TOML | Structural settings: RePoE and catalog, output, bands, importance scale, sound families, colour categories, attribute colours, icon shapes, section order (`[output] sections`), background (`[style] default_background`, black on every label). Values commented `DEFAULT` were chosen but not yet confirmed by play-testing. |
@@ -44,6 +45,12 @@ level 5 with a light beam in the 86-99 band:
 ```
 league,Omen of Light,exact,,,,,,,,,,,,,,,5b,example
 ```
+
+**The `not_in_game.csv` format:** columns `name`, `item_class` (the RePoE class id, e.g. `Warstaff`,
+`SoulCore`) and `note` (the reason). A listed base is left out of the catalog and the rule
+generators, so no section, equipment tier, simulation or diff sees it. Names with accents are
+written without them (`Legacy of Mjolner`), because the file is ASCII only. Unlike an override,
+which changes how an item is shown, this removes the item from the data the filter is built from.
 
 **Why two formats:** a structural setting is nested name–value data (TOML: Python reads it
 without extra packages, and it allows comments); a band rule is a two-dimensional table (CSV:

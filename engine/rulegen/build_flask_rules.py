@@ -15,31 +15,15 @@ HOW:  A flask base is shown in a band if it is the best base at ANY area level o
 import argparse
 import csv
 import io
-import json
 import sys
 import tomllib
+
+from build_league_rules import load_names
 
 # RePoE class -> (filter class, colour category in structure.toml)
 FLASK_CLASSES = {"LifeFlask": ("Life Flasks", "life_flask"), "ManaFlask": ("Mana Flasks", "mana_flask")}
 CHARM_CLASS, CHARM_FILTER_CLASS, CHARM_CATEGORY, CHARM_CELL = "UtilityFlask", "Charms", "charm", "1"
 MIN_FLASK_DROP = 10     # Lesser (@1) and Medium (@4) never shown (user, 2026-11-14)
-
-
-def load_bases(repoe_path):
-    """Return {repoe item class: {name: drop_level}} for released, named items."""
-    try:
-        with open(repoe_path, encoding="utf-8") as handle:
-            items = json.load(handle)
-        by_class = {}
-        for entry in items.values():
-            if entry["release_state"] != "released" or not entry["name"] or entry["name"].startswith("["):
-                continue
-            names = by_class.setdefault(entry["item_class"], {})
-            names[entry["name"]] = min(entry["drop_level"], names.get(entry["name"], 999))
-        return by_class
-    except Exception as error:
-        print(f"\033[91mRePoE load failed: {error}\033[0m")
-        raise
 
 
 def flask_cell(drop, drops, band):
@@ -90,7 +74,7 @@ def main():
     try:
         with open(args.structure, "rb") as handle:
             bands = tomllib.load(handle)["output"]["bands"]
-        rows = build_rows(load_bases(args.repoe_base_items), bands)
+        rows = build_rows(load_names(args.repoe_base_items, args.structure), bands)
         header = (["name", "match", "item_class", "rarity", "family", "category", "drop_level"]
                   + [f"{b['min']}-{b['max']}" for b in bands] + ["note"])
         buffer = io.StringIO()

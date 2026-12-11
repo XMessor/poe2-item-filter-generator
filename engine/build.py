@@ -14,7 +14,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from engine.catalog import load_catalog, resolve_version
+from engine.catalog import excluded_bases, load_catalog, resolve_version
 from engine.config import print_report, read_csv, validate
 from engine.logsetup import get_logger
 from engine.profile import load_config
@@ -107,7 +107,7 @@ def main():
     try:
         config_dir, structure = load_config(args.config, args.profile)
         version = resolve_version(args.repoe_version, structure["repoe"])
-        catalog = load_catalog(args.project_root, structure["repoe"], version)
+        catalog = load_catalog(args.project_root, structure["repoe"], version, excluded_bases(config_dir, structure))
         if print_report(validate(config_dir, structure, catalog)):
             print("\033[91mConfig has errors - nothing built.\033[0m")
             sys.exit(1)
