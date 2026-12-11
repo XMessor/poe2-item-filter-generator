@@ -27,6 +27,7 @@ the settings are in [`../config/`](../config/).
 | 9 | `build.py` | Entry point (`--profile`, `--config`, `--out`, `--only`, `--repoe-version`, `--dry-run`); writes both modes (names, `_droplevel`). |
 | 10 | `fetch.py` | The online RePoE version and its download into `.infodump/` (through a staging folder, validated JSON; never overwrites without `--force`). |
 | 11 | `profile.py` | Profile layer: files in `--profile DIR` replace the `config/` files of the same name; `structure.toml` is merged key by key over the default. |
+| 12 | `poe2db.py` | poe2db.tw as the primary item source (user 2026-12-11): fetches its class pages into `.infodump/poe2db-<date>_pages/`, merges the listed bases over a RePoE snapshot (`[poe2db] secondary_version`) and writes a RePoE-format snapshot, version `poe2db-<date>`, that every other module reads like a RePoE one. |
 | – | `rulegen/` | The rule scripts of the generated band rule CSVs, and `regen_all.py`. |
 
 ## Rule sources
@@ -37,7 +38,7 @@ the settings are in [`../config/`](../config/).
   source.
 - A manual fix of a generated item goes into `overrides.csv`, which the engine applies last, so it
   survives regeneration. Format: [`../config/README.md`](../config/README.md).
-- A base RePoE lists but the game never drops goes into `not_in_game.csv`: the catalog and the
+- A base the item source lists but the game never drops goes into `not_in_game.csv`: the catalog and the
   rule generators both leave it out (`catalog.excluded_bases`).
 
 ## Running
@@ -51,9 +52,11 @@ python -E -s -m engine.catalog --repoe-version V --export [--dry-run]   # reduce
 python -E -s -m engine.config  [--profile DIR]       # validation; exit code 1 on any error
 python -E -s -m engine.build   [--profile DIR] [--out DIR] [--only a,b] [--dry-run]
 python -E -s -m engine.simulate [--profile DIR]      # about a minute; exit code 1 on a disagreement
-python -E -s -m engine.fetch [--dry-run]             # online version, stored versions, download
+python -E -s -m engine.fetch [--dry-run]             # online RePoE version, stored versions, download
+python -E -s -m engine.poe2db [--date YYYY-MM-DD] [--dry-run]   # poe2db snapshot poe2db-<date>
 python -E -s -m engine.diff --old-version A --new-version B [--config-before DIR] [--report FILE]
-python -E -s engine/rulegen/regen_all.py .infodump/repoe_poe2_<version>_base_items.json [--out-dir DIR] [--dry-run]
+python -E -s engine/rulegen/regen_all.py .infodump/<snapshot>_base_items.json [--out-dir DIR] [--dry-run]
+# <snapshot> = repoe_poe2_<version> (RePoE) or poe2db-<date> (poe2db)
 ```
 
 `-E -s` instead of `-I`, because the package is imported from the repository root. Errors are

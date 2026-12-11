@@ -22,6 +22,7 @@ user_agent = "poe2-filter-engine"                        # generic client name, 
 # snapshot when present (maintainer), else this file (players). Written by engine.catalog --export.
 catalog_folder = "data"
 catalog_pattern = "catalog_{version}.json"
+poe2db_file_pattern = "{version}_{file}.json"             # poe2db snapshots (engine.poe2db)
 
 # PoE2 1.0 split the filter class "Shields" in three; the game refuses "Shields" (user 2026-12-11).
 # Until a 1.0 RePoE export brings the classes, the RePoE class Shield is split by the base's
@@ -30,6 +31,43 @@ catalog_pattern = "catalog_{version}.json"
 str = "Tower Shields"
 str_dex = "Targes"
 str_int = "Crest Shields"
+
+# poe2db.tw is the primary item source while RePoE has no 1.0 export (user 2026-12-11).
+# engine.poe2db fetches the pages below and writes a RePoE-format snapshot named by the fetch
+# date (version "poe2db-<date>", files: [repoe] poe2db_file_pattern); RePoE secondary_version
+# fills the fields the lists lack and the classes without a page. Back to RePoE: set [repoe]
+# version to a RePoE version again.
+[poe2db]
+base_url = "https://poe2db.tw/us/"
+user_agent = "poe2-filter-engine"                        # generic client name, no personal data
+delay_seconds = 1.5                                      # pause between requests
+pages_pattern = "{version}_pages"                        # raw pages in [repoe] folder (local only)
+secondary_version = "0.5.5.9"                            # RePoE snapshot merged under poe2db
+# Item class pages (poe2db path). Unique, gem overview, flask overview, hideout and MTX pages
+# are left out: they list no bases of their own.
+class_pages = [
+  "Claws", "Daggers", "Wands", "One_Hand_Swords", "One_Hand_Axes", "One_Hand_Maces", "Sceptres",
+  "Spears", "Flails", "Bows", "Staves", "Two_Hand_Swords", "Two_Hand_Axes", "Two_Hand_Maces",
+  "Quarterstaves", "Crossbows", "Traps", "Talismans", "Quivers", "Bucklers", "Foci",
+  "Crest_Shields", "Targes", "Tower_Shields", "Gloves", "Boots", "Body_Armours", "Helmets",
+  "Amulets", "Rings", "Belts", "Life_Flasks", "Mana_Flasks", "Charms", "Stackable_Currency",
+  "Augment", "Omen", "Incubators", "Liquid_Emotions", "Essence", "Splinter", "Catalysts",
+  "Waystones", "Map_Fragments", "Inscribed_Ultimatum", "Tablet", "Trial_Coins", "Pinnacle_Keys",
+  "Jewels", "Vault_Keys", "Relics",
+]
+# Classes whose listed "Requires Level" is not the drop level (runes: the level to socket them;
+# Ancient Rune of Blades: requires 30, DropLevel 12 on its item page, 2026-12-11).
+level_not_drop = ["SoulCore"]
+# RePoE classes 1.0 replaced by new ones: their RePoE bases are dropped.
+superseded = { Shield = ["CrestShield", "Targe", "TowerShield"] }
+
+# Gem pages: their rows carry no class, so each page names the RePoE class of its new gems.
+[poe2db.gem_pages]
+Skill_Gems = "Active Skill Gem"
+Support_Gems = "Support Skill Gem"
+Lineage_Supports = "Support Skill Gem"
+Meta_Skill_Gem = "Meta Skill Gem"
+Spirit_Gems = "Active Skill Gem"
 
 # Manual fixes of generated rule CSVs (user 2026-11-14): applied to a section's rows before the
 # build, so they survive regeneration. A row names an existing row by its key; empty cells keep

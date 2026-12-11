@@ -29,7 +29,7 @@ That shapes every module in this repository:
 |---|---|---|
 | **Language** | **Python 3.11+** *(developed & tested on Python 3.12)* | Uses `tomllib` from the standard library (introduced in Python 3.11). |
 | **External packages** | **None (`0` third-party dependencies)** | No `pip install` or virtual environment required. Uses only standard library modules (`tomllib`, `csv`, `json`, `re`, `dataclasses`, `pathlib`, `argparse`, `collections`, `logging`, `subprocess`). |
-| **Data source** | **Reduced item catalog** (`data/catalog_<version>.json`), built from the **RePoE PoE2** export | Players build from the catalog shipped in the repository, offline. The maintainer downloads the full RePoE snapshots (`base_items.json`, `item_classes.json`) into `.infodump/` (not part of the repository: RePoE's data files may not be redistributed, see `NOTICE.md`) and exports the catalog from them. |
+| **Data source** | **Reduced item catalog** (`data/catalog_<version>.json`), built from **PoE2DB** (primary since 1.0) merged over the **RePoE PoE2** export (secondary) | Players build from the catalog shipped in the repository, offline. The maintainer fetches the PoE2DB class pages (`engine/poe2db.py`) and the RePoE snapshots (`base_items.json`, `item_classes.json`) into `.infodump/` (not part of the repository: RePoE's data files may not be redistributed, see `NOTICE.md`) and exports the catalog from the merged snapshot. A catalog built from PoE2DB is shared under CC BY-NC-SA 3.0 (`NOTICE.md`). Once RePoE exports the current game version, RePoE becomes the primary source again. |
 | **OS / Shell** | Windows 11 / PowerShell *(cross-platform Python)* | Writes deterministic UTF-8 `.filter` files with Unix (`\n`) line endings and no timestamps so consecutive builds diff cleanly. |
 | **Logging** | `.log/engine.log` | Shared rotating/appended engine log configured in `engine/logsetup.py`. |
 
@@ -43,9 +43,10 @@ Every CLI command invokes Python with `-E -s` (ignore environment variables and 
 The generator runs in two clear stages:
 
 ```text
-Stage A — Maintainer update (on game patches / RePoE updates)
-  engine/fetch.py                  (RePoE snapshot -> .infodump/)
-  RePoE base_items.json + config/structure.toml
+Stage A — Maintainer update (on game patches)
+  engine/fetch.py                  (RePoE snapshot -> .infodump/, the secondary source)
+  engine/poe2db.py                 (PoE2DB pages merged over RePoE -> .infodump/poe2db-<date>_*.json)
+  base_items.json (poe2db or RePoE) + config/structure.toml
     ├─> engine/rulegen/regen_all.py
     │     └─> writes 5 generated config/band_rules_*.csv files
     │         (hand-edited CSVs and config/overrides.csv are untouched)
@@ -110,6 +111,7 @@ A player profile (`--profile profiles/<name>`) holds only the files the player c
 | `engine/simulate.py` | Implemented | Passes every catalog base across every band through the compiled rules: lists the classes that reach the catch-all, and every item where the names and `_droplevel` builds disagree (exit code `1` on any disagreement). |
 | `engine/diff.py` | Implemented | Compares two catalog versions (added, removed, changed bases and classes) and lists the added bases that reach the catch-all; `--config-before` adds the rule CSV rows that regeneration changed. Maintainer tool. |
 | `engine/fetch.py` | Implemented | Reads the online RePoE version and downloads its snapshot into `.infodump/` (validated JSON, staging folder, no overwrite without `--force`). Maintainer tool. |
+| `engine/poe2db.py` | Implemented | Fetches the PoE2DB item class and gem pages (staging folder, spaced requests), parses the listed bases and merges them over a RePoE snapshot into a RePoE-format snapshot `poe2db-<date>`; a base RePoE does not know gets its drop level from its own item page. Maintainer tool. |
 
 ### B. Rule CSV Generators (`engine/rulegen/`)
 
@@ -162,6 +164,9 @@ Maintainer commands (they need the RePoE snapshot in `.infodump/`):
 ```powershell
 # Online RePoE version, stored versions, download (--dry-run: report only)
 python -E -s -m engine.fetch --dry-run
+
+# PoE2DB snapshot of today, merged over RePoE (--dry-run: report only)
+python -E -s -m engine.poe2db --dry-run
 
 # Regenerate the 5 script-driven rule CSVs (--dry-run: no files written)
 python -E -s engine/rulegen/regen_all.py .infodump/repoe_poe2_0.5.5.9_base_items.json --dry-run

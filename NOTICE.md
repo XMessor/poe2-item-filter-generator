@@ -3,7 +3,8 @@
 Author: Ivan Czar (<https://www.linkedin.com/in/ivan-czar/>)
 
 The [MIT License](LICENSE.md) covers the code, configuration and documentation
-written for this project. It does not cover the game data described below.
+written for this project. It does not cover the game data described below, nor
+an item catalog derived from PoE2DB (CC BY-NC-SA 3.0, see below).
 
 ## Game data: Grinding Gear Games
 
@@ -14,7 +15,7 @@ sponsored by Grinding Gear Games.
 
 The item catalog (`data/catalog_<version>.json`) and the generated `.filter` files contain
 item names, item classes, drop levels, level requirements and implicit modifier
-identifiers from the game. They are included only because a loot filter cannot
+identifiers or texts from the game. They are included only because a loot filter cannot
 be built without them, and they are meant for personal, non-commercial use, as
 the [Path of Exile Terms of Use](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy)
 require. If Grinding Gear Games asks for any of it to be removed, it will be
@@ -31,9 +32,19 @@ removed.
   Games. This repository therefore does not redistribute RePoE's files: it ships
   a reduced catalog with only the fields the filter engine uses, and the engine
   downloads the full export from RePoE when the maintainer updates it.
-- **PoE2DB:** <https://poe2db.tw/>. Used as a reference for the area level of
-  each act when the level bands were chosen, and as the base type source of an
-  earlier, unpublished prototype.
+- **PoE2DB:** <https://poe2db.tw/>. Since the Path of Exile 2 1.0 release
+  (December 2026), PoE2DB is the primary item source: on release day RePoE still
+  exported the earlier game version. The engine reads PoE2DB's item class pages
+  (which bases exist, their classes, level and attribute requirements, defences)
+  and merges them over a RePoE export, which supplies the fields those pages do
+  not show. PoE2DB's content is available under
+  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), so
+  an item catalog built from it (`data/catalog_poe2db-<date>.json`, its header
+  names the source) is shared under the same license: attribution, non-commercial
+  use, share-alike. Once RePoE exports the current game version, the project
+  switches back to RePoE as its primary source. PoE2DB was also the reference for
+  the area level of each act when the level bands were chosen, and the base type
+  source of an earlier, unpublished prototype.
 - **Fextralife Path of Exile 2 Wiki:** the currency list of the same earlier
   prototype.
 

@@ -25,7 +25,7 @@ repository.
 | `band_rules_catch_all.csv` | CSV, ASCII only | The catch-all: the last section of the filter, it only catches unmatched items |
 | `band_rules_map_items.csv` | CSV, ASCII only | Map items: Waystones per tier, the rest per class (generated: `engine/rulegen/build_map_rules.py`) |
 | `overrides.csv` | CSV, ASCII only | Manual fixes of single rows (see below); empty by default |
-| `not_in_game.csv` | CSV, ASCII only | Bases RePoE lists as released that never drop in the game (see below) |
+| `not_in_game.csv` | CSV, ASCII only | Bases the item source (poe2db or RePoE) lists that never drop in the game (see below) |
 | `base_exceptions.csv` | CSV, ASCII only | The implicit exception list: implicit id (without the final digit), class, label, effect |
 | `jewellery.csv` | CSV, ASCII only | Border and icon colour of rings and amulets by implicit; `*` = class rule (belts) |
 | `structure.toml` | TOML | Structural settings: RePoE and catalog, output, bands, importance scale, sound families, colour categories, attribute colours, icon shapes, section order (`[output] sections`), background (`[style] default_background`, black on every label). Values commented `DEFAULT` were chosen but not yet confirmed by play-testing. |
@@ -51,8 +51,18 @@ league,Omen of Light,exact,,,,,,,,,,,,,,,5b,example
 generators, so no section, equipment tier, simulation or diff sees it. Names with accents are
 written without them (`Legacy of Mjolner`), because the file is ASCII only. Unlike an override,
 which changes how an item is shown, this removes the item from the data the filter is built from.
+A row of a class 1.0 replaced (`[poe2db] superseded`, e.g. `Shield`) also covers the new classes
+(`CrestShield`, `Targe`, `TowerShield`).
 
-**Class split (`structure.toml` `[repoe.class_split]`):** PoE2 1.0 split the filter class
+**Item source (`structure.toml` `[poe2db]`):** since 1.0, poe2db.tw is the primary item source
+and RePoE the secondary (user 2026-12-11). `engine.poe2db` reads the pages of `class_pages` and
+`gem_pages`, merges them over the RePoE snapshot `secondary_version`, and writes a snapshot of
+version `poe2db-<date>` (`[repoe] poe2db_file_pattern`). `level_not_drop` lists the classes whose
+listed level requirement is not their drop level (runes); `superseded` the RePoE classes 1.0
+replaced. Switching back to RePoE means setting `[repoe] version` to a RePoE version.
+
+**Class split (`structure.toml` `[repoe.class_split]`, RePoE 0.5 snapshots only; a poe2db
+snapshot carries the 1.0 classes itself):** PoE2 1.0 split the filter class
 `Shields` into `Crest Shields`, `Targes` and `Tower Shields`, and the game refuses a filter that
 still names `Shields`. Until a RePoE export brings the 1.0 classes, every base of the RePoE class
 `Shield` gets the class of its attribute group (`str` → Tower Shields, `str_dex` → Targes,

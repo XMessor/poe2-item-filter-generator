@@ -33,6 +33,9 @@ LOGGER = get_logger("catalog")
 ATTRIBUTE_KEYS = (("str", "strength"), ("dex", "dexterity"), ("int", "intelligence"))
 # RePoE defence properties in the same order (str = armour, dex = evasion, int = energy shield).
 DEFENCE_KEYS = (("str", "armour"), ("dex", "evasion"), ("int", "energy_shield"))
+# A version starting with this is a poe2db snapshot in RePoE format (engine.poe2db), named by
+# its fetch date, e.g. poe2db-2026-12-12; its files use [repoe] poe2db_file_pattern.
+POE2DB_PREFIX = "poe2db-"
 
 
 # ----------------------------------------------------------------------------------------------
@@ -93,9 +96,11 @@ class Catalog:
 # HOW:  file names come from structure.toml [repoe] + the version switch.
 # ----------------------------------------------------------------------------------------------
 def snapshot_path(project_root, repoe_config, version, file):
-    """Path of one RePoE snapshot file, e.g. .infodump/repoe_poe2_0.5.5.9_base_items.json."""
+    """Path of one snapshot file, e.g. .infodump/repoe_poe2_0.5.5.9_base_items.json or
+    .infodump/poe2db-2026-12-12_base_items.json."""
     try:
-        name = repoe_config["file_pattern"].format(version=version, file=file)
+        pattern = repoe_config["poe2db_file_pattern"] if version.startswith(POE2DB_PREFIX) else repoe_config["file_pattern"]
+        name = pattern.format(version=version, file=file)
         return Path(project_root) / repoe_config["folder"] / name
     except Exception:
         LOGGER.exception("snapshot_path failed: version=%r file=%r", version, file)
@@ -260,11 +265,17 @@ def ascii_fold(name):
 
 
 def excluded_bases(config_dir, structure):
-    """Frozenset of (ASCII-folded name, RePoE class id) pairs from the not-in-game list."""
+    """Frozenset of (ASCII-folded name, RePoE class id) pairs from the not-in-game list.
+
+    A row of a class 1.0 replaced ([poe2db] superseded, e.g. Shield) also covers its new classes,
+    so the list keeps working on a poe2db snapshot and on a RePoE one alike.
+    """
     try:
         path = config_dir / structure["not_in_game"]["file"]
+        successors = structure.get("poe2db", {}).get("superseded", {})
         with open(path, encoding="utf-8", newline="") as handle:
-            return frozenset((row["name"], row["item_class"]) for row in csv.DictReader(handle))
+            pairs = [(row["name"], row["item_class"]) for row in csv.DictReader(handle)]
+        return frozenset(pairs + [(name, new) for name, old in pairs for new in successors.get(old, ())])
     except Exception:
         LOGGER.exception("excluded_bases failed: config=%s", config_dir)
         raise
@@ -286,12 +297,26 @@ def catalog_path(project_root, repoe_config, version):
         raise
 
 
-def reduced_text(catalog, source_url):
+def source_note(version, structure):
+    """Source line of a reduced catalog: RePoE, or poe2db (CC BY-NC-SA 3.0) over RePoE."""
+    try:
+        if version.startswith(POE2DB_PREFIX):
+            return (f"Derived from PoE2DB ({structure['poe2db']['base_url']}, content under CC BY-NC-SA 3.0), "
+                    f"merged over the RePoE PoE2 export {structure['poe2db']['secondary_version']} "
+                    f"({structure['repoe']['base_url']}). This file is shared under CC BY-NC-SA 3.0. "
+                    "Game data (c) Grinding Gear Games; see NOTICE.md.")
+        return (f"Derived from the RePoE PoE2 export ({structure['repoe']['base_url']}). "
+                "Game data (c) Grinding Gear Games; see NOTICE.md.")
+    except Exception:
+        LOGGER.exception("source_note failed: version=%r", version)
+        raise
+
+
+def reduced_text(catalog, source):
     """JSON text of the reduced catalog: header fields, then one base per line."""
     try:
         header = {"version": catalog.version,
-                  "source": f"Derived from the RePoE PoE2 export ({source_url}). "
-                            "Game data (c) Grinding Gear Games; see NOTICE.md.",
+                  "source": source,
                   "item_classes": catalog.repoe_to_filter}
         lines = [json.dumps(asdict(base), ensure_ascii=False) for base in catalog.bases]
         head = json.dumps(header, ensure_ascii=False, indent=1)[:-2]
@@ -328,7 +353,8 @@ def main():
     args = parser.parse_args()
     try:
         with open(args.structure, "rb") as handle:
-            repoe = tomllib.load(handle)["repoe"]
+            structure = tomllib.load(handle)
+        repoe = structure["repoe"]
         version = resolve_version(args.repoe_version, repoe)
         catalog = load_repoe(args.project_root, repoe, version) if args.export \
             else load_catalog(args.project_root, repoe, version)
@@ -338,7 +364,7 @@ def main():
         print(f"\033[92mCatalog {catalog.version}: {len(catalog.bases)} bases in {len(counts)} classes.\033[0m")
         if args.export:
             target = catalog_path(args.project_root, repoe, version)
-            text = reduced_text(catalog, repoe["base_url"])
+            text = reduced_text(catalog, source_note(version, structure))
             if args.dry_run:
                 print(f"\033[93mDry run: {len(text.encode('utf-8'))} bytes would be written to {target}.\033[0m")
                 return
