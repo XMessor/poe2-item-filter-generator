@@ -52,6 +52,12 @@ generators, so no section, equipment tier, simulation or diff sees it. Names wit
 written without them (`Legacy of Mjolner`), because the file is ASCII only. Unlike an override,
 which changes how an item is shown, this removes the item from the data the filter is built from.
 
+**Class split (`structure.toml` `[repoe.class_split]`):** PoE2 1.0 split the filter class
+`Shields` into `Crest Shields`, `Targes` and `Tower Shields`, and the game refuses a filter that
+still names `Shields`. Until a RePoE export brings the 1.0 classes, every base of the RePoE class
+`Shield` gets the class of its attribute group (`str` → Tower Shields, `str_dex` → Targes,
+`str_int` → Crest Shields). A base whose group has no entry stops the build with an error.
+
 **Why two formats:** a structural setting is nested name–value data (TOML: Python reads it
 without extra packages, and it allows comments); a band rule is a two-dimensional table (CSV:
 editable in Excel, comparable line by line). Neither needs an external package.

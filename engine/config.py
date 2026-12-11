@@ -122,7 +122,7 @@ def check_values(ctx, line, row):
     try:
         findings = []
         families = set(ctx.structure["families"])
-        known_classes = set(ctx.catalog.repoe_to_filter.values()) | {"*"}
+        known_classes = ctx.catalog.filter_classes() | {"*"}
 
         def bad(message):
             try:
@@ -389,7 +389,7 @@ def check_structure(structure, config_dir, catalog):
             if str(importance.get("volume")) not in icon_sizes:
                 findings.append(Finding("error", file, 0, f"[importance.{level}] volume {importance.get('volume')!r} "
                                         f"has no [icon_size_by_volume] key (icon size 0, 1 or 2)"))
-        filter_classes = set(catalog.repoe_to_filter.values())
+        filter_classes = catalog.filter_classes()
         for name in structure["salvage"].get("extra_classes", []) + list(structure.get("class_attribute_override", {})):
             if name not in filter_classes:
                 findings.append(Finding("error", file, 0, f"{name!r} is not a filter class"))

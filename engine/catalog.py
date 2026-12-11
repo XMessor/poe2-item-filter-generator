@@ -23,7 +23,7 @@ import sys
 import tomllib
 import unicodedata
 from collections import Counter
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 from engine.logsetup import get_logger
@@ -57,6 +57,17 @@ class Catalog:
     version: str
     bases: list
     repoe_to_filter: dict
+    class_split: dict = field(default_factory=dict)   # [repoe.class_split]: RePoE class -> {attribute group: filter class}
+
+    def filter_classes(self):
+        """Every filter class name: the RePoE mapping, with a split class replaced by its parts."""
+        try:
+            names = {name for repoe_class, name in self.repoe_to_filter.items() if repoe_class not in self.class_split}
+            return names | {name for parts in self.class_split.values() for name in parts.values()}
+        except Exception:
+            LOGGER.exception("filter_classes failed: version=%r", self.version)
+            raise
+
     def names(self, filter_class=None, repoe_class=None):
         """Names of the bases, optionally restricted to one class (either namespace)."""
         try:
@@ -193,9 +204,39 @@ def load_catalog(project_root, repoe_config, version, excluded=frozenset()):
             LOGGER.info("catalog %s from the reduced catalog %s", version, path)
             catalog = read_reduced(path)
         catalog.bases = [base for base in catalog.bases if (ascii_fold(base.name), base.repoe_class) not in excluded]
-        return catalog
+        return split_classes(catalog, repoe_config.get("class_split", {}))
     except Exception:
         LOGGER.exception("load_catalog failed: version=%r root=%r", version, project_root)
+        raise
+
+
+# ----------------------------------------------------------------------------------------------
+# Class split
+# WHAT: gives the bases of a split RePoE class the filter class of their attribute group
+#       (structure.toml [repoe.class_split], e.g. Shield: str -> Tower Shields).
+# WHY:  PoE2 1.0 split the filter class "Shields" in three while the RePoE export still had one
+#       Shield class: the game refused the filter (user, 2026-12-11). In the 0.5 data the
+#       attribute group separates the three kinds without exception.
+# HOW:  a base whose group has no entry stops the load (ValueError) instead of keeping a class
+#       name the game rejects; such a base belongs in the not-in-game list or the table.
+# ----------------------------------------------------------------------------------------------
+def split_classes(catalog, class_split):
+    """The catalog with every base of a split RePoE class moved to its attribute group's class."""
+    try:
+        bases = []
+        for base in catalog.bases:
+            parts = class_split.get(base.repoe_class)
+            if parts is None:
+                bases.append(base)
+                continue
+            if base.attribute_group not in parts:
+                raise ValueError(f"{base.name!r} ({base.repoe_class}, attribute group {base.attribute_group!r}) "
+                                 f"has no class in [repoe.class_split.{base.repoe_class}]")
+            bases.append(replace(base, filter_class=parts[base.attribute_group]))
+        catalog.bases, catalog.class_split = bases, class_split
+        return catalog
+    except Exception:
+        LOGGER.exception("split_classes failed: %r", class_split)
         raise
 
 

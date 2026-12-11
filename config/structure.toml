@@ -23,6 +23,14 @@ user_agent = "poe2-filter-engine"                        # generic client name, 
 catalog_folder = "data"
 catalog_pattern = "catalog_{version}.json"
 
+# PoE2 1.0 split the filter class "Shields" in three; the game refuses "Shields" (user 2026-12-11).
+# Until a 1.0 RePoE export brings the classes, the RePoE class Shield is split by the base's
+# attribute group, which separates the three kinds without exception in the 0.5 data.
+[repoe.class_split.Shield]
+str = "Tower Shields"
+str_dex = "Targes"
+str_int = "Crest Shields"
+
 # Manual fixes of generated rule CSVs (user 2026-11-14): applied to a section's rows before the
 # build, so they survive regeneration. A row names an existing row by its key; empty cells keep
 # the generated value. Format: config/README.md.
@@ -318,7 +326,7 @@ medium_quality = 7      # Q >= max(7, q+1) -> level 1; Q > q -> level 0 only whi
 classes = ["Bows", "Crossbows", "One Hand Maces", "Two Hand Maces", "Quarterstaves", "Spears",
            "One Hand Swords", "Two Hand Swords", "One Hand Axes", "Two Hand Axes",
            "Sceptres", "Staves", "Wands", "Talismans",
-           "Foci", "Quivers", "Bucklers", "Shields",
+           "Foci", "Quivers", "Bucklers", "Crest Shields", "Targes", "Tower Shields",
            "Body Armours", "Boots", "Gloves", "Helmets"]
 family = "2"
 endgame_floor = 75      # bands above it: the band floor drops to 75
