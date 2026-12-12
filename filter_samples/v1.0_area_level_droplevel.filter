@@ -140,6 +140,18 @@ Show
 Show
     AreaLevel >= 1
     AreaLevel <= 15
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
+
+Show
+    AreaLevel >= 1
+    AreaLevel <= 15
     BaseType == "Chaos Orb" "Exalted Orb"
     SetFontSize 30
     SetTextColor 0 255 0 255
@@ -158,6 +170,18 @@ Show
     PlayAlertSound 10 100
     PlayEffect Yellow
     MinimapIcon 1 Yellow Diamond
+
+Show
+    AreaLevel >= 1
+    AreaLevel <= 15
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver" "Crimson Iron" "Scarlet Hide" "Vermilion Gold" "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
 
 Show
     AreaLevel >= 1
@@ -288,6 +312,18 @@ Show
 Show
     AreaLevel >= 16
     AreaLevel <= 30
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
+
+Show
+    AreaLevel >= 16
+    AreaLevel <= 30
     BaseType == "Chaos Orb" "Exalted Orb"
     SetFontSize 30
     SetTextColor 0 255 0 255
@@ -306,6 +342,18 @@ Show
     PlayAlertSound 10 100
     PlayEffect Yellow
     MinimapIcon 1 Yellow Diamond
+
+Show
+    AreaLevel >= 16
+    AreaLevel <= 30
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver" "Crimson Iron" "Scarlet Hide" "Vermilion Gold" "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
 
 Show
     AreaLevel >= 16
@@ -457,6 +505,18 @@ Show
 Show
     AreaLevel >= 31
     AreaLevel <= 45
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
+
+Show
+    AreaLevel >= 31
+    AreaLevel <= 45
     BaseType == "Chaos Orb" "Exalted Orb" "Vaal Orb"
     SetFontSize 30
     SetTextColor 0 255 0 255
@@ -490,6 +550,18 @@ Show
 Show
     AreaLevel >= 31
     AreaLevel <= 45
+    BaseType == "Crimson Iron" "Scarlet Hide" "Vermilion Gold" "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
+
+Show
+    AreaLevel >= 31
+    AreaLevel <= 45
     BaseType == "Orb of Alchemy" "Orb of Chance" "Regal Orb"
     SetFontSize 25
     SetTextColor 255 220 0 255
@@ -527,6 +599,17 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    AreaLevel >= 31
+    AreaLevel <= 45
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+    PlayEffect Red
 
 Show
     AreaLevel >= 31
@@ -651,6 +734,18 @@ Show
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 1 200
     MinimapIcon 0 Purple Star
+
+Show
+    AreaLevel >= 46
+    AreaLevel <= 60
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
 
 Show
     AreaLevel >= 46
@@ -676,6 +771,18 @@ Show
 Show
     AreaLevel >= 46
     AreaLevel <= 60
+    BaseType == "Crimson Iron" "Scarlet Hide" "Vermilion Gold" "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
+
+Show
+    AreaLevel >= 46
+    AreaLevel <= 60
     BaseType == "Orb of Alchemy" "Orb of Chance" "Regal Orb"
     SetFontSize 25
     SetTextColor 255 220 0 255
@@ -714,6 +821,17 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    AreaLevel >= 46
+    AreaLevel <= 60
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+    PlayEffect Red
 
 Show
     AreaLevel >= 46
@@ -857,6 +975,18 @@ Show
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 1 200
     MinimapIcon 0 Purple Star
+
+Show
+    AreaLevel >= 61
+    AreaLevel <= 70
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
 
 Show
     AreaLevel >= 61
@@ -894,6 +1024,18 @@ Show
 Show
     AreaLevel >= 61
     AreaLevel <= 70
+    BaseType == "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
+
+Show
+    AreaLevel >= 61
+    AreaLevel <= 70
     BaseType == "Orb of Alchemy" "Orb of Chance" "Regal Orb"
     SetFontSize 25
     SetTextColor 255 220 0 255
@@ -932,6 +1074,27 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    AreaLevel >= 61
+    AreaLevel <= 70
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+
+Show
+    AreaLevel >= 61
+    AreaLevel <= 70
+    BaseType == "Crimson Iron" "Scarlet Hide" "Vermilion Gold"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+    PlayEffect Red
 
 Show
     AreaLevel >= 61
@@ -1075,6 +1238,18 @@ Show
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 1 200
     MinimapIcon 0 Purple Star
+
+Show
+    AreaLevel >= 71
+    AreaLevel <= 75
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
 
 Show
     AreaLevel >= 71
@@ -1118,6 +1293,18 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 100
+
+Show
+    AreaLevel >= 71
+    AreaLevel <= 75
+    BaseType == "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
 
 Show
     AreaLevel >= 71
@@ -1183,6 +1370,27 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    AreaLevel >= 71
+    AreaLevel <= 75
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+
+Show
+    AreaLevel >= 71
+    AreaLevel <= 75
+    BaseType == "Crimson Iron" "Scarlet Hide" "Vermilion Gold"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+    PlayEffect Red
 
 Show
     AreaLevel >= 71
@@ -1342,6 +1550,18 @@ Show
 Show
     AreaLevel >= 76
     AreaLevel <= 80
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
+
+Show
+    AreaLevel >= 76
+    AreaLevel <= 80
     BaseType == "Perfect Regal Orb"
     SetFontSize 30
     SetTextColor 255 220 0 255
@@ -1393,6 +1613,17 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 100
+
+Show
+    AreaLevel >= 76
+    AreaLevel <= 80
+    BaseType == "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
 
 Show
     AreaLevel >= 76
@@ -1458,6 +1689,16 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    AreaLevel >= 76
+    AreaLevel <= 80
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver" "Crimson Iron" "Scarlet Hide" "Vermilion Gold"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
 
 Show
     AreaLevel >= 76
@@ -1617,6 +1858,18 @@ Show
 Show
     AreaLevel >= 81
     AreaLevel <= 85
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
+
+Show
+    AreaLevel >= 81
+    AreaLevel <= 85
     BaseType == "Perfect Regal Orb"
     SetFontSize 30
     SetTextColor 255 220 0 255
@@ -1668,6 +1921,17 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 100
+
+Show
+    AreaLevel >= 81
+    AreaLevel <= 85
+    BaseType == "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
 
 Show
     AreaLevel >= 81
@@ -1733,6 +1997,16 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    AreaLevel >= 81
+    AreaLevel <= 85
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver" "Crimson Iron" "Scarlet Hide" "Vermilion Gold"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
 
 Show
     AreaLevel >= 81
@@ -1892,6 +2166,18 @@ Show
 Show
     AreaLevel >= 86
     AreaLevel <= 99
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
+
+Show
+    AreaLevel >= 86
+    AreaLevel <= 99
     BaseType == "Perfect Regal Orb"
     SetFontSize 30
     SetTextColor 255 220 0 255
@@ -1943,6 +2229,17 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 100
+
+Show
+    AreaLevel >= 86
+    AreaLevel <= 99
+    BaseType == "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
 
 Show
     AreaLevel >= 86
@@ -2008,6 +2305,16 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    AreaLevel >= 86
+    AreaLevel <= 99
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver" "Crimson Iron" "Scarlet Hide" "Vermilion Gold"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
 
 Show
     AreaLevel >= 86

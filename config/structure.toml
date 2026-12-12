@@ -304,6 +304,10 @@ icon = "Grey"
 text = "0 255 255 255"
 border = "0 255 255 255"
 icon = "Cyan"
+[categories.forgemark]              # family 14: Forgemark / Bloodmark materials (1.0), user 2026-12-12
+text = "255 0 0 255"
+border = "255 0 0 255"
+icon = "Red"
 [categories.gems]                   # family 15
 text = "27 162 155 255"
 border = "27 162 155 255"

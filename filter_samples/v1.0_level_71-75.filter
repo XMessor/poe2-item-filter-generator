@@ -54,6 +54,16 @@ Show
     MinimapIcon 0 Purple Star
 
 Show
+    BaseType == "Sovereign Iron" "Undying Hide" "Eternal Gold" "Bloodvial of Komaki" "Bloodvial of Eldra" "Bloodvial of Rithva" "Bloodvial of Sevira"
+    SetFontSize 35
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 200
+    PlayEffect Red
+    MinimapIcon 0 Red Diamond
+
+Show
     BaseType == "Chaos Orb" "Exalted Orb" "Vaal Orb" "Exceptional Verisium"
     SetFontSize 30
     SetTextColor 0 255 0 255
@@ -87,6 +97,16 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 100
+
+Show
+    BaseType == "Sanguine Iron" "Incurable Hide" "Auric Gold" "Raw Bloodstone"
+    SetFontSize 30
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Red
+    MinimapIcon 1 Red Diamond
 
 Show
     BaseType == "Perfect Orb of Transmutation" "Perfect Orb of Augmentation"
@@ -140,6 +160,23 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    BaseType == "Crimson Copper" "Crimson Leather" "Crimson Silver"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+
+Show
+    BaseType == "Crimson Iron" "Scarlet Hide" "Vermilion Gold"
+    SetFontSize 25
+    SetTextColor 255 0 0 255
+    SetBorderColor 255 0 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+    PlayEffect Red
 
 Show
     BaseType == "Orb of Transmutation" "Orb of Augmentation"

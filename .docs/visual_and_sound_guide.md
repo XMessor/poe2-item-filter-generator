@@ -107,6 +107,7 @@ Whenever a rule enables a minimap icon (`i` in CSV), its size maps directly from
 | `crafting_rare` (Family `14`) | `255 220 0 255` | `255 220 0 255` | `Yellow` | Alchemy, Chance, Regal. |
 | `crafting_forging` (Family `14`) | `160 180 200 255` | `160 180 200 255` | `Grey` | Artificer's Orb & Shard. |
 | `crafting_verisium` (Family `14`) | `0 255 255 255` | `0 255 255 255` | `Cyan` | Verisium, Alloy, Crest. |
+| `forgemark` (Family `14`) | `255 0 0 255` | `255 0 0 255` | `Red` | Forgemark and Bloodmark materials (Iron, Hide, Gold, Crimson upgraders, Raw Bloodstone, Bloodvials). Red border and `Diamond` tell them apart from the catch-all (yellow border, `Cross`). Below its drop level a material keeps its first signal, so one dropped from the inventory still shows. |
 | `gems` (Family `15`) | `27 162 155 255` | `27 162 155 255` | `Cyan` | Uncut Skill, Spirit, and Support Gems. |
 | `lineage` (Family `16`) | `100 150 250 255` | `100 150 250 255` | `Blue` | Named Lineage Support Gems. |
 | `gold` (Family `7`) | *(game default)* | `255 215 0 255` | `Yellow` | Gold border applied on level `3` stacks only. |
