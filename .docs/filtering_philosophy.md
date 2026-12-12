@@ -90,7 +90,7 @@ Sections are always emitted in the exact priority order defined in `config/struc
 
 ### Gems (`band_rules_gems.csv`)
 * **Uncut Skill & Spirit Gems:** Each band shows only the **top 2** achievable gem levels (`3` for the highest reachable level in that band, `2` for one level below) and hides all lower levels.
-* **Uncut Support Gems:** Each band highlights only the **top** achievable support level (`3`), dropping to minimal **level `0`** from band `76–80` onward once support gems are abundant.
+* **Uncut Support Gems:** Every level from a floor up is shown (`3`), lower levels are hidden. Floor by level: `1–15` → L1, `16–35` → L2, `36–50` → L3, `51–60` → L4, `61+` → L5; a band takes the range covering most of it (`31–45` → L3, `46–60` → L4). Shown levels drop to minimal **level `0`** from band `76–80` onward once support gems are abundant.
 * **Lineage Support Gems:** All named Lineage supports are always shown at **level `4`** across every band.
 
 ### Gold (`band_rules_gold.csv`)

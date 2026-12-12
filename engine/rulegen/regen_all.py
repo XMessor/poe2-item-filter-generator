@@ -16,9 +16,9 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-# Gem level maxima per band (.docs/filtering_philosophy.md -> 4. Gems), support at level 0 from band 76.
+# Skill/Spirit gem level maxima per band (.docs/filtering_philosophy.md -> 4. Gems); support gems
+# follow SUPPORT_RANGES in build_gem_rules.py, at level 0 from band 76.
 GEM_ARGS = ["--max-skill", "5", "8", "11", "14", "17", "18", "19", "20", "20",
-            "--max-support", "1", "2", "4", "5", "5", "5", "5", "5", "5",
             "--support-low-from", "76"]
 # output name -> (script, needs the RePoE file, extra arguments)
 GENERATORS = {

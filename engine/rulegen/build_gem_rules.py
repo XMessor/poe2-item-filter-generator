@@ -5,12 +5,13 @@ WHAT: One row per (uncut gem type, gem level) and one row per Lineage support ge
 WHY:  The rule is mechanical; generating the table avoids transcription errors in 43 rows.
 HOW:  Skill/Spirit: the three best levels shown (best -> 3, best-1 -> 2, best-2 -> 1, font 21),
       lower hidden; levels above the band maximum count as best (3) (user, 2026-11-15).
-      Support: only the best level (3); from band min >= support_low_from it drops to 0 (size 20).
+      Support (user 2026-12-12): every level from the band's lowest visible one up (3), from
+      SUPPORT_RANGES; from band min >= support_low_from shown levels drop to 0 (size 20).
       Lineage supports: level 4 in every band, by exact name from RePoE (possessive-named support
       gems, [DNT] placeholders excluded; non-ASCII names become an ASCII "contains" prefix).
-      Skill/Spirit levels above the band maximum count as best (3); support levels above it are "-".
-      Band maximums come from --max-* arguments (sources: RePoE drop_level up to level 14 /
-      support L5, the user's gem table for skill/spirit L15-20). --dry-run prints only.
+      Skill/Spirit levels above the band maximum count as best (3).
+      Skill/Spirit band maximums come from --max-skill (sources: RePoE drop_level up to level 14,
+      the user's gem table for L15-20). --dry-run prints only.
 """
 import argparse
 import csv
@@ -23,6 +24,32 @@ from build_league_rules import ascii_match, load_names
 
 LINEAGE_CLASS = "Support Skill Gem"      # RePoE class id
 LINEAGE_PATTERN = r"\w's "               # possessive name, e.g. "Atziri's Allure"
+# Uncut Support Gem (user 2026-12-12, replaces "only the best level"): (from level, to level,
+# lowest visible gem level). A band takes the range covering most of it; every level from the
+# lowest visible one up shows (3), even above the drop level, so an inventory drop never vanishes.
+SUPPORT_RANGES = [(1, 15, 1), (16, 35, 2), (36, 50, 3), (51, 60, 4), (61, 999, 5)]
+
+
+def range_overlap(entry, band):
+    """Number of levels a (from, to, floor) range shares with a band."""
+    try:
+        low, high, _ = entry
+        return max(0, min(high, band["max"]) - max(low, band["min"]) + 1)
+    except Exception as error:
+        print(f"\033[91mRange overlap failed ({entry}, {band}): {error}\033[0m")
+        raise
+
+
+def support_floor(band):
+    """Lowest visible support level of a band: the range covering most of the band."""
+    try:
+        best = max(SUPPORT_RANGES, key=lambda entry: range_overlap(entry, band))
+        if range_overlap(best, band) == 0:
+            raise ValueError(f"no support range covers band {band}")
+        return best[2]
+    except Exception as error:
+        print(f"\033[91mSupport floor failed ({band}): {error}\033[0m")
+        raise
 
 
 def band_cells(levels, band_max, rule, bands, support_low_from):
@@ -42,11 +69,9 @@ def band_cells(levels, band_max, rule, bands, support_low_from):
                         cells.append("1")
                     else:
                         cells.append("H")
-                elif level > best:
-                    cells.append("-")
-                else:
-                    top = "0" if band["min"] >= support_low_from else "3"
-                    cells.append(top if level == best else "H")
+                else:   # "from_floor": support gems, SUPPORT_RANGES
+                    shown = "0" if band["min"] >= support_low_from else "3"
+                    cells.append(shown if level >= support_floor(band) else "H")
             table[level] = cells
         return table
     except Exception as error:
@@ -76,7 +101,7 @@ def build_rows(bands, args):
         specs = [
             ("Uncut Skill Gem", 15, range(1, 21), args.max_skill, "top_two"),
             ("Uncut Spirit Gem", 15, range(4, 21), args.max_skill, "top_two"),
-            ("Uncut Support Gem", 15, range(1, 6), args.max_support, "best_only"),
+            ("Uncut Support Gem", 15, range(1, 6), [None] * len(bands), "from_floor"),
         ]
         for name, family, levels, band_max, rule in specs:
             if len(band_max) != len(bands):
@@ -95,7 +120,6 @@ def main():
     parser.add_argument("structure")
     parser.add_argument("output_csv")
     parser.add_argument("--max-skill", type=int, nargs="+", required=True)
-    parser.add_argument("--max-support", type=int, nargs="+", required=True)
     parser.add_argument("--support-low-from", type=int, required=True)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
