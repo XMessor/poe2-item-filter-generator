@@ -30,7 +30,7 @@ Sections are always emitted in the exact priority order defined in `config/struc
 | 2 | `currency` | Orbs, shards, crafting mats, and top-tier drops (`Divine`, `Mirror`, `Fracturing`, `Annulment`, `Hinekora's Lock`, `Starlit Ore`) | Valuable drops stand out immediately regardless of item class. |
 | 3 | `league` | Essences, catalysts, Delirium liquids, Expedition artifacts/coinage, splinters, keys, desecrated bones, and omens | Specialized league crafting/collectible drops. |
 | 4 | `socketables` | Runes, Soul Cores, Idols, and named `@65` socketable drops | Distinct socketable progression rules. |
-| 5 | `map_items` | Waystones (tiered by `WaystoneTier`), Tablets, Pinnacle Keys, Vault Keys, Relics, and Trial Coins | Endgame progression drops before general gear. |
+| 5 | `map_items` | Waystones (tiered by `WaystoneTier`), Tablets, Pinnacle Keys, Vault Keys, Relics, Trial Coins, and Inscribed Ultimatum | Endgame progression drops before general gear. |
 | 6 | `jewels_quest` | Time-Lost Jewels first, standard Jewels by rarity, and Quest Items | Time-Lost Jewels are checked first so they override generic jewel rarity rules. |
 | 7 | `gems` | Uncut Skill, Spirit, and Support Gems (by `GemLevel`), plus Lineage Support Gems | Shows only progression-relevant uncut gem levels and all Lineage supports. |
 | 8 | `gold` | Gold stacks filtered by `StackSize` (highest stacks first) | Small stacks are suppressed early while meaningful piles stay visible. |
@@ -81,7 +81,7 @@ Sections are always emitted in the exact priority order defined in `config/struc
   * `71–75`: `T10–11` → `3` (icon), `T7–9` → `2`, `T4–6` → `1`, `T1–3` → `0`
   * `76–80`: `T15–16` → `3` (icon), `T12–14` → `2`, `T9–11` → `1`, `T6–8` → `0`, `≤T5` → hidden
   * `81–99`: `T16` → `3` (icon), `T14–15` → `2`, `T11–13` → `1`, `T8–10` → `0`, `≤T7` → hidden
-* **Tablets, Keys & Trial items:** Normal/Magic Tablets (`2`), Rare Tablets (`3`), `Pinnacle Keys` (`4`), `Vault Keys` (`3`), `Relics` (`2`), and `Trial Coins` (`2`) are always shown with minimap icons.
+* **Tablets, Keys & Trial items:** Normal/Magic Tablets (`2`), Rare Tablets (`3`), `Pinnacle Keys` (`4`), `Vault Keys` (`3`), `Relics` (`2`), `Trial Coins` (`2`), and `Inscribed Ultimatum` (`2`) are always shown with minimap icons.
 
 ### Jewels & Quest Items (`band_rules_jewels_quest.csv`)
 * **Time-Lost Jewels:** Matched first at **level `4`** with beam and icon regardless of rarity.

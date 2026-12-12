@@ -80,7 +80,7 @@ If you want to overhaul whole categories or add new rules, copy the file into yo
 | `band_rules_league.csv` | Script-generated | Essences, catalysts, liquids, Expedition, splinters, keys, bones, omens |
 | `band_rules_socketables.csv` | Script-generated | Runes, soul cores, idols, and named `@65` socketables |
 | `band_rules_flasks.csv` | Script-generated | Life/Mana flasks and Charms |
-| `band_rules_map_items.csv` | Script-generated | Waystones, Tablets, Pinnacle/Vault keys, Relics, Trial Coins |
+| `band_rules_map_items.csv` | Script-generated | Waystones, Tablets, Pinnacle/Vault keys, Relics, Trial Coins, Inscribed Ultimatum |
 
 ### Cell Syntax (`0–5`, `b`, `i`, `H`, `-`)
 Every band cell (`1-15` … `86-99`) follows a strict ASCII notation:

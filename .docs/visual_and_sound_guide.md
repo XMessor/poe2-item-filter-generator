@@ -61,7 +61,7 @@ Every item belongs to one **Sound Family**. The **Sound ID** tells your ears *wh
 | `3` | Unique & rarer | `Pentagon` | All `Unique` items across every class |
 | `4` | Chaos tier | `Diamond` | Chaos Orb, Exalted Orb, Vaal Orb, Exceptional Verisium |
 | `5` | Jeweller's & Desecrated bones | `Diamond` | Jeweller's Orbs and Desecrated bones |
-| `6` | Map & endgame items | `Square` | Waystones, Tablets, Pinnacle Keys, Vault Keys, Relics, Trial Coins |
+| `6` | Map & endgame items | `Square` | Waystones, Tablets, Pinnacle Keys, Vault Keys, Relics, Trial Coins, Inscribed Ultimatum |
 | `7` | Catch-all (& Gold) | `Cross` | Unmatched safety-net items (Gold also uses ID `7` on level `3` piles) |
 | `8` | Collectibles | `Triangle` | Essences, Catalysts, Delirium Liquids, Expedition Artifacts/Coinage, Splinters, Keys |
 | `9` | Omens | `Moon` | All Omens |
@@ -95,7 +95,7 @@ Whenever a rule enables a minimap icon (`i` in CSV), its size maps directly from
 | `collectibles` (Family `8`) | `255 0 150 255` | `255 0 150 255` | `Pink` | Distinguished from Families `5` & `9` by `Triangle` shape. |
 | `jewellers_bones` (Family `5`) | `255 150 200 255` | `255 150 200 255` | `Pink` | Distinguished by `Diamond` shape. |
 | `omens` (Family `9`) | `200 100 255 255` | `200 100 255 255` | `Pink` | Distinguished by `Moon` shape. |
-| `map_items` (Family `6`) | `230 195 145 255` | `215 160 100 255` border, `22 12 4 245` background | `Brown` | Waystones, Tablets, Keys, Trial Coins: light sand text and border on a near-black brown background (play-test 2026-12-12; the old brown on brown was hard to read). Waystone level 3 (`3i`): font `30`, sound `6` / `100`, `Brown Square` icon. |
+| `map_items` (Family `6`) | `230 195 145 255` | `215 160 100 255` border, `22 12 4 245` background | `Brown` | Waystones, Tablets, Keys, Trial Coins, Inscribed Ultimatum: light sand text and border on a near-black brown background (play-test 2026-12-12; the old brown on brown was hard to read). Waystone level 3 (`3i`): font `30`, sound `6` / `100`, `Brown Square` icon. |
 | `relics` (Family `6`) | *(game default)* | `215 160 100 255` border, `22 12 4 245` background | `Brown` | Relics: as `map_items`, but without a text colour, so the rarity colour shows. |
 | `catch_all` (Family `7`) | `255 0 0 255` | `255 255 0 255` | `Red` | High-contrast warning red text with yellow border. |
 | `quality_improvers` (Family `10`) | `200 200 0 255` | `200 200 0 255` | `Yellow` | Whetstone, Scrap, Etcher, Bauble, Gemcutter's. |

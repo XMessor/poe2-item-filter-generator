@@ -21,3 +21,4 @@ name,match,item_class,rarity,family,category,drop_level,waystone_tier,1-15,16-30
 *,class,Vault Keys,any,6,,35,,-,-,3i,3i,3i,3i,3i,3i,3i,drop_level varies per key (35-68)
 *,class,Relics,any,6,relics,1,,2i,2i,2i,2i,2i,2i,2i,2i,2i,drop_level varies per relic (1-78)
 *,class,Trial Coins,any,6,,24,,-,2i,2i,2i,2i,2i,2i,2i,2i,drop_level varies per coin (24-65)
+Inscribed Ultimatum,exact,*,any,6,,1,,2i,2i,2i,2i,2i,2i,2i,2i,2i,"Trial of Chaos key; as Trial Coins; catalog: 1 (Misc Map Items), 39"

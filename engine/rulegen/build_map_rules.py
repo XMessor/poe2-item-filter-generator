@@ -1,6 +1,7 @@
 """Generate config/band_rules_map_items.csv from the agreed map item rule (user, 2026-11-14).
 
-WHAT: Waystone rows per tier (T1-T16) and one row per other map item class; one column per band.
+WHAT: Waystone rows per tier (T1-T16), one row per other map item class and one per map item
+      matched by name (EXACT_ITEMS); one column per band.
 WHY:  The waystone part is mechanical; generating it avoids transcription errors.
 HOW:  Waystones: tier N drops from area level waystone_base + N (T1 @58 per RePoE is the one
       exception, given separately); per band the visible tiers relative to the band's top tier
@@ -33,6 +34,12 @@ OTHER_ITEMS = [
     ("Vault Keys", "any", 35, "3i", "drop_level varies per key (35-68)"),
     ("Relics", "any", 1, "2i", "drop_level varies per relic (1-78)"),
     ("Trial Coins", "any", 24, "2i", "drop_level varies per coin (24-65)"),
+]
+# Map items matched by base name (user 2026-12-12: "same as the Barya"). Inscribed Ultimatum is a
+# class of its own (RePoE UltimatumKey); matching the name avoids relying on that class name.
+# name, rarity, drop level, cell, note
+EXACT_ITEMS = [
+    ("Inscribed Ultimatum", "any", 1, "2i", "Trial of Chaos key; as Trial Coins; catalog: 1 (Misc Map Items), 39"),
 ]
 
 
@@ -68,6 +75,9 @@ def build_rows(bands):
             cells = ["-" if drop > band["max"] else cell for band in bands]
             rows.append(["*", "class", item_class, rarity, "6", CATEGORY_BY_CLASS.get(item_class, ""), str(drop), ""]
                         + cells + [note])
+        for name, rarity, drop, cell, note in EXACT_ITEMS:
+            cells = ["-" if drop > band["max"] else cell for band in bands]
+            rows.append([name, "exact", "*", rarity, "6", "", str(drop), ""] + cells + [note])
         return rows
     except Exception as error:
         print(f"\033[91mRow build failed: {error}\033[0m")
