@@ -95,7 +95,8 @@ Whenever a rule enables a minimap icon (`i` in CSV), its size maps directly from
 | `collectibles` (Family `8`) | `255 0 150 255` | `255 0 150 255` | `Pink` | Distinguished from Families `5` & `9` by `Triangle` shape. |
 | `jewellers_bones` (Family `5`) | `255 150 200 255` | `255 150 200 255` | `Pink` | Distinguished by `Diamond` shape. |
 | `omens` (Family `9`) | `200 100 255 255` | `200 100 255 255` | `Pink` | Distinguished by `Moon` shape. |
-| `map_items` (Family `6`) | `100 75 50 255` | `150 100 75 255` border, `50 25 0 235` background | `Brown` | Waystones, Tablets, Keys, Relics, Trial Coins (border and background from user 2026-11-15, text colour unchanged). Waystone level 3 (`3i`): font `30`, sound `6` / `100`, `Brown Square` icon. |
+| `map_items` (Family `6`) | `230 195 145 255` | `215 160 100 255` border, `22 12 4 245` background | `Brown` | Waystones, Tablets, Keys, Trial Coins: light sand text and border on a near-black brown background (play-test 2026-12-12; the old brown on brown was hard to read). Waystone level 3 (`3i`): font `30`, sound `6` / `100`, `Brown Square` icon. |
+| `relics` (Family `6`) | *(game default)* | `215 160 100 255` border, `22 12 4 245` background | `Brown` | Relics: as `map_items`, but without a text colour, so the rarity colour shows. |
 | `catch_all` (Family `7`) | `255 0 0 255` | `255 255 0 255` | `Red` | High-contrast warning red text with yellow border. |
 | `quality_improvers` (Family `10`) | `200 200 0 255` | `200 200 0 255` | `Yellow` | Whetstone, Scrap, Etcher, Bauble, Gemcutter's. |
 | `jewels_quest` (Family `11`) | `150 255 0 255` | `0 255 0 255` | `Green` | Lime-green text + green border. |

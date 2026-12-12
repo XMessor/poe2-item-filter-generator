@@ -404,9 +404,9 @@ Show
 Show
     Class == "Pinnacle Keys"
     SetFontSize 35
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 200
     MinimapIcon 0 Brown Square
 
@@ -414,9 +414,9 @@ Show
     Class == "Waystones"
     WaystoneTier == 15
     SetFontSize 30
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 100
     MinimapIcon 1 Brown Square
 
@@ -424,9 +424,9 @@ Show
     Class == "Waystones"
     WaystoneTier == 16
     SetFontSize 30
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 100
     MinimapIcon 1 Brown Square
 
@@ -434,18 +434,18 @@ Show
     Class == "Tablet"
     Rarity == Rare
     SetFontSize 30
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 100
     MinimapIcon 1 Brown Square
 
 Show
     Class == "Vault Keys"
     SetFontSize 30
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 100
     MinimapIcon 1 Brown Square
 
@@ -453,54 +453,53 @@ Show
     Class == "Waystones"
     WaystoneTier == 12
     SetFontSize 25
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50
 
 Show
     Class == "Waystones"
     WaystoneTier == 13
     SetFontSize 25
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50
 
 Show
     Class == "Waystones"
     WaystoneTier == 14
     SetFontSize 25
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50
 
 Show
     Class == "Tablet"
     Rarity <= Magic
     SetFontSize 25
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50
     MinimapIcon 2 Brown Square
 
 Show
     Class == "Relics"
     SetFontSize 25
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50
     MinimapIcon 2 Brown Square
 
 Show
     Class == "Trial Coins"
     SetFontSize 25
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50
     MinimapIcon 2 Brown Square
 
@@ -508,49 +507,49 @@ Show
     Class == "Waystones"
     WaystoneTier == 9
     SetFontSize 21
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
 
 Show
     Class == "Waystones"
     WaystoneTier == 10
     SetFontSize 21
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
 
 Show
     Class == "Waystones"
     WaystoneTier == 11
     SetFontSize 21
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
 
 Show
     Class == "Waystones"
     WaystoneTier == 6
     SetFontSize 18
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
 
 Show
     Class == "Waystones"
     WaystoneTier == 7
     SetFontSize 18
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
 
 Show
     Class == "Waystones"
     WaystoneTier == 8
     SetFontSize 18
-    SetTextColor 100 75 50 255
-    SetBorderColor 150 100 75 255
-    SetBackgroundColor 50 25 0 235
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
 
 Hide
     Class == "Waystones"

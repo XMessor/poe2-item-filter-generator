@@ -259,10 +259,16 @@ icon = "Pink"
 text = "200 100 255 255"
 border = "200 100 255 255"
 icon = "Pink"
-[categories.map_items]              # family 6, user 2026-11-14; border and background user 2026-11-15 (all map items)
-text = "100 75 50 255"
-border = "150 100 75 255"
-background = "50 25 0 235"
+[categories.map_items]              # family 6, user 2026-11-14; colours user 2026-12-12 (play-test: the
+                                    # old brown on brown, 100 75 50 / 150 100 75 / 50 25 0, was hard to read)
+text = "230 195 145 255"
+border = "215 160 100 255"
+background = "22 12 4 245"
+icon = "Brown"
+[categories.relics]                 # family 6, Relics: as map_items without a text colour, so the rarity
+                                    # colour shows (user 2026-12-12)
+border = "215 160 100 255"
+background = "22 12 4 245"
 icon = "Brown"
 [categories.catch_all]              # family 7, from v0.5 template
 text = "255 0 0 255"

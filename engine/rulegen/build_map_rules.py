@@ -22,6 +22,9 @@ WAYSTONE_WINDOWS = {
     81: [(16, 16, "3i"), (14, 15, "2"), (11, 13, "1"), (8, 10, "0")],
     86: [(16, 16, "3i"), (14, 15, "2"), (11, 13, "1"), (8, 10, "0")],
 }
+# Colour category per class; a class not listed takes the family default (map_items).
+# Relics (user 2026-12-12): own category without a text colour, so the rarity colour shows.
+CATEGORY_BY_CLASS = {"Relics": "relics"}
 # filter class, rarity, drop level (RePoE minimum), cell, note
 OTHER_ITEMS = [
     ("Tablet", "normal_magic", 65, "2i", ""),
@@ -60,10 +63,11 @@ def build_rows(bands):
         rows = []
         for tier in range(1, 17):
             cells = [waystone_cell(tier, band) for band in bands]
-            rows.append(["*", "class", "Waystones", "any", "6", str(waystone_drop_level(tier)), str(tier)] + cells + [""])
+            rows.append(["*", "class", "Waystones", "any", "6", "", str(waystone_drop_level(tier)), str(tier)] + cells + [""])
         for item_class, rarity, drop, cell, note in OTHER_ITEMS:
             cells = ["-" if drop > band["max"] else cell for band in bands]
-            rows.append(["*", "class", item_class, rarity, "6", str(drop), ""] + cells + [note])
+            rows.append(["*", "class", item_class, rarity, "6", CATEGORY_BY_CLASS.get(item_class, ""), str(drop), ""]
+                        + cells + [note])
         return rows
     except Exception as error:
         print(f"\033[91mRow build failed: {error}\033[0m")
@@ -83,7 +87,7 @@ def main():
         if missing:
             print(f"\033[91mNo waystone window for bands starting at {missing}\033[0m")
             sys.exit(1)
-        header = ["name", "match", "item_class", "rarity", "family", "drop_level", "waystone_tier"] \
+        header = ["name", "match", "item_class", "rarity", "family", "category", "drop_level", "waystone_tier"] \
             + [f"{b['min']}-{b['max']}" for b in bands] + ["note"]
         buffer = io.StringIO()
         writer = csv.writer(buffer, lineterminator="\n")
