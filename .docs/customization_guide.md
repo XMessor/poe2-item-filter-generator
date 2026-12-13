@@ -48,10 +48,10 @@ Put personal adjustments to single items into **`profiles/<name>/overrides.csv`*
 
 ### Column Layout
 ```text
-section,name,match,item_class,rarity,gem_level,waystone_tier,family,category,1-15,16-30,31-45,46-60,61-70,71-75,76-80,81-85,86-99,note
+section,name,match,item_class,rarity,gem_level,waystone_tier,area_min,area_max,family,category,1-15,16-30,31-45,46-60,61-70,71-75,76-80,81-85,86-99,note
 ```
 
-* **Target key (must match exactly one row):** `section` (matching a name from `[output] sections` in `config/structure.toml`), plus the six identity columns (`name`, `match`, `item_class`, `rarity`, `gem_level`, `waystone_tier`). Leave a key column empty where the target row leaves it empty.
+* **Target key (must match exactly one row):** `section` (matching a name from `[output] sections` in `config/structure.toml`), plus the eight identity columns (`name`, `match`, `item_class`, `rarity`, `gem_level`, `waystone_tier`, `area_min`, `area_max`). Leave a key column empty where the target row leaves it empty.
 * **Columns you can override:** `family`, `category`, or any progression band (`1-15` through `86-99`), plus `note` to remind yourself why you changed it.
 * **Empty cells keep the original value:** Only fill in the specific cells you want to change.
 * **Validation guarantee:** Every override row must match **exactly one** existing target row—if a name has a typo or matches zero/multiple rows, `engine.config` catches it and stops before building. *(Overrides modify existing rows; to add a brand-new item rule, add a row to a hand-edited CSV.)*
@@ -91,7 +91,10 @@ Every band cell (`1-15` … `86-99`) follows a strict ASCII notation:
 | `b` | Add a permanent light beam (`PlayEffect`) using the category's named colour | `3b` |
 | `i` | Add a minimap icon (`MinimapIcon`) using the family's shape and volume-based size | `3i` or `4bi` |
 | `H` | Emit an explicit `Hide` block in this band (keeps the item out of `Catch-all`) | `H` |
-| `-` | Item cannot drop in this band (`drop_level > band_max`, checked against RePoE) | `-` |
+| `-` | Item cannot drop in this band (`drop_level > band_max`, checked against RePoE), or the band lies outside the row's AreaLevel window | `-` |
+
+### AreaLevel Window (`area_min`, `area_max`)
+A row may carry its own AreaLevel window: empty means open. Inside a band, only the bounds that cut into the band are written (`AreaLevel >= area_min`, `AreaLevel <= area_max`), so one item can change its signal in the middle of a band. Several rows of the same item with disjoint windows cover the whole level range; in bands outside a row's window its cell is `-` (`engine.config` warns when such a cell is not `-`). Used by `band_rules_gems.csv` for Uncut Skill and Spirit Gems.
 
 ### Special Table: `band_rules_gold.csv`
 In `band_rules_gold.csv`, the band cells hold the **minimum `StackSize`** for that row's importance level (`level` column), while `sound` (`yes`/`no`) and `border` (`yes`/`no`) control exceptions per level:

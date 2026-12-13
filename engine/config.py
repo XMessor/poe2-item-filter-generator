@@ -28,9 +28,10 @@ LOGGER = get_logger("config")
 
 # Format fields of the rule CSVs (.docs/customization_guide.md -> 2.) and game protocol values.
 KNOWN_COLUMNS = {"name", "match", "item_class", "rarity", "family", "category", "drop_level", "gem_level",
-                 "waystone_tier", "level", "sound", "border", "note", "section"}
+                 "waystone_tier", "area_min", "area_max", "level", "sound", "border", "note", "section"}
 # Identity of a rule row; an override row names its target by these columns.
-OVERRIDE_KEY = ("name", "match", "item_class", "rarity", "gem_level", "waystone_tier")
+# area_min / area_max: the row's own AreaLevel window (user 2026-12-13, gems by drop level).
+OVERRIDE_KEY = ("name", "match", "item_class", "rarity", "gem_level", "waystone_tier", "area_min", "area_max")
 MATCH_VALUES = {"exact", "contains", "class"}
 RARITY_VALUES = {"any", "normal_magic", "rare", "unique"}
 YES_NO = {"yes", "no"}
@@ -156,13 +157,32 @@ def check_values(ctx, line, row):
         raise
 
 
+def area_window(row):
+    """(min, max) AreaLevel window of a row; None where the column is empty."""
+    try:
+        return tuple(int(row[column]) if row.get(column) else None for column in ("area_min", "area_max"))
+    except Exception:
+        LOGGER.exception("area_window failed: %r", row)
+        raise
+
+
 def check_cells(ctx, line, row, header):
-    """Cell syntax; a sounding level (2+) needs a family."""
+    """Cell syntax; a sounding level (2+) needs a family; area window values and band overlap."""
     try:
         findings = []
         stack_size_cells = "level" in header
-        for column in band_columns(header):
+        for column in ("area_min", "area_max"):
+            if row.get(column) and not row[column].isdigit():
+                findings.append(Finding("error", ctx.file, line, f"{column} {row[column]!r} is not a number"))
+                return findings
+        low, high = area_window(row)
+        if low is not None and high is not None and low > high:
+            findings.append(Finding("error", ctx.file, line, f"area_min {low} > area_max {high}"))
+        for band, column in zip(ctx.bands, band_columns(header)):
             cell = row.get(column) or ""
+            outside = (low is not None and low > band["max"]) or (high is not None and high < band["min"])
+            if outside and cell != "-":
+                findings.append(Finding("warning", ctx.file, line, f"{column}: {cell!r} outside the area window {low}-{high} (never matches)"))
             if stack_size_cells:
                 if not (cell == "-" or cell.isdigit()):
                     findings.append(Finding("error", ctx.file, line, f"{column}: {cell!r} is not a stack size"))

@@ -637,14 +637,6 @@ Show
     PlayAlertSound 15 50
 
 Show
-    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 18
-    SetFontSize 21
-    SetTextColor 27 162 155 255
-    SetBorderColor 27 162 155 255
-    SetBackgroundColor 0 0 0 235
-
-Show
     BaseType "Uncut Support Gem"
     GemLevel == 5
     SetFontSize 18
@@ -719,6 +711,10 @@ Hide
 Hide
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 17
+
+Hide
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 18
 
 # ===== GOLD ===== #
 

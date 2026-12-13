@@ -73,7 +73,7 @@ Sections are always emitted in the exact priority order defined in `config/struc
 ### League Items & Socketables (`band_rules_league.csv`, `band_rules_socketables.csv`)
 * **Sliding prefix tiers:** Standard **Essences** and core **Runes** shift by tier across bands (`Lesser` → standard → `Greater` → `Perfect`) so older tiers naturally step down as higher ones unlock.
 * **High-value collectibles:** Special Essences (Delirium, Horror, Hysteria, Insanity, Abyss, Breach), `Potent`/`Concentrated` Delirium Liquids, high-tier Omens (`@80`), `Soul Cores`, `Idols`, and named `@65` socketables stay highlighted at **level `3`–`4`** with icons (and beams on the `@65` named socketables).
-* **Below the drop level:** no item with a rule is left without one. In bands below its drop level an item keeps its first signal, so one dropped from the inventory still shows instead of reaching the catch-all. This holds for every rule table (currency, league items, socketables, map items, jewels); the `-` cell notation stays available but no shipped table uses it.
+* **Below the drop level:** no item with a rule is left without one. In bands below its drop level an item keeps its first signal, so one dropped from the inventory still shows instead of reaching the catch-all. This holds for every rule table (currency, league items, socketables, map items, jewels); a `-` cell remains only in the gem table, where a row's AreaLevel window lies outside the band and another row of the same gem level covers it.
 
 ### Map & Endgame Items (`band_rules_map_items.csv`)
 * **Waystones (`WaystoneTier`):** Each endgame band highlights a moving window of tiers—for example:
@@ -90,7 +90,7 @@ Sections are always emitted in the exact priority order defined in `config/struc
 * **Quest Items:** Matched by whole class at **level `3`** with beam and icon across every band.
 
 ### Gems (`band_rules_gems.csv`)
-* **Uncut Skill & Spirit Gems:** Each band shows only the **top 2** achievable gem levels (`3` for the highest reachable level in that band, `2` for one level below) and hides all lower levels.
+* **Uncut Skill & Spirit Gems:** Decided per area level, not per band (`AreaLevel` conditions): the best gem level that drops at the current area level and every level above it show at level `3`, the second best at level `2`, lower levels are hidden. Drop levels: L1 @1, L2 @4, L3 @7, L4 @11, L5 @15, L6 @19, L7 @23, L8 @27, L9 @32, L10 @37, L11 @42, L12 @47, L13 @53, L14–L17 @58, L18 @75, L19 @79, L20 @82. Example: at area level 4 L1 is `2`, L2 and above `3`; at area level 7 L1 is hidden.
 * **Uncut Support Gems:** Every level from a floor up is shown (`3`), lower levels are hidden. Floor by level: `1–15` → L1, `16–35` → L2, `36–50` → L3, `51–60` → L4, `61+` → L5; a band takes the range covering most of it (`31–45` → L3, `46–60` → L4). Shown levels drop to minimal **level `0`** from band `76–80` onward once support gems are abundant.
 * **Lineage Support Gems:** All named Lineage supports are always shown at **level `4`** across every band.
 

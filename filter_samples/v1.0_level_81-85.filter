@@ -620,6 +620,16 @@ Show
 
 Show
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 19
+    AreaLevel <= 81
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 20
     SetFontSize 30
     SetTextColor 27 162 155 255
@@ -629,7 +639,8 @@ Show
 
 Show
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 19
+    GemLevel == 18
+    AreaLevel <= 81
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -638,11 +649,13 @@ Show
 
 Show
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 18
-    SetFontSize 21
+    GemLevel == 19
+    AreaLevel >= 82
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Show
     BaseType "Uncut Support Gem"
@@ -719,6 +732,11 @@ Hide
 Hide
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 17
+
+Hide
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 18
+    AreaLevel >= 82
 
 # ===== GOLD ===== #
 

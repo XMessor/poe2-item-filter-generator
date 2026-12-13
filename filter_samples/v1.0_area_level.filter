@@ -6791,6 +6791,50 @@ Show
 
 Show
     AreaLevel >= 1
+    BaseType "Uncut Skill Gem"
+    GemLevel == 1
+    AreaLevel <= 3
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 1
+    BaseType "Uncut Skill Gem"
+    GemLevel == 2
+    AreaLevel <= 6
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 1
+    BaseType "Uncut Skill Gem"
+    GemLevel == 3
+    AreaLevel <= 10
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 1
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 4
+    AreaLevel <= 14
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 1
     AreaLevel <= 15
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem" "Uncut Support Gem"
     GemLevel == 5
@@ -7010,10 +7054,10 @@ Show
     PlayAlertSound 15 100
 
 Show
-    AreaLevel >= 1
-    AreaLevel <= 15
-    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 4
+    BaseType "Uncut Skill Gem"
+    GemLevel == 1
+    AreaLevel >= 4
+    AreaLevel <= 6
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -7021,26 +7065,55 @@ Show
     PlayAlertSound 15 50
 
 Show
-    AreaLevel >= 1
-    AreaLevel <= 15
     BaseType "Uncut Skill Gem"
-    GemLevel == 3
-    SetFontSize 21
+    GemLevel == 2
+    AreaLevel >= 7
+    AreaLevel <= 10
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    BaseType "Uncut Skill Gem"
+    GemLevel == 3
+    AreaLevel >= 11
+    AreaLevel <= 14
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    AreaLevel <= 15
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 4
+    AreaLevel >= 15
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Hide
-    AreaLevel >= 1
     AreaLevel <= 15
     BaseType "Uncut Skill Gem"
     GemLevel == 1
+    AreaLevel >= 7
 
 Hide
-    AreaLevel >= 1
     AreaLevel <= 15
     BaseType "Uncut Skill Gem"
     GemLevel == 2
+    AreaLevel >= 11
+
+Hide
+    AreaLevel <= 15
+    BaseType "Uncut Skill Gem"
+    GemLevel == 3
+    AreaLevel >= 15
 
 Show
     AreaLevel >= 16
@@ -7061,6 +7134,39 @@ Show
     SetBorderColor 100 150 250 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 16 200
+
+Show
+    AreaLevel >= 16
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 5
+    AreaLevel <= 18
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 16
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 6
+    AreaLevel <= 22
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 16
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 7
+    AreaLevel <= 26
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
 
 Show
     AreaLevel >= 16
@@ -7251,9 +7357,9 @@ Show
 
 Show
     AreaLevel >= 16
-    AreaLevel <= 30
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 7
+    GemLevel == 4
+    AreaLevel <= 18
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -7261,14 +7367,37 @@ Show
     PlayAlertSound 15 50
 
 Show
-    AreaLevel >= 16
-    AreaLevel <= 30
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 6
-    SetFontSize 21
+    GemLevel == 5
+    AreaLevel >= 19
+    AreaLevel <= 22
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 6
+    AreaLevel >= 23
+    AreaLevel <= 26
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    AreaLevel <= 30
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 7
+    AreaLevel >= 27
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Hide
     AreaLevel >= 16
@@ -7289,16 +7418,22 @@ Hide
     GemLevel == 3
 
 Hide
-    AreaLevel >= 16
     AreaLevel <= 30
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 4
+    AreaLevel >= 19
 
 Hide
-    AreaLevel >= 16
     AreaLevel <= 30
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 5
+    AreaLevel >= 23
+
+Hide
+    AreaLevel <= 30
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 6
+    AreaLevel >= 27
 
 Show
     AreaLevel >= 31
@@ -7319,6 +7454,39 @@ Show
     SetBorderColor 100 150 250 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 16 200
+
+Show
+    AreaLevel >= 31
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 8
+    AreaLevel <= 31
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 31
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 9
+    AreaLevel <= 36
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 31
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 10
+    AreaLevel <= 41
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
 
 Show
     AreaLevel >= 31
@@ -7465,9 +7633,9 @@ Show
 
 Show
     AreaLevel >= 31
-    AreaLevel <= 45
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 10
+    GemLevel == 7
+    AreaLevel <= 31
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -7475,14 +7643,37 @@ Show
     PlayAlertSound 15 50
 
 Show
-    AreaLevel >= 31
-    AreaLevel <= 45
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 9
-    SetFontSize 21
+    GemLevel == 8
+    AreaLevel >= 32
+    AreaLevel <= 36
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 9
+    AreaLevel >= 37
+    AreaLevel <= 41
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    AreaLevel <= 45
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 10
+    AreaLevel >= 42
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Hide
     AreaLevel >= 31
@@ -7521,16 +7712,22 @@ Hide
     GemLevel == 6
 
 Hide
-    AreaLevel >= 31
     AreaLevel <= 45
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 7
+    AreaLevel >= 32
 
 Hide
-    AreaLevel >= 31
     AreaLevel <= 45
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 8
+    AreaLevel >= 37
+
+Hide
+    AreaLevel <= 45
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 9
+    AreaLevel >= 42
 
 Show
     AreaLevel >= 46
@@ -7554,9 +7751,42 @@ Show
 
 Show
     AreaLevel >= 46
-    AreaLevel <= 60
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 11
+    AreaLevel <= 46
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 46
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 12
+    AreaLevel <= 52
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 46
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 13
+    AreaLevel <= 57
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 46
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 14
+    AreaLevel <= 57
     SetFontSize 30
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -7565,9 +7795,9 @@ Show
 
 Show
     AreaLevel >= 46
-    AreaLevel <= 60
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 15
+    AreaLevel <= 57
     SetFontSize 30
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -7576,9 +7806,9 @@ Show
 
 Show
     AreaLevel >= 46
-    AreaLevel <= 60
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 16
+    AreaLevel <= 57
     SetFontSize 30
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -7653,9 +7883,9 @@ Show
 
 Show
     AreaLevel >= 46
-    AreaLevel <= 60
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 13
+    GemLevel == 10
+    AreaLevel <= 46
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -7663,14 +7893,37 @@ Show
     PlayAlertSound 15 50
 
 Show
-    AreaLevel >= 46
-    AreaLevel <= 60
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 12
-    SetFontSize 21
+    GemLevel == 11
+    AreaLevel >= 47
+    AreaLevel <= 52
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 12
+    AreaLevel >= 53
+    AreaLevel <= 57
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    AreaLevel <= 60
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 16
+    AreaLevel >= 58
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Hide
     AreaLevel >= 46
@@ -7727,16 +7980,40 @@ Hide
     GemLevel == 9
 
 Hide
-    AreaLevel >= 46
     AreaLevel <= 60
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 10
+    AreaLevel >= 47
 
 Hide
-    AreaLevel >= 46
     AreaLevel <= 60
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 11
+    AreaLevel >= 53
+
+Hide
+    AreaLevel <= 60
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 12
+    AreaLevel >= 58
+
+Hide
+    AreaLevel <= 60
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 13
+    AreaLevel >= 58
+
+Hide
+    AreaLevel <= 60
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 14
+    AreaLevel >= 58
+
+Hide
+    AreaLevel <= 60
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 15
+    AreaLevel >= 58
 
 Show
     AreaLevel >= 61
@@ -7823,16 +8100,6 @@ Show
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 15 50
-
-Show
-    AreaLevel >= 61
-    AreaLevel <= 70
-    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 15
-    SetFontSize 21
-    SetTextColor 27 162 155 255
-    SetBorderColor 27 162 155 255
-    SetBackgroundColor 0 0 0 235
 
 Hide
     AreaLevel >= 61
@@ -7918,6 +8185,12 @@ Hide
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 14
 
+Hide
+    AreaLevel >= 61
+    AreaLevel <= 70
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 15
+
 Show
     AreaLevel >= 71
     AreaLevel <= 75
@@ -7937,6 +8210,17 @@ Show
     SetBorderColor 100 150 250 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 16 200
+
+Show
+    AreaLevel >= 71
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 17
+    AreaLevel <= 74
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
 
 Show
     AreaLevel >= 71
@@ -7984,9 +8268,9 @@ Show
 
 Show
     AreaLevel >= 71
-    AreaLevel <= 75
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 17
+    GemLevel == 16
+    AreaLevel <= 74
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -7994,14 +8278,15 @@ Show
     PlayAlertSound 15 50
 
 Show
-    AreaLevel >= 71
     AreaLevel <= 75
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 16
-    SetFontSize 21
+    GemLevel == 17
+    AreaLevel >= 75
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Hide
     AreaLevel >= 71
@@ -8093,6 +8378,12 @@ Hide
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 15
 
+Hide
+    AreaLevel <= 75
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 16
+    AreaLevel >= 75
+
 Show
     AreaLevel >= 76
     AreaLevel <= 80
@@ -8112,6 +8403,17 @@ Show
     SetBorderColor 100 150 250 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 16 200
+
+Show
+    AreaLevel >= 76
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 18
+    AreaLevel <= 78
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
 
 Show
     AreaLevel >= 76
@@ -8137,9 +8439,9 @@ Show
 
 Show
     AreaLevel >= 76
-    AreaLevel <= 80
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 18
+    GemLevel == 17
+    AreaLevel <= 78
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -8147,14 +8449,15 @@ Show
     PlayAlertSound 15 50
 
 Show
-    AreaLevel >= 76
     AreaLevel <= 80
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 17
-    SetFontSize 21
+    GemLevel == 18
+    AreaLevel >= 79
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Show
     AreaLevel >= 76
@@ -8262,6 +8565,12 @@ Hide
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 16
 
+Hide
+    AreaLevel <= 80
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 17
+    AreaLevel >= 79
+
 Show
     AreaLevel >= 81
     AreaLevel <= 85
@@ -8284,6 +8593,17 @@ Show
 
 Show
     AreaLevel >= 81
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 19
+    AreaLevel <= 81
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    AreaLevel >= 81
     AreaLevel <= 85
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 20
@@ -8295,9 +8615,9 @@ Show
 
 Show
     AreaLevel >= 81
-    AreaLevel <= 85
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 19
+    GemLevel == 18
+    AreaLevel <= 81
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -8305,14 +8625,15 @@ Show
     PlayAlertSound 15 50
 
 Show
-    AreaLevel >= 81
     AreaLevel <= 85
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 18
-    SetFontSize 21
+    GemLevel == 19
+    AreaLevel >= 82
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Show
     AreaLevel >= 81
@@ -8426,6 +8747,12 @@ Hide
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 17
 
+Hide
+    AreaLevel <= 85
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 18
+    AreaLevel >= 82
+
 Show
     AreaLevel >= 86
     AreaLevel <= 99
@@ -8467,16 +8794,6 @@ Show
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 15 50
-
-Show
-    AreaLevel >= 86
-    AreaLevel <= 99
-    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 18
-    SetFontSize 21
-    SetTextColor 27 162 155 255
-    SetBorderColor 27 162 155 255
-    SetBackgroundColor 0 0 0 235
 
 Show
     AreaLevel >= 86
@@ -8589,6 +8906,12 @@ Hide
     AreaLevel <= 99
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 17
+
+Hide
+    AreaLevel >= 86
+    AreaLevel <= 99
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 18
 
 # ===== GOLD ===== #
 

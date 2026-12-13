@@ -36,7 +36,7 @@ A manual fix of a generated item goes into `overrides.csv`. The other CSVs are h
 file itself is the source.
 
 **The `overrides.csv` format:** columns `section` (a section name from `structure.toml` `[output]
-sections`), the key (`name`, `match`, `item_class`, `rarity`, `gem_level`, `waystone_tier`, as in
+sections`), the key (`name`, `match`, `item_class`, `rarity`, `gem_level`, `waystone_tier`, `area_min`, `area_max`, as in
 the target row; empty where the target row is empty too), then the columns that can be changed
 (`family`, `category`, the bands) and `note` (the reason). An empty cell keeps the generated value.
 Every row must hit exactly one target row, otherwise `engine.config` reports an error. A new item

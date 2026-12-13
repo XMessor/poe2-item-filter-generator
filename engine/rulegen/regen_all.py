@@ -18,8 +18,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 # Skill/Spirit gem level maxima per band (.docs/filtering_philosophy.md -> 4. Gems); support gems
 # follow SUPPORT_RANGES in build_gem_rules.py, at level 0 from band 76.
-GEM_ARGS = ["--max-skill", "5", "8", "11", "14", "17", "18", "19", "20", "20",
-            "--support-low-from", "76"]
+# Skill/Spirit gems need no arguments: AreaLevel windows from their drop levels (user 2026-12-13).
+GEM_ARGS = ["--support-low-from", "76"]
 # output name -> (script, needs the RePoE file, extra arguments)
 GENERATORS = {
     "band_rules_gems.csv": ("build_gem_rules.py", True, GEM_ARGS),

@@ -118,7 +118,7 @@ A player profile (`--profile profiles/<name>`) holds only the files the player c
 | Script | Output File | How It Works |
 |---|---|---|
 | `regen_all.py` | *(all 5 generated CSVs)* | Runs all five generators below in subprocesses (`--out-dir` supports regression checks against `config/`; `--dry-run` prints without writing). |
-| `build_gem_rules.py` | `config/band_rules_gems.csv` | Builds rows for Uncut Skill/Spirit gems (top 2 levels visible), Support gems (top level visible, dropping to `0` from band `76+`), and exact/ASCII-matched Lineage support gems (`level 4`). |
+| `build_gem_rules.py` | `config/band_rules_gems.csv` | Builds rows for Uncut Skill/Spirit gems (one row per gem level and `area_min`/`area_max` window: best dropping level and above `3`, second best `2`, lower `H`; drop levels from the data, `SKILL_DROP_OVERRIDES` from L14), Support gems (from a per-band floor up, `SUPPORT_RANGES`, dropping to `0` from band `76+`), and exact/ASCII-matched Lineage support gems (`level 4`). |
 | `build_map_rules.py` | `config/band_rules_map_items.csv` | Generates `T1–T16` Waystone rows via moving `WAYSTONE_WINDOWS` plus class rows for `Tablet`, `Pinnacle Keys`, `Vault Keys`, `Relics`, and `Trial Coins`, plus name rows (`EXACT_ITEMS`: `Inscribed Ultimatum`). |
 | `build_league_rules.py` | `config/band_rules_league.csv` | Matches `StackableCurrency` and `BrequelFruit` RePoE items against ordered regex `GROUPS` (first match wins) and uses `ascii_match()` for non-ASCII names. Provides shared helpers imported by `build_gem_rules.py` and `build_socketable_rules.py`. |
 | `build_socketable_rules.py` | `config/band_rules_socketables.csv` | Matches RePoE `SoulCore` items (runes, soul cores, idols, `@65` named socketables) using `build_league_rules.run()`. |

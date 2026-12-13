@@ -118,12 +118,12 @@ Every rule CSV has one column per band (`1-15`, `16-30`, `31-45`, `46-60`, `61-7
 Columns (the header of `config/overrides.csv`):
 
 ```
-section,name,match,item_class,rarity,gem_level,waystone_tier,family,category,1-15,16-30,31-45,46-60,61-70,71-75,76-80,81-85,86-99,note
+section,name,match,item_class,rarity,gem_level,waystone_tier,area_min,area_max,family,category,1-15,16-30,31-45,46-60,61-70,71-75,76-80,81-85,86-99,note
 ```
 
 - `section`: the section of the item (`currency`, `league`, `socketables`, `map_items`,
   `jewels_quest`, `gems`, `flasks`, …).
-- The key `name,match,item_class,rarity,gem_level,waystone_tier` must match **exactly one** row
+- The key `name,match,item_class,rarity,gem_level,waystone_tier,area_min,area_max` must match **exactly one** row
   of that section's CSV in `config/`. Copy the values from that row; leave a key column empty
   where that CSV has no such column or the row leaves it empty.
 - Fill only the cells you change; an empty cell keeps the default. Put the reason in `note`.

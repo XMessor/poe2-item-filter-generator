@@ -42,8 +42,10 @@ def condition_lines(rule, area_level):
     try:
         lines = []
         if area_level:
-            lines.append(f"AreaLevel >= {rule.band['min']}")
-            lines.append(f"AreaLevel <= {rule.band['max']}")
+            # a row's own AreaLevel bound lies inside the band (sections.area_conditions): it replaces the band's
+            own = {condition.operator for condition in rule.conditions if condition.keyword == "AreaLevel"}
+            lines += [] if ">=" in own else [f"AreaLevel >= {rule.band['min']}"]
+            lines += [] if "<=" in own else [f"AreaLevel <= {rule.band['max']}"]
         for condition in rule.conditions:
             values = " ".join(f'"{value}"' if isinstance(value, str) and condition.keyword in ("BaseType", "Class")
                               else str(value) for value in condition.values)

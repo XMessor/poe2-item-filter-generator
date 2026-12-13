@@ -25,6 +25,8 @@ RARITY_CONDITIONS = {
     "normal_magic": Condition("Rarity", "<=", ("Magic",)),
 }
 EXTRA_CONDITION_COLUMNS = {"gem_level": "GemLevel", "waystone_tier": "WaystoneTier"}
+# The row's own AreaLevel window (user 2026-12-13): only the bounds that cut into the band are written.
+AREA_COLUMNS = (("area_min", ">="), ("area_max", "<="))
 
 
 # ----------------------------------------------------------------------------------------------
@@ -67,21 +69,37 @@ def resolve_category(row, structure):
         raise
 
 
-def extra_conditions(row):
-    """GemLevel / WaystoneTier conditions of a row (empty cell = no condition)."""
+def area_conditions(row, band):
+    """AreaLevel conditions of a row's window inside one band (a bound outside the band is dropped)."""
+    try:
+        conditions = []
+        for column, operator in AREA_COLUMNS:
+            if not row.get(column):
+                continue
+            value = int(row[column])
+            if (operator == ">=" and value > band["min"]) or (operator == "<=" and value < band["max"]):
+                conditions.append(Condition("AreaLevel", operator, (value,)))
+        return tuple(conditions)
+    except Exception:
+        LOGGER.exception("area_conditions failed: %r", row)
+        raise
+
+
+def extra_conditions(row, band):
+    """GemLevel / WaystoneTier / AreaLevel conditions of a row (empty cell = no condition)."""
     try:
         return tuple(Condition(keyword, "==", (int(row[column]),))
-                     for column, keyword in EXTRA_CONDITION_COLUMNS.items() if row.get(column))
+                     for column, keyword in EXTRA_CONDITION_COLUMNS.items() if row.get(column)) + area_conditions(row, band)
     except Exception:
         LOGGER.exception("extra_conditions failed: %r", row)
         raise
 
 
-def group_key(row, spec, structure):
+def group_key(row, spec, structure, band):
     """Rows with equal keys merge; Hide rules ignore style, so they merge more widely."""
     try:
         base = (row.get("match"), row.get("item_class", "*"), row.get("rarity", "any"),
-                extra_conditions(row), spec)
+                extra_conditions(row, band), spec)
         if not spec.visible:
             return base + (None, None)
         family = None if row.get("family") == "-" else row.get("family")
@@ -120,7 +138,7 @@ def band_rules(section_name, band, column, rows, structure):
             spec = parse_cell(row[column])
             if spec is None:
                 continue
-            groups.setdefault(group_key(row, spec, structure), []).append(row["name"])
+            groups.setdefault(group_key(row, spec, structure, band), []).append(row["name"])
         rules = []
         for (match, item_class, rarity, extra, spec, family, category), names in groups.items():
             rules.append(Rule(section=section_name, band=band, visible=spec.visible,

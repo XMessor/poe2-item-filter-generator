@@ -643,6 +643,36 @@ Show
 
 Show
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 8
+    AreaLevel <= 31
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 9
+    AreaLevel <= 36
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 10
+    AreaLevel <= 41
+    SetFontSize 30
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 100
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 11
     SetFontSize 30
     SetTextColor 27 162 155 255
@@ -760,7 +790,19 @@ Show
 
 Show
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
-    GemLevel == 10
+    GemLevel == 7
+    AreaLevel <= 31
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 8
+    AreaLevel >= 32
+    AreaLevel <= 36
     SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
@@ -770,10 +812,23 @@ Show
 Show
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 9
-    SetFontSize 21
+    AreaLevel >= 37
+    AreaLevel <= 41
+    SetFontSize 25
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
+
+Show
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 10
+    AreaLevel >= 42
+    SetFontSize 25
+    SetTextColor 27 162 155 255
+    SetBorderColor 27 162 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 15 50
 
 Hide
     BaseType "Uncut Skill Gem" "Uncut Support Gem"
@@ -802,10 +857,17 @@ Hide
 Hide
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 7
+    AreaLevel >= 32
 
 Hide
     BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
     GemLevel == 8
+    AreaLevel >= 37
+
+Hide
+    BaseType "Uncut Skill Gem" "Uncut Spirit Gem"
+    GemLevel == 9
+    AreaLevel >= 42
 
 # ===== GOLD ===== #
 
