@@ -6,13 +6,16 @@ WHY:  The waystone part is mechanical; generating it avoids transcription errors
 HOW:  Waystones: tier N drops from area level waystone_base + N (T1 @58 per RePoE is the one
       exception, given separately); per band the visible tiers relative to the band's top tier
       follow the windows below. Other classes: one fixed cell from their RePoE drop level on.
-      Icons: level-3 waystones and every other map item ("i"). --dry-run prints only.
+      Icons: level-3 waystones and every other map item ("i"). No "-" cells: below its drop
+      level an item keeps its first signal (user 2026-12-13, fill_dashes). --dry-run prints only.
 """
 import argparse
 import csv
 import io
 import sys
 import tomllib
+
+from build_league_rules import fill_dashes
 
 # band min -> list of (lowest tier, highest tier, cell); tiers not listed but droppable are hidden
 WAYSTONE_WINDOWS = {
@@ -69,14 +72,14 @@ def build_rows(bands):
     try:
         rows = []
         for tier in range(1, 17):
-            cells = [waystone_cell(tier, band) for band in bands]
+            cells = fill_dashes([waystone_cell(tier, band) for band in bands])
             rows.append(["*", "class", "Waystones", "any", "6", "", str(waystone_drop_level(tier)), str(tier)] + cells + [""])
         for item_class, rarity, drop, cell, note in OTHER_ITEMS:
-            cells = ["-" if drop > band["max"] else cell for band in bands]
+            cells = fill_dashes(["-" if drop > band["max"] else cell for band in bands])
             rows.append(["*", "class", item_class, rarity, "6", CATEGORY_BY_CLASS.get(item_class, ""), str(drop), ""]
                         + cells + [note])
         for name, rarity, drop, cell, note in EXACT_ITEMS:
-            cells = ["-" if drop > band["max"] else cell for band in bands]
+            cells = fill_dashes(["-" if drop > band["max"] else cell for band in bands])
             rows.append([name, "exact", "*", rarity, "6", "", str(drop), ""] + cells + [note])
         return rows
     except Exception as error:

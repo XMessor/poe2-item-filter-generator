@@ -6,7 +6,8 @@ WHY:  Exact names avoid ambiguous substring matches (e.g. "Refined" also matches
       taking names from RePoE avoids typing them.
 HOW:  Each item is assigned to the FIRST group whose regex matches (order = priority). A group
       has either fixed per-band cells (tiered essences) or one cell applied from the item's
-      RePoE drop level on ("-" before). Prints group counts; --dry-run writes nothing.
+      RePoE drop level on. No "-" cells: below the drop level an item keeps its first signal
+      (user 2026-12-13, fill_dashes). Prints group counts; --dry-run writes nothing.
 """
 import argparse
 import csv
@@ -92,6 +93,17 @@ def ascii_match(name, class_names):
         raise
 
 
+def fill_dashes(cells):
+    """Replace every "-" with the first real signal, so an inventory drop below the drop level
+    keeps a label instead of reaching the catch-all (user 2026-12-13)."""
+    try:
+        first = next((cell for cell in cells if cell != "-"), "-")
+        return [first if cell == "-" else cell for cell in cells]
+    except Exception as error:
+        print(f"\033[91mDash fill failed ({cells}): {error}\033[0m")
+        raise
+
+
 def assign_rows(by_class, bands, groups=GROUPS, min_drop=MIN_DROP):
     try:
         rows, counts, taken = [], {}, set()
@@ -102,6 +114,7 @@ def assign_rows(by_class, bands, groups=GROUPS, min_drop=MIN_DROP):
                 if name in taken or not re.search(pattern, name) or drop < min_drop.get(label, 0):
                     continue
                 cells = fixed if fixed else ["-" if drop > band["max"] else cell for band in bands]
+                cells = fill_dashes(cells)
                 match_name, match = ascii_match(name, all_names)
                 rows.append([match_name, match, str(family), str(drop)] + list(cells) + [label])
                 taken.add(name)

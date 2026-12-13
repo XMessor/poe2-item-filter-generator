@@ -17,13 +17,41 @@ Show
 # ===== CURRENCY ===== #
 
 Show
-    BaseType == "Fracturing Orb"
+    BaseType == "Divine Orb" "Fracturing Orb" "Mirror of Kalandra"
     SetFontSize 35
     SetTextColor 0 0 0 255
     SetBorderColor 255 0 255 255
     SetBackgroundColor 255 0 255 255
     PlayAlertSound 1 200
     PlayEffect Purple
+    MinimapIcon 0 Purple Star
+
+Show
+    BaseType == "Hinekora's Lock"
+    SetFontSize 35
+    SetTextColor 0 0 0 255
+    SetBorderColor 255 0 255 255
+    SetBackgroundColor 255 0 255 255
+    PlayAlertSound 1 200
+    MinimapIcon 0 Purple Star
+
+Show
+    BaseType == "Perfect Chaos Orb" "Perfect Exalted Orb"
+    SetFontSize 35
+    SetTextColor 0 255 0 255
+    SetBorderColor 0 255 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 4 200
+    PlayEffect Green
+    MinimapIcon 0 Green Diamond
+
+Show
+    BaseType == "Orb of Annulment"
+    SetFontSize 35
+    SetTextColor 255 0 255 255
+    SetBorderColor 255 0 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 1 200
     MinimapIcon 0 Purple Star
 
 Show
@@ -46,12 +74,50 @@ Show
     MinimapIcon 0 Red Diamond
 
 Show
-    BaseType == "Chaos Orb" "Exalted Orb"
+    BaseType == "Perfect Regal Orb"
+    SetFontSize 30
+    SetTextColor 255 220 0 255
+    SetBorderColor 255 220 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Diamond
+
+Show
+    BaseType == "Chaos Orb" "Exalted Orb" "Vaal Orb" "Exceptional Verisium"
     SetFontSize 30
     SetTextColor 0 255 0 255
     SetBorderColor 0 255 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 4 100
+
+Show
+    BaseType == "Greater Chaos Orb" "Greater Exalted Orb"
+    SetFontSize 30
+    SetTextColor 0 255 0 255
+    SetBorderColor 0 255 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 4 100
+    PlayEffect Green
+
+Show
+    BaseType == "Greater Jeweller's Orb"
+    SetFontSize 30
+    SetTextColor 255 150 200 255
+    SetBorderColor 255 150 200 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 5 100
+    PlayEffect Pink
+
+Show
+    BaseType == "Perfect Jeweller's Orb"
+    SetFontSize 30
+    SetTextColor 255 150 200 255
+    SetBorderColor 255 150 200 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 5 100
+    PlayEffect Pink
+    MinimapIcon 1 Pink Diamond
 
 Show
     BaseType == "Gemcutter's Prism"
@@ -82,6 +148,16 @@ Show
     PlayAlertSound 14 50
 
 Show
+    BaseType == "Perfect Orb of Transmutation" "Perfect Orb of Augmentation"
+    SetFontSize 25
+    SetTextColor 136 136 255 255
+    SetBorderColor 136 136 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+    PlayEffect Blue
+    MinimapIcon 2 Blue Diamond
+
+Show
     BaseType == "Artificer's Orb"
     SetFontSize 25
     SetTextColor 160 180 200 255
@@ -96,6 +172,15 @@ Show
     SetBorderColor 255 220 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 14 50
+
+Show
+    BaseType == "Greater Regal Orb"
+    SetFontSize 25
+    SetTextColor 255 220 0 255
+    SetBorderColor 255 220 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 50
+    PlayEffect Yellow
 
 Show
     Class == "Stackable Currency"
@@ -121,6 +206,14 @@ Show
     SetBorderColor 200 200 0 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 10 50
+
+Show
+    BaseType == "Greater Orb of Transmutation" "Greater Orb of Augmentation"
+    SetFontSize 21
+    SetTextColor 136 136 255 255
+    SetBorderColor 136 136 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayEffect Blue
 
 Show
     BaseType == "Chance Shard" "Regal Shard"
@@ -165,7 +258,7 @@ Show
 # ===== LEAGUE ===== #
 
 Show
-    BaseType == "Essence of Delirium" "Essence of Horror" "Essence of Hysteria" "Essence of Insanity" "Essence of the Abyss" "Essence of the Breach"
+    BaseType == "Essence of Delirium" "Essence of Horror" "Essence of Hysteria" "Essence of Insanity" "Essence of the Abyss" "Essence of the Breach" "Ancient Concentrated Liquid Fear" "Ancient Concentrated Liquid Isolation" "Ancient Concentrated Liquid Suffering" "Concentrated Liquid Fear" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering"
     SetFontSize 35
     SetTextColor 255 0 150 255
     SetBorderColor 255 0 150 255
@@ -174,7 +267,16 @@ Show
     MinimapIcon 0 Pink Triangle
 
 Show
-    BaseType == "Lesser Essence of Abrasion" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Command" "Lesser Essence of Electricity" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Essence of Grounding" "Lesser Essence of Haste" "Lesser Essence of Ice" "Lesser Essence of Insulation" "Lesser Essence of Opulence" "Lesser Essence of Ruin" "Lesser Essence of Seeking" "Lesser Essence of Sorcery" "Lesser Essence of Thawing" "Lesser Essence of the Body" "Lesser Essence of the Infinite" "Lesser Essence of the Mind" "Exotic Coinage"
+    BaseType == "Omen of Dextral Annulment" "Omen of Dextral Erasure" "Omen of Sanctification" "Omen of Sinistral Annulment" "Omen of Sinistral Erasure" "Omen of the Blessed"
+    SetFontSize 35
+    SetTextColor 200 100 255 255
+    SetBorderColor 200 100 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 9 200
+    MinimapIcon 0 Pink Moon
+
+Show
+    BaseType == "Perfect Essence of Abrasion" "Perfect Essence of Alacrity" "Perfect Essence of Battle" "Perfect Essence of Command" "Perfect Essence of Electricity" "Perfect Essence of Enhancement" "Perfect Essence of Flames" "Perfect Essence of Grounding" "Perfect Essence of Haste" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Opulence" "Perfect Essence of Ruin" "Perfect Essence of Seeking" "Perfect Essence of Sorcery" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Perfect Essence of the Infinite" "Perfect Essence of the Mind" "Greater Essence of Abrasion" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Grounding" "Greater Essence of Haste" "Greater Essence of Ice" "Greater Essence of Insulation" "Greater Essence of Opulence" "Greater Essence of Ruin" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of Thawing" "Greater Essence of the Body" "Greater Essence of the Infinite" "Greater Essence of the Mind" "Lesser Essence of Abrasion" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Command" "Lesser Essence of Electricity" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Essence of Grounding" "Lesser Essence of Haste" "Lesser Essence of Ice" "Lesser Essence of Insulation" "Lesser Essence of Opulence" "Lesser Essence of Ruin" "Lesser Essence of Seeking" "Lesser Essence of Sorcery" "Lesser Essence of Thawing" "Lesser Essence of the Body" "Lesser Essence of the Infinite" "Lesser Essence of the Mind" "Essence of Abrasion" "Essence of Alacrity" "Essence of Battle" "Essence of Command" "Essence of Electricity" "Essence of Enhancement" "Essence of Flames" "Essence of Grounding" "Essence of Haste" "Essence of Ice" "Essence of Insulation" "Essence of Opulence" "Essence of Ruin" "Essence of Seeking" "Essence of Sorcery" "Essence of Thawing" "Essence of the Body" "Essence of the Infinite" "Essence of the Mind" "Refined Adaptive Catalyst" "Refined Carapace Catalyst" "Refined Chayula's Catalyst" "Refined Esh's Catalyst" "Refined Flesh Catalyst" "Refined Necrotic Catalyst" "Refined Neural Catalyst" "Refined Reaver Catalyst" "Refined Sibilant Catalyst" "Refined Skittering Catalyst" "Refined Tul's Catalyst" "Refined Uul-Netol's Catalyst" "Refined Xoph's Catalyst" "Ancient Potent Liquid Contempt" "Ancient Potent Liquid Ferocity" "Ancient Potent Liquid Melancholy" "Potent Liquid Contempt" "Potent Liquid Ferocity" "Potent Liquid Melancholy" "Exotic Coinage"
     SetFontSize 30
     SetTextColor 255 0 150 255
     SetBorderColor 255 0 150 255
@@ -182,7 +284,7 @@ Show
     PlayAlertSound 8 100
 
 Show
-    BaseType == "Altered Collarbone"
+    BaseType == "Preserved Cranium" "Preserved Vertebrae" "Ancient Collarbone" "Ancient Jawbone" "Ancient Rib" "Altered Collarbone"
     SetFontSize 30
     SetTextColor 255 150 200 255
     SetBorderColor 255 150 200 255
@@ -190,7 +292,7 @@ Show
     PlayAlertSound 5 100
 
 Show
-    BaseType == "Omen of Abyssal Echoes" "Omen of Amelioration" "Omen of Answered Prayers" "Omen of Bartering" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Quantity" "Omen of Chaotic Rarity" "Omen of Corruption" "Omen of Dextral Alchemy" "Omen of Dextral Coronation" "Omen of Dextral Exaltation" "Omen of Dextral Necromancy" "Omen of Gambling" "Omen of Greater Exaltation" "Omen of Light" "Omen of Putrefaction" "Omen of Refreshment" "Omen of Reinforcements" "Omen of Resurgence" "Omen of Secret Compartments" "Omen of Sinistral Alchemy" "Omen of Sinistral Coronation" "Omen of Sinistral Exaltation" "Omen of Sinistral Necromancy" "Omen of the Ancients" "Omen of the Blackblooded" "Omen of the Hunt" "Omen of the Liege" "Omen of the Sovereign"
+    BaseType == "Aldur's Saga" "Medved's Saga" "Olroth's Saga" "Omen of Abyssal Echoes" "Omen of Amelioration" "Omen of Answered Prayers" "Omen of Bartering" "Omen of Catalysing Exaltation" "Omen of Chance" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Quantity" "Omen of Chaotic Rarity" "Omen of Corruption" "Omen of Dextral Alchemy" "Omen of Dextral Coronation" "Omen of Dextral Crystallisation" "Omen of Dextral Exaltation" "Omen of Dextral Necromancy" "Omen of Gambling" "Omen of Greater Annulment" "Omen of Greater Exaltation" "Omen of Homogenising Coronation" "Omen of Homogenising Exaltation" "Omen of Light" "Omen of Putrefaction" "Omen of Recombination" "Omen of Refreshment" "Omen of Reinforcements" "Omen of Resurgence" "Omen of Secret Compartments" "Omen of Sinistral Alchemy" "Omen of Sinistral Coronation" "Omen of Sinistral Crystallisation" "Omen of Sinistral Exaltation" "Omen of Sinistral Necromancy" "Omen of Whittling" "Omen of the Ancients" "Omen of the Blackblooded" "Omen of the Hunt" "Omen of the Liege" "Omen of the Sovereign" "Uhtred's Saga" "Vorana's Saga"
     SetFontSize 30
     SetTextColor 200 100 255 255
     SetBorderColor 200 100 255 255
@@ -204,6 +306,23 @@ Show
     SetBorderColor 255 0 150 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 8 50
+
+Show
+    BaseType == "Revelatory Wombgift"
+    SetFontSize 25
+    SetTextColor 255 0 150 255
+    SetBorderColor 255 0 150 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 8 50
+    PlayEffect Pink
+
+Show
+    BaseType == "Preserved Collarbone" "Preserved Jawbone" "Preserved Rib"
+    SetFontSize 25
+    SetTextColor 255 150 200 255
+    SetBorderColor 255 150 200 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 5 50
 
 Show
     BaseType == "Ancient Diluted Liquid Greed" "Ancient Diluted Liquid Guilt" "Ancient Diluted Liquid Ire" "Diluted Liquid Greed" "Diluted Liquid Guilt" "Diluted Liquid Ire" "Banded Wombgift" "Lavish Wombgift" "Ornate Wombgift" "Signet Wombgift"
@@ -222,14 +341,31 @@ Show
 # ===== SOCKETABLES ===== #
 
 Show
-    BaseType == "Ancient Rune of Animosity" "Ancient Rune of Blades" "Ancient Rune of Control" "Ancient Rune of Decay" "Ancient Rune of Detonation" "Ancient Rune of Discovery" "Ancient Rune of Dueling" "Ancient Rune of Extraction" "Ancient Rune of Mechanism" "Ancient Rune of Prowess" "Ancient Rune of Retaliation" "Ancient Rune of Shattering" "Ancient Rune of Splinters" "Ancient Rune of Witchcraft" "Ancient Rune of the Horde" "Ancient Rune of the Titan" "Lesser Adept Rune" "Lesser Body Rune" "Lesser Charging Rune" "Lesser Desert Rune" "Lesser Glacial Rune" "Lesser Inspiration Rune" "Lesser Iron Rune" "Lesser Mind Rune" "Lesser Rebirth Rune" "Lesser Resolve Rune" "Lesser Robust Rune" "Lesser Stone Rune" "Lesser Storm Rune" "Lesser Tempered Rune" "Lesser Vision Rune" "Lesser Ward Rune"
+    BaseType == "Greater Rune of Alacrity" "Greater Rune of Leadership" "Greater Rune of Nobility" "Greater Rune of Tithing"
+    SetFontSize 35
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 13 200
+    MinimapIcon 0 White UpsideDownHouse
+
+Show
+    BaseType == "Aldur's Legacy" "Amanamu's Gaze" "Astrid's Creativity" "Betrayal of Aldur" "Breath of Aldur" "Cadigan's Epiphany" "Carved Cunning" "Carved Majesty" "Carved Mischief" "Carved Tenacity" "Citaqualotl's Thesis" "Countess Seske's Rune of Archery" "Courtesan Mannan's Rune of Cruelty" "Craiceann's Rune of Recovery" "Craiceann's Rune of Warding" "Emergent Instinct" "Emergent Possibility" "Emergent Protection" "Emergent Vigour" "Farrul's Rune of Grace" "Farrul's Rune of the Chase" "Farrul's Rune of the Hunt" "Fenumus' Rune of Agony" "Fenumus' Rune of Draining" "Fenumus' Rune of Spinning" "Guatelitzi's Thesis" "Hedgewitch Assandra's Rune of Wisdom" "Ire of Aldur" "Jiquani's Thesis" "Katla's Gloom" "Kolr's Hunt" "Kurgal's Gaze" "Lady Hestra's Rune of Winter" "Medved's Tending" "Passion of Aldur" "Quipolatl's Thesis" "Raven-Touched Shard" "Saqawal's Rune of Erosion" "Saqawal's Rune of Memory" "Saqawal's Rune of the Sky" "Serle's Triumph" "Tecrod's Gaze" "Thane Girt's Rune of Wildness" "Thane Grannell's Rune of Mastery" "Thane Leld's Rune of Spring" "Thane Myrk's Rune of Summer" "The Greatwolf's Rune of Claws" "The Greatwolf's Rune of Willpower" "Thrud's Might" "Uhtred's Sidereus" "Ulaman's Gaze" "Vorana's Carnage"
+    SetFontSize 35
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 13 200
+    PlayEffect White
+    MinimapIcon 0 White UpsideDownHouse
+
+Show
+    BaseType == "Ancient Rune of Animosity" "Ancient Rune of Blades" "Ancient Rune of Control" "Ancient Rune of Decay" "Ancient Rune of Detonation" "Ancient Rune of Discovery" "Ancient Rune of Dueling" "Ancient Rune of Extraction" "Ancient Rune of Mechanism" "Ancient Rune of Prowess" "Ancient Rune of Retaliation" "Ancient Rune of Shattering" "Ancient Rune of Splinters" "Ancient Rune of Witchcraft" "Ancient Rune of the Horde" "Ancient Rune of the Titan" "Perfect Adept Rune" "Perfect Body Rune" "Perfect Charging Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Iron Rune" "Perfect Mind Rune" "Perfect Rebirth Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Stone Rune" "Perfect Storm Rune" "Perfect Vision Rune" "Perfect Ward Rune" "Greater Adept Rune" "Greater Body Rune" "Greater Charging Rune" "Greater Desert Rune" "Greater Glacial Rune" "Greater Inspiration Rune" "Greater Iron Rune" "Greater Mind Rune" "Greater Rebirth Rune" "Greater Resolve Rune" "Greater Robust Rune" "Greater Stone Rune" "Greater Storm Rune" "Greater Tempered Rune" "Greater Vision Rune" "Greater Ward Rune" "Lesser Adept Rune" "Lesser Body Rune" "Lesser Charging Rune" "Lesser Desert Rune" "Lesser Glacial Rune" "Lesser Inspiration Rune" "Lesser Iron Rune" "Lesser Mind Rune" "Lesser Rebirth Rune" "Lesser Resolve Rune" "Lesser Robust Rune" "Lesser Stone Rune" "Lesser Storm Rune" "Lesser Tempered Rune" "Lesser Vision Rune" "Lesser Ward Rune" "Adept Rune" "Body Rune" "Charging Rune" "Desert Rune" "Glacial Rune" "Inspiration Rune" "Iron Rune" "Masterwork Rune" "Mind Rune" "Rebirth Rune" "Resolve Rune" "Robust Rune" "Stone Rune" "Storm Rune" "Tempered Rune" "Vision Rune" "Ward Rune" "Atmohua's Soul Core of Retreat" "Atziri's Soul Core of Alacrity" "Atziri's Soul Core of Devotion" "Atziri's Soul Core of Inoculation" "Atziri's Soul Core of Vitality" "Cholotl's Soul Core of War" "Citaqualotl's Soul Core of Foulness" "Estazunti's Soul Core of Convalescence" "Guatelitzi's Soul Core of Endurance" "Hayoxi's Soul Core of Heatproofing" "Jiquani's Soul Core of Abundance" "Jiquani's Soul Core of Automation" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Munitions" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Jiquani's Soul Core of Rallying" "Jiquani's Soul Core of Rippling" "Jiquani's Soul Core of Severing" "Jiquani's Soul Core of Snares" "Jiquani's Soul Core of Squalls" "Jiquani's Soul Core of Targeting" "Jiquani's Soul Core of Thundering" "Opiloti's Soul Core of Assault" "Quipolatl's Soul Core of Flow" "Soul Core of Atmohua" "Soul Core of Azcapa" "Soul Core of Cholotl" "Soul Core of Citaqualotl" "Soul Core of Jiquani" "Soul Core of Opiloti" "Soul Core of Puhuarte" "Soul Core of Quipolatl" "Soul Core of Tacati" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Vizoma" "Soul Core of Xopec" "Soul Core of Zalatl" "Soul Core of Zantipi" "Tacati's Soul Core of Affliction" "Topotante's Soul Core of Dampening" "Tzamoto's Soul Core of Ferocity" "Uromoti's Soul Core of Attenuation" "Xipocado's Soul Core of Dominion" "Xopec's Soul Core of Power" "Zalatl's Soul Core of Insulation" "Bear Idol" "Boar Idol" "Cat Idol" "Fox Idol" "Hawk Idol" "Idol of Alira" "Idol of Eeshta" "Idol of Egrin" "Idol of Eramir" "Idol of Greust" "Idol of Grold" "Idol of Kraityn" "Idol of Maxarius" "Idol of Oak" "Idol of Ralakesh" "Idol of Silk" "Idol of Sirrius" "Idol of Thruldana" "Idol of Yeena" "Idol of the Martyr" "Idol of the Pharisee" "Idol of the Sycophant" "Owl Idol" "Ox Idol" "Panther Idol" "Primate Idol" "Rabbit Idol" "Snake Idol" "Stag Idol" "Stoat Idol" "Wolf Idol"
     SetFontSize 30
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 13 100
 
 Show
-    BaseType == "Warding Rune of Annihilation" "Warding Rune of Courage" "Warding Rune of Desperation" "Warding Rune of Disintegration" "Warding Rune of Glancing" "Warding Rune of Heart" "Warding Rune of Nourishment" "Warding Rune of Protection" "Warding Rune of Reinforcement" "Warding Rune of Salvaging" "Warding Rune of Stability" "Warding Rune of Symbiosis"
+    BaseType == "Warding Rune of Annihilation" "Warding Rune of Armature" "Warding Rune of Bodyguards" "Warding Rune of Courage" "Warding Rune of Desperation" "Warding Rune of Disintegration" "Warding Rune of Equinox" "Warding Rune of Glancing" "Warding Rune of Heart" "Warding Rune of Hollowing" "Warding Rune of Nourishment" "Warding Rune of Obsession" "Warding Rune of Protection" "Warding Rune of Reinforcement" "Warding Rune of Salvaging" "Warding Rune of Stability" "Warding Rune of Symbiosis"
     SetFontSize 25
     SetBorderColor 255 255 255 255
     SetBackgroundColor 0 0 0 235
@@ -245,6 +381,167 @@ Show
     SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 200
     MinimapIcon 0 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 1
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 6
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 10
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 11
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 15
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 16
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Tablet"
+    Rarity == Rare
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Vault Keys"
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 4
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 5
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 7
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 8
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 9
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 12
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 13
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 14
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Tablet"
+    Rarity <= Magic
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
 
 Show
     Class == "Relics"
@@ -271,6 +568,22 @@ Show
     SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50
     MinimapIcon 2 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 2
+    SetFontSize 21
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 3
+    SetFontSize 21
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
 
 # ===== JEWELS_QUEST ===== #
 

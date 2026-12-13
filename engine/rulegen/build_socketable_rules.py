@@ -4,6 +4,8 @@ WHAT: One row per item of the RePoE "SoulCore" class (runes, soul cores, idols, 
       grouped by the agreed rules (user, 2026-11-14).
 WHY:  Same mechanism as the league items - shared code in build_league_rules.py.
 HOW:  First matching group wins; the catch-all last group takes every remaining @65 named item.
+      No "-" cells (user 2026-12-13): below its drop level an item keeps its first signal, so an
+      inventory drop does not reach the catch-all.
       Usage: same arguments as build_league_rules.py (repoe, structure, output, --dry-run).
 """
 from build_league_rules import run

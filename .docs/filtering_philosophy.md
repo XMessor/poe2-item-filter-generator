@@ -73,6 +73,7 @@ Sections are always emitted in the exact priority order defined in `config/struc
 ### League Items & Socketables (`band_rules_league.csv`, `band_rules_socketables.csv`)
 * **Sliding prefix tiers:** Standard **Essences** and core **Runes** shift by tier across bands (`Lesser` → standard → `Greater` → `Perfect`) so older tiers naturally step down as higher ones unlock.
 * **High-value collectibles:** Special Essences (Delirium, Horror, Hysteria, Insanity, Abyss, Breach), `Potent`/`Concentrated` Delirium Liquids, high-tier Omens (`@80`), `Soul Cores`, `Idols`, and named `@65` socketables stay highlighted at **level `3`–`4`** with icons (and beams on the `@65` named socketables).
+* **Below the drop level:** no item with a rule is left without one. In bands below its drop level an item keeps its first signal, so one dropped from the inventory still shows instead of reaching the catch-all. This holds for every rule table (currency, league items, socketables, map items, jewels); the `-` cell notation stays available but no shipped table uses it.
 
 ### Map & Endgame Items (`band_rules_map_items.csv`)
 * **Waystones (`WaystoneTier`):** Each endgame band highlights a moving window of tiers—for example:

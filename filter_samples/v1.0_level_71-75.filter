@@ -36,6 +36,16 @@ Show
     MinimapIcon 0 Purple Star
 
 Show
+    BaseType == "Perfect Chaos Orb" "Perfect Exalted Orb"
+    SetFontSize 35
+    SetTextColor 0 255 0 255
+    SetBorderColor 0 255 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 4 200
+    PlayEffect Green
+    MinimapIcon 0 Green Diamond
+
+Show
     BaseType == "Orb of Annulment"
     SetFontSize 35
     SetTextColor 255 0 255 255
@@ -62,6 +72,16 @@ Show
     PlayAlertSound 14 200
     PlayEffect Red
     MinimapIcon 0 Red Diamond
+
+Show
+    BaseType == "Perfect Regal Orb"
+    SetFontSize 30
+    SetTextColor 255 220 0 255
+    SetBorderColor 255 220 0 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 14 100
+    PlayEffect Yellow
+    MinimapIcon 1 Yellow Diamond
 
 Show
     BaseType == "Chaos Orb" "Exalted Orb" "Vaal Orb" "Exceptional Verisium"
@@ -257,13 +277,22 @@ Show
 # ===== LEAGUE ===== #
 
 Show
-    BaseType == "Essence of Delirium" "Essence of Horror" "Essence of Hysteria" "Essence of Insanity" "Essence of the Abyss" "Essence of the Breach" "Ancient Concentrated Liquid Fear" "Ancient Concentrated Liquid Suffering" "Concentrated Liquid Fear" "Concentrated Liquid Suffering"
+    BaseType == "Essence of Delirium" "Essence of Horror" "Essence of Hysteria" "Essence of Insanity" "Essence of the Abyss" "Essence of the Breach" "Ancient Concentrated Liquid Fear" "Ancient Concentrated Liquid Isolation" "Ancient Concentrated Liquid Suffering" "Concentrated Liquid Fear" "Concentrated Liquid Isolation" "Concentrated Liquid Suffering"
     SetFontSize 35
     SetTextColor 255 0 150 255
     SetBorderColor 255 0 150 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 8 200
     MinimapIcon 0 Pink Triangle
+
+Show
+    BaseType == "Omen of Dextral Annulment" "Omen of Dextral Erasure" "Omen of Sanctification" "Omen of Sinistral Annulment" "Omen of Sinistral Erasure" "Omen of the Blessed"
+    SetFontSize 35
+    SetTextColor 200 100 255 255
+    SetBorderColor 200 100 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 9 200
+    MinimapIcon 0 Pink Moon
 
 Show
     BaseType == "Perfect Essence of Abrasion" "Perfect Essence of Alacrity" "Perfect Essence of Battle" "Perfect Essence of Command" "Perfect Essence of Electricity" "Perfect Essence of Enhancement" "Perfect Essence of Flames" "Perfect Essence of Grounding" "Perfect Essence of Haste" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Opulence" "Perfect Essence of Ruin" "Perfect Essence of Seeking" "Perfect Essence of Sorcery" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Perfect Essence of the Infinite" "Perfect Essence of the Mind" "Refined Adaptive Catalyst" "Refined Carapace Catalyst" "Refined Chayula's Catalyst" "Refined Esh's Catalyst" "Refined Flesh Catalyst" "Refined Necrotic Catalyst" "Refined Neural Catalyst" "Refined Reaver Catalyst" "Refined Sibilant Catalyst" "Refined Skittering Catalyst" "Refined Tul's Catalyst" "Refined Uul-Netol's Catalyst" "Refined Xoph's Catalyst" "Ancient Potent Liquid Contempt" "Ancient Potent Liquid Ferocity" "Ancient Potent Liquid Melancholy" "Potent Liquid Contempt" "Potent Liquid Ferocity" "Potent Liquid Melancholy" "Exotic Coinage"
@@ -282,7 +311,7 @@ Show
     PlayAlertSound 5 100
 
 Show
-    BaseType == "Omen of Abyssal Echoes" "Omen of Amelioration" "Omen of Answered Prayers" "Omen of Bartering" "Omen of Catalysing Exaltation" "Omen of Chance" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Quantity" "Omen of Chaotic Rarity" "Omen of Corruption" "Omen of Dextral Alchemy" "Omen of Dextral Coronation" "Omen of Dextral Crystallisation" "Omen of Dextral Exaltation" "Omen of Dextral Necromancy" "Omen of Gambling" "Omen of Greater Annulment" "Omen of Greater Exaltation" "Omen of Homogenising Coronation" "Omen of Homogenising Exaltation" "Omen of Light" "Omen of Putrefaction" "Omen of Recombination" "Omen of Refreshment" "Omen of Reinforcements" "Omen of Resurgence" "Omen of Secret Compartments" "Omen of Sinistral Alchemy" "Omen of Sinistral Coronation" "Omen of Sinistral Crystallisation" "Omen of Sinistral Exaltation" "Omen of Sinistral Necromancy" "Omen of Whittling" "Omen of the Ancients" "Omen of the Blackblooded" "Omen of the Hunt" "Omen of the Liege" "Omen of the Sovereign"
+    BaseType == "Aldur's Saga" "Medved's Saga" "Olroth's Saga" "Omen of Abyssal Echoes" "Omen of Amelioration" "Omen of Answered Prayers" "Omen of Bartering" "Omen of Catalysing Exaltation" "Omen of Chance" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Quantity" "Omen of Chaotic Rarity" "Omen of Corruption" "Omen of Dextral Alchemy" "Omen of Dextral Coronation" "Omen of Dextral Crystallisation" "Omen of Dextral Exaltation" "Omen of Dextral Necromancy" "Omen of Gambling" "Omen of Greater Annulment" "Omen of Greater Exaltation" "Omen of Homogenising Coronation" "Omen of Homogenising Exaltation" "Omen of Light" "Omen of Putrefaction" "Omen of Recombination" "Omen of Refreshment" "Omen of Reinforcements" "Omen of Resurgence" "Omen of Secret Compartments" "Omen of Sinistral Alchemy" "Omen of Sinistral Coronation" "Omen of Sinistral Crystallisation" "Omen of Sinistral Exaltation" "Omen of Sinistral Necromancy" "Omen of Whittling" "Omen of the Ancients" "Omen of the Blackblooded" "Omen of the Hunt" "Omen of the Liege" "Omen of the Sovereign" "Uhtred's Saga" "Vorana's Saga"
     SetFontSize 30
     SetTextColor 200 100 255 255
     SetBorderColor 200 100 255 255
@@ -296,6 +325,15 @@ Show
     SetBorderColor 255 0 150 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 8 50
+
+Show
+    BaseType == "Revelatory Wombgift"
+    SetFontSize 25
+    SetTextColor 255 0 150 255
+    SetBorderColor 255 0 150 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 8 50
+    PlayEffect Pink
 
 Show
     BaseType == "Preserved Collarbone" "Preserved Jawbone" "Preserved Rib"
@@ -403,6 +441,26 @@ Show
     MinimapIcon 1 Brown Square
 
 Show
+    Class == "Waystones"
+    WaystoneTier == 15
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 16
+    SetFontSize 30
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 100
+    MinimapIcon 1 Brown Square
+
+Show
     Class == "Tablet"
     Rarity == Rare
     SetFontSize 30
@@ -442,6 +500,33 @@ Show
 Show
     Class == "Waystones"
     WaystoneTier == 9
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 12
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 13
+    SetFontSize 25
+    SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+
+Show
+    Class == "Waystones"
+    WaystoneTier == 14
     SetFontSize 25
     SetTextColor 230 195 145 255
     SetBorderColor 215 160 100 255
