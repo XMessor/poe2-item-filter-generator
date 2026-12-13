@@ -27,8 +27,9 @@ WAYSTONE_WINDOWS = {
     86: [(16, 16, "3i"), (14, 15, "2"), (11, 13, "1"), (8, 10, "0")],
 }
 # Colour category per class; a class not listed takes the family default (map_items).
-# Relics (user 2026-12-12): own category without a text colour, so the rarity colour shows.
-CATEGORY_BY_CLASS = {"Relics": "relics"}
+# Relics (user 2026-12-12), Waystones and Tablets (2026-12-13): no text colour, so the rarity colour shows.
+CATEGORY_BY_CLASS = {"Relics": "map_items_rarity", "Waystones": "map_items_rarity",
+                     "Tablet": "map_items_rarity"}
 # filter class, rarity, drop level (RePoE minimum), cell, note
 OTHER_ITEMS = [
     ("Tablet", "normal_magic", 65, "2i", ""),
@@ -73,7 +74,7 @@ def build_rows(bands):
         rows = []
         for tier in range(1, 17):
             cells = fill_dashes([waystone_cell(tier, band) for band in bands])
-            rows.append(["*", "class", "Waystones", "any", "6", "", str(waystone_drop_level(tier)), str(tier)] + cells + [""])
+            rows.append(["*", "class", "Waystones", "any", "6", CATEGORY_BY_CLASS["Waystones"], str(waystone_drop_level(tier)), str(tier)] + cells + [""])
         for item_class, rarity, drop, cell, note in OTHER_ITEMS:
             cells = fill_dashes(["-" if drop > band["max"] else cell for band in bands])
             rows.append(["*", "class", item_class, rarity, "6", CATEGORY_BY_CLASS.get(item_class, ""), str(drop), ""]
