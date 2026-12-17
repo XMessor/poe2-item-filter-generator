@@ -32,8 +32,11 @@ KNOWN_COLUMNS = {"name", "match", "item_class", "rarity", "family", "category", 
 # Identity of a rule row; an override row names its target by these columns.
 # area_min / area_max: the row's own AreaLevel window (user 2026-12-13, gems by drop level).
 OVERRIDE_KEY = ("name", "match", "item_class", "rarity", "gem_level", "waystone_tier", "area_min", "area_max")
+# Override actions (user 2026-12-15: every rule change without code): set = replace cells of the key's
+# row, delete = drop it, add_before/add_after = insert this row next to the `anchor` row.
+OVERRIDE_ACTIONS = {"", "set", "delete", "add_before", "add_after"}
 MATCH_VALUES = {"exact", "contains", "class"}
-RARITY_VALUES = {"any", "normal_magic", "rare", "unique"}
+RARITY_VALUES = {"any", "normal", "magic", "normal_magic", "rare", "unique"}
 YES_NO = {"yes", "no"}
 BAND_HEADER = re.compile(r"^(\d+)-(\d+)$")
 CELL_PATTERN = re.compile(r"^(H|-|[0-5]b?i?)$")
@@ -342,24 +345,96 @@ def check_jewellery(path, catalog):
         raise
 
 
+def parse_anchor(text):
+    """Row key of an anchor such as 'name=*;item_class=Charms;rarity=rare' (missing key columns = empty)."""
+    try:
+        pairs = {}
+        for part in text.split(";"):
+            if part.strip():
+                column, _sep, value = part.partition("=")
+                pairs[column.strip()] = value.strip()
+        unknown = set(pairs) - set(OVERRIDE_KEY)
+        if unknown or not pairs:
+            raise ValueError(f"anchor {text!r}: columns must come from {list(OVERRIDE_KEY)}")
+        return row_key(pairs)
+    except Exception:
+        LOGGER.exception("parse_anchor failed: %r", text)
+        raise
+
+
+def apply_overrides(header, rows, overrides, section):
+    """(rows, problems) of one section with its override rows applied in file order.
+
+    rows = [(line, row dict)]; problems = [(override line, message)] of the overrides that cannot apply
+    (those are skipped). The input rows are not changed."""
+    try:
+        result, problems = [(line, dict(row)) for line, row in rows], []
+        for o_line, override in overrides:
+            if override.get("section") != section:
+                continue
+            action = (override.get("action") or "").strip() or "set"
+            if action not in OVERRIDE_ACTIONS:
+                problems.append((o_line, f"action {action!r} not in {sorted(OVERRIDE_ACTIONS - {''})}"))
+                continue
+            foreign = [c for c, v in override.items()
+                       if v and c not in header and c not in ("section", "action", "anchor")]
+            if foreign:
+                problems.append((o_line, f"columns {foreign} are not in the section CSV (they would be ignored)"))
+                continue
+            key = row_key({column: override.get(column, "") for column in OVERRIDE_KEY})
+            hits = [index for index, (_l, row) in enumerate(result) if row_key(row) == key]
+            if action in ("set", "delete"):
+                if len(hits) != 1:
+                    problems.append((o_line, f"key {key[:6]} hits {len(hits)} rows (must be 1)"))
+                elif action == "delete":
+                    del result[hits[0]]
+                else:
+                    target = result[hits[0]][1]
+                    for column in header:
+                        if override.get(column) and column not in OVERRIDE_KEY:
+                            target[column] = override[column]
+                continue
+            if hits:
+                problems.append((o_line, f"new row's key {key[:6]} already exists"))
+                continue
+            try:
+                anchor = parse_anchor(override.get("anchor") or "")
+            except ValueError as error:
+                problems.append((o_line, str(error)))
+                continue
+            anchors = [index for index, (_l, row) in enumerate(result) if row_key(row) == anchor]
+            new_row = {column: override.get(column) or "" for column in header}
+            empty = [column for column in band_columns(header) if not new_row[column]]
+            if len(anchors) != 1:
+                problems.append((o_line, f"anchor {anchor[:6]} hits {len(anchors)} rows (must be 1)"))
+            elif empty:
+                problems.append((o_line, f"a new row needs every band cell; empty: {empty}"))
+            else:
+                result.insert(anchors[0] + (1 if action == "add_after" else 0), (o_line, new_row))
+        return result, problems
+    except Exception:
+        LOGGER.exception("apply_overrides failed: section %s", section)
+        raise
+
+
 def check_overrides(path, structure, config_dir):
-    """Every override row must hit exactly one row of its section; its cells must be valid."""
+    """Every override row must apply (apply_overrides); its cells and values must be valid."""
     try:
         header, rows, findings = read_csv(path)
         sources = {s["name"]: s["source"] for s in structure["output"]["sections"]
                    if s["source"].startswith("band_rules_")}
-        tables = {}
         for line, row in rows:
-            source = sources.get(row.get("section"))
-            if not source:
+            if row.get("section") not in sources:
                 findings.append(Finding("error", path.name, line, f"section {row.get('section')!r} has no rule CSV"))
-                continue
-            if source not in tables:
-                tables[source] = [r for _l, r in read_csv(config_dir / source)[1]]
-            key = row_key({column: row.get(column, "") for column in OVERRIDE_KEY})
-            hits = sum(1 for target in tables[source] if row_key(target) == key)
-            if hits != 1:
-                findings.append(Finding("error", path.name, line, f"key {key[:6]} hits {hits} rows of {source} (must be 1)"))
+        for section, source in sources.items():
+            table_header, table_rows = read_csv(config_dir / source)[:2]
+            _rows, problems = apply_overrides(table_header, table_rows, rows, section)
+            findings += [Finding("error", path.name, line, f"{source}: {message}") for line, message in problems]
+        for line, row in rows:
+            if row.get("rarity") and row["rarity"] not in RARITY_VALUES:
+                findings.append(Finding("error", path.name, line, f"rarity {row['rarity']!r} not in {sorted(RARITY_VALUES)}"))
+            if row.get("match") and row["match"] not in MATCH_VALUES:
+                findings.append(Finding("error", path.name, line, f"match {row['match']!r} not in {sorted(MATCH_VALUES)}"))
             for column in band_columns(header):
                 if row.get(column) and not CELL_PATTERN.match(row[column]):
                     findings.append(Finding("error", path.name, line, f"{column}: bad cell {row[column]!r}"))

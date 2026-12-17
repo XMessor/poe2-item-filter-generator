@@ -17,7 +17,7 @@ Do not edit `config/` itself: it holds the defaults, and it changes whenever thi
 ```text
 profiles/my_profile/
   structure.toml     only the keys you change
-  overrides.csv      single cells of single items
+  overrides.csv      rule changes: cells, deleted rows, added rows (engine.tune writes it)
   <any config file>  a full copy, only if you rewrite that file
 ```
 
@@ -40,7 +40,33 @@ Folders under `profiles/` are not part of the repository (except `profiles/READM
 
 ---
 
-## 1. The Easiest & Update-Safe Way: `overrides.csv`
+## 1. The Easiest & Update-Safe Way: `engine.tune` and `overrides.csv`
+
+### One command per change: `engine.tune`
+`engine.tune` makes any rule or setting change with one command: it writes the change into
+`overrides.csv` (rule tables) or `structure.toml` (settings), validates the whole config (and puts the
+file back if the change leaves an error), rebuilds all 20 filters and prints which filter blocks
+changed. Add `--profile profiles/<name>` to write into your profile instead of `config/`, and
+`--dry-run` to see the filter change without keeping it. Every changed file is backed up to
+`tmp/<date>_tune/` first.
+
+```powershell
+# show the rows of a section as the build sees them (overrides applied)
+python -E -s -m engine.tune show flasks --where item_class=Charms
+# change cells of one row (every band, or only --bands 61-70 71-75)
+python -E -s -m engine.tune rule currency --where "name=Transmutation Shard" match=exact "item_class=*" --set H
+# delete a row / add a new one next to an anchor row
+python -E -s -m engine.tune rule flasks --where "name=*" match=class item_class=Charms rarity=normal_magic --delete
+python -E -s -m engine.tune rule flasks --add-after "name=*;match=class;item_class=Charms;rarity=rare" --where "name=*" match=class item_class=Charms rarity=magic --set 2
+# undo every override of a key
+python -E -s -m engine.tune unset currency --where "name=Transmutation Shard" match=exact "item_class=*"
+# one structure.toml value
+python -E -s -m engine.tune set categories.charm.border "155 155 155 255"
+```
+
+The key (`--where`) uses the columns of the next section; a key column you leave out means empty.
+With `--profile`, a profile without its own `overrides.csv` starts from a copy of the default rows
+(a profile file replaces the default file of the same name).
 
 Five of the per-band CSV tables (`gems`, `league`, `socketables`, `flasks`, `map_items`) are generated automatically from RePoE data by scripts in `engine/rulegen/`, and they are regenerated for every game patch.
 
@@ -48,19 +74,20 @@ Put personal adjustments to single items into **`profiles/<name>/overrides.csv`*
 
 ### Column Layout
 ```text
-section,name,match,item_class,rarity,gem_level,waystone_tier,area_min,area_max,family,category,1-15,16-30,31-45,46-60,61-70,71-75,76-80,81-85,86-99,note
+section,action,anchor,name,match,item_class,rarity,gem_level,waystone_tier,area_min,area_max,family,drop_level,category,level,sound,border,1-15,16-30,31-45,46-60,61-70,71-75,76-80,81-85,86-99,note
 ```
 
+* **`action`:** empty or `set` changes the cells of the key's row; `delete` removes that row; `add_before` / `add_after` inserts this row as a new rule before or after the row named in `anchor` (`COL=VAL;COL=VAL` with key columns, e.g. `name=*;match=class;item_class=Charms;rarity=rare`). Rows apply in file order, and the order of rules matters: the first matching rule wins.
 * **Target key (must match exactly one row):** `section` (matching a name from `[output] sections` in `config/structure.toml`), plus the eight identity columns (`name`, `match`, `item_class`, `rarity`, `gem_level`, `waystone_tier`, `area_min`, `area_max`). Leave a key column empty where the target row leaves it empty.
-* **Columns you can override:** `family`, `category`, or any progression band (`1-15` through `86-99`), plus `note` to remind yourself why you changed it.
+* **Columns you can override:** any non-key column of the section's CSV (`family`, `category`, `drop_level`, ...) or any progression band (`1-15` through `86-99`), plus `note` to remind yourself why you changed it.
 * **Empty cells keep the original value:** Only fill in the specific cells you want to change.
-* **Validation guarantee:** Every override row must match **exactly one** existing target row—if a name has a typo or matches zero/multiple rows, `engine.config` catches it and stops before building. *(Overrides modify existing rows; to add a brand-new item rule, add a row to a hand-edited CSV.)*
+* **Validation guarantee:** Every `set` or `delete` row must match **exactly one** row, every added row needs a key that does not exist yet, an anchor that matches exactly one row, and a value in every band cell; a column the section's CSV does not have is an error too (it would be ignored). `engine.config` catches all of these and stops before building.
 
 ### Example: Highlighting `Omen of Light` in Band `86–99`
 To promote `Omen of Light` to jackpot level `5` with a light beam (`5b`) in the `86–99` band while keeping all earlier bands untouched:
 
 ```csv
-league,Omen of Light,exact,,,,,,,,,,,,,,,5b,example: boost in top endgame
+league,set,,Omen of Light,exact,,,,,,,,,,,,,,,,,,,,,5b,example: boost in top endgame
 ```
 
 ---
@@ -142,6 +169,8 @@ The CSV files below go into your profile as copies; the `structure.toml` keys go
 ## 5. Validating & Rebuilding Your Filters (Windows PowerShell)
 
 After editing your profile, run the validator and builder from the repository root. Note the `-E -s` Python flags—they isolate Python from external environment variables while still allowing Python to import the `engine` package from the current working directory.
+
+`engine.tune` (section 1) runs these steps for you after each change; run them by hand after editing files directly.
 
 ### Step 1: Validate Your Profile (Read-Only)
 ```powershell

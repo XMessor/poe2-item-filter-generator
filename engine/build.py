@@ -93,6 +93,22 @@ def output_folder(out, config_dir, structure):
         raise
 
 
+def build_files(config_dir, structure, catalog, version, only=frozenset()):
+    """({file name: text} of the names and droplevel variants, built sections, sections left out)."""
+    try:
+        built, skipped = build_sections(structure, config_dir, catalog, only, "names")
+        built_drop, _skipped = build_sections(structure, config_dir, catalog, only, "droplevel")
+        meta = {"filter_version": structure["output"]["version"], "repoe_version": version,
+                "sections": [name for name, _rules in built]}
+        files = output_files(structure, built, meta)
+        files.update(output_files(structure, built_drop, dict(meta, filter_version=meta["filter_version"] + " droplevel"),
+                                  structure["output"]["droplevel_suffix"]))
+        return files, built, skipped
+    except Exception:
+        LOGGER.exception("build_files failed: only=%r", only)
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repoe-version", default=None, help="default: structure.toml [repoe] version")
@@ -112,13 +128,7 @@ def main():
             print("\033[91mConfig has errors - nothing built.\033[0m")
             sys.exit(1)
         only = {name.strip() for name in args.only.split(",") if name.strip()}
-        built, skipped = build_sections(structure, config_dir, catalog, only, "names")
-        built_drop, _skipped = build_sections(structure, config_dir, catalog, only, "droplevel")
-        meta = {"filter_version": structure["output"]["version"], "repoe_version": version,
-                "sections": [name for name, _rules in built]}
-        files = output_files(structure, built, meta)
-        files.update(output_files(structure, built_drop, dict(meta, filter_version=meta["filter_version"] + " droplevel"),
-                                  structure["output"]["droplevel_suffix"]))
+        files, built, skipped = build_files(config_dir, structure, catalog, version, only)
         for name, rules in built:
             print(f"{len(rules):5} blocks  {name}")
         if skipped:

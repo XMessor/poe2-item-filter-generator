@@ -9357,6 +9357,27 @@ Show
     AreaLevel <= 15
     Class == "Charms"
     Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+    PlayEffect Grey
+
+Show
+    AreaLevel >= 1
+    AreaLevel <= 15
+    Class == "Charms"
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
+    AreaLevel >= 1
+    AreaLevel <= 15
+    Class == "Charms"
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -9454,43 +9475,6 @@ Hide
     BaseType == "Lesser Mana Flask" "Medium Mana Flask"
 
 Show
-    AreaLevel >= 1
-    AreaLevel <= 15
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    AreaLevel >= 1
-    AreaLevel <= 15
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 7
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Show
-    AreaLevel >= 1
-    AreaLevel <= 15
-    Class == "Charms"
-    Rarity <= Magic
-    Quality > 0
-    SetFontSize 18
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 1
-    AreaLevel <= 15
-    Class == "Charms"
-    Rarity <= Magic
-
-Show
     AreaLevel >= 16
     AreaLevel <= 30
     Class == "Life Flasks"
@@ -9507,6 +9491,27 @@ Show
     BaseType == "Colossal Mana Flask" "Gargantuan Mana Flask" "Transcendent Mana Flask" "Anemic Flask" "Ultimate Mana Flask"
     SetFontSize 25
     SetBorderColor 60 100 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
+    AreaLevel >= 16
+    AreaLevel <= 30
+    Class == "Charms"
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+    PlayEffect Grey
+
+Show
+    AreaLevel >= 16
+    AreaLevel <= 30
+    Class == "Charms"
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 12 50
 
@@ -9532,7 +9537,7 @@ Show
     AreaLevel >= 16
     AreaLevel <= 30
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -9630,41 +9635,25 @@ Hide
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask"
 
 Show
-    AreaLevel >= 16
-    AreaLevel <= 30
+    AreaLevel >= 31
+    AreaLevel <= 45
     Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
+    PlayAlertSound 12 50
+    PlayEffect Grey
 
 Show
-    AreaLevel >= 16
-    AreaLevel <= 30
+    AreaLevel >= 31
+    AreaLevel <= 45
     Class == "Charms"
-    Rarity <= Magic
-    Quality >= 7
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
-
-Show
-    AreaLevel >= 16
-    AreaLevel <= 30
-    Class == "Charms"
-    Rarity <= Magic
-    Quality > 4
-    SetFontSize 18
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 16
-    AreaLevel <= 30
-    Class == "Charms"
-    Rarity <= Magic
+    PlayAlertSound 12 50
 
 Show
     AreaLevel >= 31
@@ -9688,7 +9677,7 @@ Show
     AreaLevel >= 31
     AreaLevel <= 45
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -9766,33 +9755,6 @@ Hide
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask" "Grand Mana Flask" "Giant Mana Flask"
 
 Show
-    AreaLevel >= 31
-    AreaLevel <= 45
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    AreaLevel >= 31
-    AreaLevel <= 45
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 10
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 31
-    AreaLevel <= 45
-    Class == "Charms"
-    Rarity <= Magic
-
-Show
     AreaLevel >= 46
     AreaLevel <= 60
     Class == "Life Flasks"
@@ -9809,6 +9771,27 @@ Show
     BaseType == "Anemic Flask" "Ultimate Mana Flask"
     SetFontSize 25
     SetBorderColor 60 100 255 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
+    AreaLevel >= 46
+    AreaLevel <= 60
+    Class == "Charms"
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+    PlayEffect Grey
+
+Show
+    AreaLevel >= 46
+    AreaLevel <= 60
+    Class == "Charms"
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
     PlayAlertSound 12 50
 
@@ -9834,7 +9817,7 @@ Show
     AreaLevel >= 46
     AreaLevel <= 60
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -9912,37 +9895,31 @@ Hide
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask" "Grand Mana Flask" "Giant Mana Flask" "Colossal Mana Flask"
 
 Show
-    AreaLevel >= 46
-    AreaLevel <= 60
+    AreaLevel >= 61
+    AreaLevel <= 70
     Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    AreaLevel >= 46
-    AreaLevel <= 60
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 10
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 46
-    AreaLevel <= 60
-    Class == "Charms"
-    Rarity <= Magic
+    PlayAlertSound 12 50
+    PlayEffect Grey
 
 Show
     AreaLevel >= 61
     AreaLevel <= 70
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
+    AreaLevel >= 61
+    AreaLevel <= 70
+    Class == "Charms"
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -10020,37 +9997,31 @@ Hide
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask" "Grand Mana Flask" "Giant Mana Flask" "Colossal Mana Flask" "Gargantuan Mana Flask" "Transcendent Mana Flask"
 
 Show
-    AreaLevel >= 61
-    AreaLevel <= 70
+    AreaLevel >= 71
+    AreaLevel <= 75
     Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    AreaLevel >= 61
-    AreaLevel <= 70
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 10
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 61
-    AreaLevel <= 70
-    Class == "Charms"
-    Rarity <= Magic
+    PlayAlertSound 12 50
+    PlayEffect Grey
 
 Show
     AreaLevel >= 71
     AreaLevel <= 75
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
+    AreaLevel >= 71
+    AreaLevel <= 75
+    Class == "Charms"
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -10128,37 +10099,31 @@ Hide
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask" "Grand Mana Flask" "Giant Mana Flask" "Colossal Mana Flask" "Gargantuan Mana Flask" "Transcendent Mana Flask"
 
 Show
-    AreaLevel >= 71
-    AreaLevel <= 75
+    AreaLevel >= 76
+    AreaLevel <= 80
     Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    AreaLevel >= 71
-    AreaLevel <= 75
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 10
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 71
-    AreaLevel <= 75
-    Class == "Charms"
-    Rarity <= Magic
+    PlayAlertSound 12 50
+    PlayEffect Grey
 
 Show
     AreaLevel >= 76
     AreaLevel <= 80
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
+    AreaLevel >= 76
+    AreaLevel <= 80
+    Class == "Charms"
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -10236,37 +10201,31 @@ Hide
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask" "Grand Mana Flask" "Giant Mana Flask" "Colossal Mana Flask" "Gargantuan Mana Flask" "Transcendent Mana Flask"
 
 Show
-    AreaLevel >= 76
-    AreaLevel <= 80
+    AreaLevel >= 81
+    AreaLevel <= 85
     Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    AreaLevel >= 76
-    AreaLevel <= 80
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 10
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 76
-    AreaLevel <= 80
-    Class == "Charms"
-    Rarity <= Magic
+    PlayAlertSound 12 50
+    PlayEffect Grey
 
 Show
     AreaLevel >= 81
     AreaLevel <= 85
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
+    AreaLevel >= 81
+    AreaLevel <= 85
+    Class == "Charms"
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -10344,37 +10303,31 @@ Hide
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask" "Grand Mana Flask" "Giant Mana Flask" "Colossal Mana Flask" "Gargantuan Mana Flask" "Transcendent Mana Flask"
 
 Show
-    AreaLevel >= 81
-    AreaLevel <= 85
+    AreaLevel >= 86
+    AreaLevel <= 99
     Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    AreaLevel >= 81
-    AreaLevel <= 85
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 10
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 81
-    AreaLevel <= 85
-    Class == "Charms"
-    Rarity <= Magic
+    PlayAlertSound 12 50
+    PlayEffect Grey
 
 Show
     AreaLevel >= 86
     AreaLevel <= 99
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
+    AreaLevel >= 86
+    AreaLevel <= 99
+    Class == "Charms"
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -10450,33 +10403,6 @@ Hide
     AreaLevel <= 99
     Class == "Mana Flasks"
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask" "Grand Mana Flask" "Giant Mana Flask" "Colossal Mana Flask" "Gargantuan Mana Flask" "Transcendent Mana Flask"
-
-Show
-    AreaLevel >= 86
-    AreaLevel <= 99
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    AreaLevel >= 86
-    AreaLevel <= 99
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 10
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    AreaLevel >= 86
-    AreaLevel <= 99
-    Class == "Charms"
-    Rarity <= Magic
 
 # ===== JEWELLERY ===== #
 

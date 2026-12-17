@@ -15,7 +15,7 @@ Every generated Path of Exile 2 (`v1.0`) filter evaluates dropped items strictly
 For every item category, the filter applies a three-step decision funnel:
 
 1. **Good Find:** High-value currency, uniques, endgame keys, and crafting bases relevant to your current progression level—along with items of sufficient rarity (`Rare` or `Unique`)—are always shown so you never miss an upgrade or valuable drop.
-2. **Salvage:** Outdated `Normal` and `Magic` equipment bases (plus hidden flasks and charms) are checked for useful **Quality** or **Sockets** above band-scaled thresholds so you can collect Salvage Bench materials efficiently.
+2. **Salvage:** Outdated `Normal` and `Magic` equipment bases (plus hidden flasks) are checked for useful **Quality** or **Sockets** above band-scaled thresholds so you can collect Salvage Bench materials efficiently.
 3. **Hide:** Everything else is **explicitly hidden** (`Hide`) at the end of its section to keep screen clutter away and ensure intentionally filtered items never leak down into the safety net (`Catch-all`).
 
 ---
@@ -34,7 +34,7 @@ Sections are always emitted in the exact priority order defined in `config/struc
 | 6 | `jewels_quest` | Time-Lost Jewels first, standard Jewels by rarity, and Quest Items | Time-Lost Jewels are checked first so they override generic jewel rarity rules. |
 | 7 | `gems` | Uncut Skill, Spirit, and Support Gems (by `GemLevel`), plus Lineage Support Gems | Shows only progression-relevant uncut gem levels and all Lineage supports. |
 | 8 | `gold` | Gold stacks filtered by `StackSize` (highest stacks first) | Small stacks are suppressed early while meaningful piles stay visible. |
-| 9 | `flasks` | Life Flasks, Mana Flasks, and Charms (+ quality-only Salvage and explicit `Hide`) | Keeps only the best flask bases for the current band and `Rare` charms. |
+| 9 | `flasks` | Life Flasks, Mana Flasks, and Charms (+ quality-only Salvage and explicit `Hide` for flasks) | Keeps only the best flask bases for the current band; Charms are graded by rarity. |
 | 10 | `jewellery` | Rings, Amulets, and Belts | Evaluated by base/implicit type rather than character level. |
 | 11 | `equipment` | 22 weapon, offhand, and armour classes (`Rare` → `Normal`/`Magic` bases → Salvage → explicit `Hide`) | Core adaptive base-type, `ItemLevel`, rarity, and salvage progression. |
 | 12 | `catch_all` | Any unmatched item across all classes | Safety net for brand-new or unexpected items after a game patch. |
@@ -99,7 +99,7 @@ Sections are always emitted in the exact priority order defined in `config/struc
 
 ### Flasks & Charms (`band_rules_flasks.csv`)
 * **Life & Mana Flasks:** Only the best bases reachable in the band are shown (`level 0–2`; `Lesser` and `Medium` are always hidden).
-* **Charms:** Only `Rare` Charms are shown directly (`level 1`, plus `Unique` via `Unique+`); `Normal`/`Magic` Charms are hidden—and both hidden flasks and hidden charms still pass through the **quality-only Salvage rules** before being hidden.
+* **Charms:** Every rarity is shown in every band, graded by rarity: `Normal` `level 1`, `Magic` `level 2`, `Rare` `level 2` with a beam (`2b`), `Unique` via `Unique+`. Hidden flasks still pass through the **quality-only Salvage rules** before being hidden; charms are never hidden, so they need none.
 
 ### Jewellery (`jewellery.csv`)
 * Rings, Amulets, and Belts are evaluated by base/implicit category rather than level because useful low-level bases remain relevant at all stages (`Normal`/`Magic` → **level `1`**, `Rare` → **level `2`**).
@@ -145,8 +145,8 @@ Some bases stay competitive well above their drop level because of a built-in im
 * **On a current or semi-outdated base:** `min(capped_base_tier + 1, 4)` (scaling up to **level `4`**).
 * **On an outdated base:** **level `0`** in campaign bands (`<= 75`), raised to **level `1`** in `76+` endgame bands.
 
-### E. Salvage Bench Rules (`Normal` / `Magic` Outdated Gear, Flasks & Charms)
-Every outdated `Normal` or `Magic` equipment item—and every hidden `Life Flask`, `Mana Flask`, or `Charm` (quality checks only, since they have no sockets)—is evaluated in strict top-down priority against the band's thresholds (`q` / `s`):
+### E. Salvage Bench Rules (`Normal` / `Magic` Outdated Gear & Flasks)
+Every outdated `Normal` or `Magic` equipment item—and every hidden `Life Flask` or `Mana Flask` (quality checks only, since they have no sockets)—is evaluated in strict top-down priority against the band's thresholds (`q` / `s`):
 
 * `01–15`: `q = 0`, `s = 0`
 * `16–30`: `q = 4`, `s = 0`

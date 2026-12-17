@@ -911,6 +911,23 @@ Hide
 # ===== FLASKS ===== #
 
 Show
+    Class == "Charms"
+    Rarity == Rare
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+    PlayEffect Grey
+
+Show
+    Class == "Charms"
+    Rarity == Magic
+    SetFontSize 25
+    SetBorderColor 155 155 155 255
+    SetBackgroundColor 0 0 0 235
+    PlayAlertSound 12 50
+
+Show
     Class == "Life Flasks"
     BaseType == "Gargantuan Life Flask" "Transcendent Life Flask" "Ultimate Life Flask"
     SetFontSize 21
@@ -926,7 +943,7 @@ Show
 
 Show
     Class == "Charms"
-    Rarity == Rare
+    Rarity == Normal
     SetFontSize 21
     SetBorderColor 155 155 155 255
     SetBackgroundColor 0 0 0 235
@@ -986,27 +1003,6 @@ Show
 Hide
     Class == "Mana Flasks"
     BaseType == "Lesser Mana Flask" "Medium Mana Flask" "Greater Mana Flask" "Grand Mana Flask" "Giant Mana Flask"
-
-Show
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 13
-    SetFontSize 30
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-    PlayAlertSound 2 100
-
-Show
-    Class == "Charms"
-    Rarity <= Magic
-    Quality >= 10
-    SetFontSize 21
-    SetBorderColor 255 150 255 255
-    SetBackgroundColor 0 0 0 235
-
-Hide
-    Class == "Charms"
-    Rarity <= Magic
 
 # ===== JEWELLERY ===== #
 

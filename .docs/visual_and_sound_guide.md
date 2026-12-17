@@ -133,7 +133,7 @@ Driven by each base's RePoE attribute requirements (with `Quivers` assigned `dex
 | `STR + DEX + INT` | `255 255 255 255` | White |
 
 ### Salvage Borders (`[salvage]` in `config/structure.toml`)
-Outdated `Normal`/`Magic` gear (and quality-salvageable flasks/charms) replace the attribute border with a **salvage border** so you instantly know *why* a low base was shown:
+Outdated `Normal`/`Magic` gear (and quality-salvageable flasks) replace the attribute border with a **salvage border** so you instantly know *why* a low base was shown:
 
 | Salvage Trigger | Border RGB | Colour |
 |---|---|---|

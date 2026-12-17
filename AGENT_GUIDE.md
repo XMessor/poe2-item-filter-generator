@@ -63,8 +63,8 @@ The profile folder holds only what changes:
 
 - `structure.toml`: only the keys you change. It is **merged** over `config/structure.toml`:
   tables merge key by key; any other value (a list, a string, a number) replaces the default whole.
-- `overrides.csv`: single cells of single items. Start it with the header line of
-  `config/overrides.csv`.
+- `overrides.csv`: rule changes (cells, deleted rows, added rows). Write it with `engine.tune`
+  (see [Overrides](#overrides)), which also validates and rebuilds.
 - A copy of another config file, only when a recipe below says so. A profile file replaces the
   default file of the same name, and a copy no longer receives updates.
 
@@ -77,7 +77,9 @@ The profile folder holds only what changes:
 | Label background | `structure.toml` | `[style]` `default_background`. |
 | Stricter or looser salvage | `structure.toml` | `[salvage]` `thresholds` (a list: copy all three entries and change values), `high_quality`, `medium_quality`. |
 | Fewer or more rare equipment items | `structure.toml` | `[equipment]` `rare_max_level`, `rare_outdated_campaign`, `rare_outdated_endgame`. |
-| Show, hide, raise or lower one item in some bands | `overrides.csv` | One row per item; see [Overrides](#overrides). |
+| Show, hide, raise or lower one item in some bands | `overrides.csv` | `engine.tune rule`; see [Overrides](#overrides). |
+| Split a rule (e.g. Normal and Magic apart) or add a rule | `overrides.csv` | `engine.tune rule --delete` / `--add-after`; see [Overrides](#overrides). |
+| Any single `structure.toml` value | profile `structure.toml` | `engine.tune set TABLE.KEY VALUE --profile <profile>`. |
 | Hide a whole item class (e.g. "I never use sceptres") | copy of `band_rules_unique.csv` | See [Hide a whole class](#hide-a-whole-class). |
 | Other gold thresholds | copy of `band_rules_gold.csv` | The band cells are the minimum `StackSize` per importance level. |
 
@@ -115,11 +117,26 @@ Every rule CSV has one column per band (`1-15`, `16-30`, `31-45`, `46-60`, `61-7
 
 ### Overrides
 
+Write overrides with `engine.tune`, not by hand: it fills the columns, validates, restores the file
+on an error, rebuilds the filters and prints the changed blocks (`--dry-run` keeps every file).
+
+```
+python -E -s -m engine.tune show <section> [--where COL=VAL ...]
+python -E -s -m engine.tune rule <section> --profile <profile> --where COL=VAL ... --set CELL [--bands 1-15 ...]
+python -E -s -m engine.tune rule <section> --profile <profile> --where COL=VAL ... --delete
+python -E -s -m engine.tune rule <section> --profile <profile> --add-after "COL=VAL;COL=VAL" --where <new key> --set CELL
+python -E -s -m engine.tune unset <section> --profile <profile> --where COL=VAL ...
+```
+
 Columns (the header of `config/overrides.csv`):
 
 ```
-section,name,match,item_class,rarity,gem_level,waystone_tier,area_min,area_max,family,category,1-15,16-30,31-45,46-60,61-70,71-75,76-80,81-85,86-99,note
+section,action,anchor,name,match,item_class,rarity,gem_level,waystone_tier,area_min,area_max,family,drop_level,category,level,sound,border,1-15,16-30,31-45,46-60,61-70,71-75,76-80,81-85,86-99,note
 ```
+
+- `action`: empty or `set` = change the key's row; `delete` = remove it; `add_before` /
+  `add_after` = insert this row next to the row named in `anchor` (`COL=VAL;COL=VAL`). The first
+  matching rule wins, so the position matters.
 
 - `section`: the section of the item (`currency`, `league`, `socketables`, `map_items`,
   `jewels_quest`, `gems`, `flasks`, …).
@@ -132,7 +149,7 @@ Example, never show Transmutation Shards (row of `config/band_rules_currency.csv
 `Transmutation Shard,exact,*,…`):
 
 ```
-currency,Transmutation Shard,exact,*,,,,,,H,H,H,H,H,H,H,H,H,never picked up
+currency,set,,Transmutation Shard,exact,*,,,,,,,,,,,,H,H,H,H,H,H,H,H,H,never picked up
 ```
 
 ### Hide a whole class

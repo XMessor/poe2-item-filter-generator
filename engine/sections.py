@@ -12,7 +12,7 @@ HOW:  Inside a band: visible rules first, higher level first (stable, so CSV ord
       the filter must only see unmatched items). Rows of one section must therefore not
       overlap at different levels; where they do, the higher level wins.
 """
-from engine.config import OVERRIDE_KEY, band_columns, read_csv, row_key
+from engine.config import apply_overrides, band_columns, read_csv
 from engine.logsetup import get_logger
 from engine.rules import Condition, Rule, parse_cell
 
@@ -23,6 +23,8 @@ RARITY_CONDITIONS = {
     "unique": Condition("Rarity", "==", ("Unique",)),
     "rare": Condition("Rarity", "==", ("Rare",)),
     "normal_magic": Condition("Rarity", "<=", ("Magic",)),
+    "magic": Condition("Rarity", "==", ("Magic",)),
+    "normal": Condition("Rarity", "==", ("Normal",)),
 }
 EXTRA_CONDITION_COLUMNS = {"gem_level": "GemLevel", "waystone_tier": "WaystoneTier"}
 # The row's own AreaLevel window (user 2026-12-13): only the bounds that cut into the band are written.
@@ -32,8 +34,9 @@ AREA_COLUMNS = (("area_min", ">="), ("area_max", "<="))
 # ----------------------------------------------------------------------------------------------
 # Rows and overrides
 # WHAT: reading a section's rows and applying config/overrides.csv to them.
-# HOW:  an override row names an existing row by OVERRIDE_KEY; its non-empty cells replace the
-#       generated ones. config.check_overrides guarantees that every override hits one row.
+# HOW:  config.apply_overrides: an override row names a row by OVERRIDE_KEY and sets its cells,
+#       deletes it, or inserts a new row next to an anchor row; config.check_overrides guarantees
+#       that every override applies.
 # ----------------------------------------------------------------------------------------------
 def load_rows(path, section_name, overrides):
     """(header, rows) of a section CSV with its overrides applied."""
@@ -41,14 +44,9 @@ def load_rows(path, section_name, overrides):
         header, rows, findings = read_csv(path)
         if findings:
             raise ValueError(f"{path.name}: encoding findings {findings} - run engine.config first")
-        index = {row_key(row): row for _line, row in rows}
-        for _line, override in overrides:
-            if override["section"] != section_name:
-                continue
-            target = index[row_key({key: override.get(key, "") for key in OVERRIDE_KEY})]
-            for column in header:
-                if column in override and override[column] and column not in OVERRIDE_KEY:
-                    target[column] = override[column]
+        rows, problems = apply_overrides(header, rows, overrides, section_name)
+        if problems:
+            raise ValueError(f"{path.name}: overrides that cannot apply {problems} - run engine.config first")
         return header, rows
     except Exception:
         LOGGER.exception("load_rows failed: %s section %s", path, section_name)

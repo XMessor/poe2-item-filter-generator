@@ -28,6 +28,7 @@ the settings are in [`../config/`](../config/).
 | 10 | `fetch.py` | The online RePoE version and its download into `.infodump/` (through a staging folder, validated JSON; never overwrites without `--force`). |
 | 11 | `profile.py` | Profile layer: files in `--profile DIR` replace the `config/` files of the same name; `structure.toml` is merged key by key over the default. |
 | 12 | `poe2db.py` | poe2db.tw as the primary item source (user 2026-12-11): fetches its class pages into `.infodump/poe2db-<date>_pages/`, merges the listed bases over a RePoE snapshot (`[poe2db] secondary_version`) and writes a RePoE-format snapshot, version `poe2db-<date>`, that every other module reads like a RePoE one. |
+| 13 | `tune.py` | One command per setting (user 2026-12-15): `show`, `rule` (cells, `--delete`, `--add-after/--add-before`), `unset`, `set TABLE.KEY VALUE`; writes `overrides.csv` / `structure.toml` (or the profile's), validates (restores on error), rebuilds and prints the changed blocks. |
 | – | `rulegen/` | The rule scripts of the generated band rule CSVs, and `regen_all.py`. |
 
 ## Rule sources
@@ -36,8 +37,8 @@ the settings are in [`../config/`](../config/).
   in `rulegen/`. On an update `regen_all.py` rewrites them, and `diff.py` shows the change.
 - The hand-written CSVs (`currency`, `jewels_quest`, `unique`, `gold`, `catch_all`) are their own
   source.
-- A manual fix of a generated item goes into `overrides.csv`, which the engine applies last, so it
-  survives regeneration. Format: [`../config/README.md`](../config/README.md).
+- A manual fix of a generated item goes into `overrides.csv` (written by `tune.py`), which the engine
+  applies last, so it survives regeneration. Format: [`../config/README.md`](../config/README.md).
 - A base the item source lists but the game never drops goes into `not_in_game.csv`: the catalog and the
   rule generators both leave it out (`catalog.excluded_bases`).
 
