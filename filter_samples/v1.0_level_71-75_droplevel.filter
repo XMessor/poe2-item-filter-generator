@@ -558,6 +558,14 @@ Show
     MinimapIcon 2 Brown Square
 
 Show
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
     Class == "Waystones"
     WaystoneTier == 4
     SetFontSize 21

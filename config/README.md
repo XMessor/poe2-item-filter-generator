@@ -59,7 +59,8 @@ and RePoE the secondary (user 2026-12-11). `engine.poe2db` reads the pages of `c
 `gem_pages`, merges them over the RePoE snapshot `secondary_version`, and writes a snapshot of
 version `poe2db-<date>` (`[repoe] poe2db_file_pattern`). `level_not_drop` lists the classes whose
 listed level requirement is not their drop level (runes); `superseded` the RePoE classes 1.0
-replaced. Switching back to RePoE means setting `[repoe] version` to a RePoE version.
+replaced; `keep_secondary` names RePoE bases kept although poe2db's page of their class does not
+list them (seen in the game: the Sanctum keys). Switching back to RePoE means setting `[repoe] version` to a RePoE version.
 
 **Class split (`structure.toml` `[repoe.class_split]`, RePoE 0.5 snapshots only; a poe2db
 snapshot carries the 1.0 classes itself):** PoE2 1.0 split the filter class

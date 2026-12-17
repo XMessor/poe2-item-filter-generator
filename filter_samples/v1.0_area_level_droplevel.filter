@@ -4508,6 +4508,16 @@ Show
 Show
     AreaLevel >= 1
     AreaLevel <= 15
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 1
+    AreaLevel <= 15
     Class == "Waystones"
     WaystoneTier == 2
     SetFontSize 21
@@ -4748,6 +4758,16 @@ Show
 Show
     AreaLevel >= 16
     AreaLevel <= 30
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 16
+    AreaLevel <= 30
     Class == "Waystones"
     WaystoneTier == 2
     SetFontSize 21
@@ -4988,6 +5008,16 @@ Show
 Show
     AreaLevel >= 31
     AreaLevel <= 45
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 31
+    AreaLevel <= 45
     Class == "Waystones"
     WaystoneTier == 2
     SetFontSize 21
@@ -5228,6 +5258,16 @@ Show
 Show
     AreaLevel >= 46
     AreaLevel <= 60
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 46
+    AreaLevel <= 60
     Class == "Waystones"
     WaystoneTier == 2
     SetFontSize 21
@@ -5457,6 +5497,16 @@ Show
 Show
     AreaLevel >= 61
     AreaLevel <= 70
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 61
+    AreaLevel <= 70
     Class == "Waystones"
     WaystoneTier == 1
     SetFontSize 21
@@ -5664,6 +5714,16 @@ Show
 Show
     AreaLevel >= 71
     AreaLevel <= 75
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 71
+    AreaLevel <= 75
     Class == "Waystones"
     WaystoneTier == 4
     SetFontSize 21
@@ -5838,6 +5898,16 @@ Show
     BaseType == "Inscribed Ultimatum"
     SetFontSize 25
     SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 76
+    AreaLevel <= 80
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
     SetBorderColor 215 160 100 255
     SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50
@@ -6037,6 +6107,16 @@ Show
 Show
     AreaLevel >= 81
     AreaLevel <= 85
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 81
+    AreaLevel <= 85
     Class == "Waystones"
     WaystoneTier == 11
     SetFontSize 21
@@ -6232,6 +6312,16 @@ Show
     BaseType == "Inscribed Ultimatum"
     SetFontSize 25
     SetTextColor 230 195 145 255
+    SetBorderColor 215 160 100 255
+    SetBackgroundColor 22 12 4 245
+    PlayAlertSound 6 50
+    MinimapIcon 2 Brown Square
+
+Show
+    AreaLevel >= 86
+    AreaLevel <= 99
+    BaseType == "Bronze Key" "Silver Key" "Gold Key"
+    SetFontSize 25
     SetBorderColor 215 160 100 255
     SetBackgroundColor 22 12 4 245
     PlayAlertSound 6 50

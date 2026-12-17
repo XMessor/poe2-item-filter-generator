@@ -42,9 +42,6 @@ GROUPS = [
     ("splinter", 8, r"^(Breach|Petition|Ritual|Runic|Simulacrum) Splinter$", "StackableCurrency", None, "2"),
     ("revelatory wombgift", 8, r"^Revelatory Wombgift$", "BrequelFruit", None, "2b"),  # one level up, sound + beam
     ("wombgift", 8, r"Wombgift$", "BrequelFruit", None, "1"),   # Breach endgame currency (user 2026-11-14)
-    ("bronze key", 8, r"^Bronze Key$", "StackableCurrency", None, "1"),
-    ("silver key", 8, r"^Silver Key$", "StackableCurrency", None, "2"),
-    ("gold key", 8, r"^Gold Key$", "StackableCurrency", None, "3"),
     ("gnawed bone", 5, r"^Gnawed (Collarbone|Jawbone|Rib)$", "StackableCurrency", None, "1"),
     ("preserved bone", 5, r"^Preserved (Collarbone|Jawbone|Rib)$", "StackableCurrency", None, "2"),
     ("preserved rare bone", 5, r"^Preserved (Cranium|Vertebrae)$", "StackableCurrency", None, "3"),

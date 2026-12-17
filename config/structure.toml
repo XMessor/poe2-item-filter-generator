@@ -60,6 +60,9 @@ class_pages = [
 level_not_drop = ["SoulCore"]
 # RePoE classes 1.0 replaced by new ones: their RePoE bases are dropped.
 superseded = { Shield = ["CrestShield", "Targe", "TowerShield"] }
+# RePoE bases kept although poe2db's page of their class does not list them: seen in the 1.0 game
+# (user 2026-12-14: Sanctum keys showed as unknown items).
+keep_secondary = ["Bronze Key", "Silver Key", "Gold Key"]
 
 # Gem pages: their rows carry no class, so each page names the RePoE class of its new gems.
 [poe2db.gem_pages]

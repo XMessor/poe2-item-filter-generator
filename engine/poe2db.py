@@ -11,7 +11,9 @@ WHY:  On PoE2 1.0 launch day RePoE still exported 0.5 while poe2db already showe
 HOW:  poe2db is primary: its bases, classes and listed values win. RePoE (the secondary source,
       [poe2db] secondary_version) fills what the lists do not show (tags, implicit ids, release
       state, the drop level of bases without a level requirement) and keeps the classes poe2db
-      has no page for. A base RePoE does not know gets its drop level from its own item page.
+      has no page for, and the bases named in [poe2db] keep_secondary (in the game although
+      poe2db's class page misses them). A base RePoE does not know gets its drop level from its
+      own item page.
       Downloads are untrusted data: they go into a fresh staging folder, are only parsed with
       regular expressions, and requests are spaced by delay_seconds with a generic client name.
       Pages already stored for the date are not fetched again.
@@ -324,7 +326,11 @@ def merge(class_records, gem_records, raw_items, raw_classes, poe2db):
                 entries[key] = entry
                 if not repoe_entry:
                     report["gems_new"].append((name, class_id, href.removeprefix("/us/")))
+        keep = set(poe2db.get("keep_secondary", ()))
         for key, entry in raw_items.items():
+            if entry.get("name") in keep:
+                entries[key] = dict(entry, source="repoe-kept")
+                continue
             if entry["item_class"] in poe2db_classes or entry["item_class"] in superseded:
                 report["dropped_classes"][entry["item_class"]] += is_kept(entry)
                 continue

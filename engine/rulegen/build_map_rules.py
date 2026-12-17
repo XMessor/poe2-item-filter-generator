@@ -41,9 +41,13 @@ OTHER_ITEMS = [
 ]
 # Map items matched by base name (user 2026-12-12: "same as the Barya"). Inscribed Ultimatum is a
 # class of its own (RePoE UltimatumKey); matching the name avoids relying on that class name.
-# name, rarity, drop level, cell, note
+# Sanctum keys (user 2026-12-14: "same category as the Relics"; Stackable Currency class).
+# name, rarity, drop level, cell, category ("" = family default map_items), note
 EXACT_ITEMS = [
-    ("Inscribed Ultimatum", "any", 1, "2i", "Trial of Chaos key; as Trial Coins; catalog: 1 (Misc Map Items), 39"),
+    ("Inscribed Ultimatum", "any", 1, "2i", "", "Trial of Chaos key; as Trial Coins; catalog: 1 (Misc Map Items), 39"),
+    ("Bronze Key", "any", 1, "2i", "map_items_rarity", "Sanctum key; as Relics"),
+    ("Silver Key", "any", 1, "2i", "map_items_rarity", "Sanctum key; as Relics"),
+    ("Gold Key", "any", 1, "2i", "map_items_rarity", "Sanctum key; as Relics"),
 ]
 
 
@@ -79,9 +83,9 @@ def build_rows(bands):
             cells = fill_dashes(["-" if drop > band["max"] else cell for band in bands])
             rows.append(["*", "class", item_class, rarity, "6", CATEGORY_BY_CLASS.get(item_class, ""), str(drop), ""]
                         + cells + [note])
-        for name, rarity, drop, cell, note in EXACT_ITEMS:
+        for name, rarity, drop, cell, category, note in EXACT_ITEMS:
             cells = fill_dashes(["-" if drop > band["max"] else cell for band in bands])
-            rows.append([name, "exact", "*", rarity, "6", "", str(drop), ""] + cells + [note])
+            rows.append([name, "exact", "*", rarity, "6", category, str(drop), ""] + cells + [note])
         return rows
     except Exception as error:
         print(f"\033[91mRow build failed: {error}\033[0m")
