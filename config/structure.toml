@@ -10,7 +10,7 @@
 # from when --repoe-version is not given (user 2026-11-25: player commands stay the same across
 # updates); /update-poe2 sets it after the user approves a new version.
 [repoe]
-version = "poe2db-2026-12-11"                           # poe2db snapshot (primary source since 1.0, user 2026-12-11)
+version = "1.0.0.5"
 folder = ".infodump"
 file_pattern = "repoe_poe2_{version}_{file}.json"
 base_url = "https://repoe-fork.github.io/poe2/"
@@ -24,25 +24,16 @@ catalog_folder = "data"
 catalog_pattern = "catalog_{version}.json"
 poe2db_file_pattern = "{version}_{file}.json"             # poe2db snapshots (engine.poe2db)
 
-# PoE2 1.0 split the filter class "Shields" in three; the game refuses "Shields" (user 2026-12-11).
-# Until a 1.0 RePoE export brings the classes, the RePoE class Shield is split by the base's
-# attribute group, which separates the three kinds without exception in the 0.5 data.
-[repoe.class_split.Shield]
-str = "Tower Shields"
-str_dex = "Targes"
-str_int = "Crest Shields"
-
-# poe2db.tw is the primary item source while RePoE has no 1.0 export (user 2026-12-11).
-# engine.poe2db fetches the pages below and writes a RePoE-format snapshot named by the fetch
-# date (version "poe2db-<date>", files: [repoe] poe2db_file_pattern); RePoE secondary_version
-# fills the fields the lists lack and the classes without a page. Back to RePoE: set [repoe]
-# version to a RePoE version again.
+# poe2db.tw: the item source while RePoE lags behind a new game version (used 2026-12-11 to
+# 2026-12-17, until RePoE exported 1.0). engine.poe2db fetches the pages below and writes a
+# RePoE-format snapshot named by the fetch date (version "poe2db-<date>", files: [repoe]
+# poe2db_file_pattern), merged over the RePoE snapshot `secondary_version` - add that key again
+# (the newest stored RePoE version) before using it. Back to RePoE: set [repoe] version.
 [poe2db]
 base_url = "https://poe2db.tw/us/"
 user_agent = "poe2-filter-engine"                        # generic client name, no personal data
 delay_seconds = 1.5                                      # pause between requests
 pages_pattern = "{version}_pages"                        # raw pages in [repoe] folder (local only)
-secondary_version = "0.5.5.9"                            # RePoE snapshot merged under poe2db
 # Item class pages (poe2db path). Unique, gem overview, flask overview, hideout and MTX pages
 # are left out: they list no bases of their own.
 class_pages = [
@@ -58,11 +49,6 @@ class_pages = [
 # Classes whose listed "Requires Level" is not the drop level (runes: the level to socket them;
 # Ancient Rune of Blades: requires 30, DropLevel 12 on its item page, 2026-12-11).
 level_not_drop = ["SoulCore"]
-# RePoE classes 1.0 replaced by new ones: their RePoE bases are dropped.
-superseded = { Shield = ["CrestShield", "Targe", "TowerShield"] }
-# RePoE bases kept although poe2db's page of their class does not list them: seen in the 1.0 game
-# (user 2026-12-14: Sanctum keys showed as unknown items).
-keep_secondary = ["Bronze Key", "Silver Key", "Gold Key"]
 
 # Gem pages: their rows carry no class, so each page names the RePoE class of its new gems.
 [poe2db.gem_pages]

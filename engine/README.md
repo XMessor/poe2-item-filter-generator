@@ -27,8 +27,8 @@ the settings are in [`../config/`](../config/).
 | 9 | `build.py` | Entry point (`--profile`, `--config`, `--out`, `--only`, `--repoe-version`, `--dry-run`); writes both modes (names, `_droplevel`). |
 | 10 | `fetch.py` | The online RePoE version and its download into `.infodump/` (through a staging folder, validated JSON; never overwrites without `--force`). |
 | 11 | `profile.py` | Profile layer: files in `--profile DIR` replace the `config/` files of the same name; `structure.toml` is merged key by key over the default. |
-| 12 | `poe2db.py` | poe2db.tw as the primary item source (user 2026-12-11): fetches its class pages into `.infodump/poe2db-<date>_pages/`, merges the listed bases over a RePoE snapshot (`[poe2db] secondary_version`) and writes a RePoE-format snapshot, version `poe2db-<date>`, that every other module reads like a RePoE one. |
-| 13 | `tune.py` | One command per setting (user 2026-12-15): `show`, `rule` (cells, `--delete`, `--add-after/--add-before`), `unset`, `set TABLE.KEY VALUE`; writes `overrides.csv` / `structure.toml` (or the profile's), validates (restores on error), rebuilds and prints the changed blocks. |
+| 12 | `poe2db.py` | poe2db.tw as the fallback item source while RePoE lags behind a new game version (primary 2026-12-11 to 2026-12-17): fetches its class pages into `.infodump/poe2db-<date>_pages/`, merges the listed bases over a RePoE snapshot (`[poe2db] secondary_version`) and writes a RePoE-format snapshot, version `poe2db-<date>`, that every other module reads like a RePoE one. |
+| 13 | `tune.py` | One command per setting (user 2026-12-15): `show`, `rule` (cells, `--delete`, `--add-after/--add-before`), `unset`, `set TABLE.KEY VALUE` / `--remove`, `rename OLD NEW ...`, `exclude NAME ...`; writes `overrides.csv` / `structure.toml` (or the profile's), validates (restores on error), rebuilds and prints the changed blocks. |
 | – | `rulegen/` | The rule scripts of the generated band rule CSVs, and `regen_all.py`. |
 
 ## Rule sources

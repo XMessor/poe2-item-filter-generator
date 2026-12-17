@@ -11,7 +11,9 @@ HOW:  python -m engine.tune <command> ...   (every write also accepts --dry-run 
         show SECTION [--where COL=VAL ...]
             effective rows of a rule section (overrides applied), in filter order
         rule SECTION --where COL=VAL ... (--set CELL [--bands B ...] | --cells C,C,...) [--column COL=VAL ...]
-            change cells (and e.g. family/category) of the one row the key names
+            change cells (and e.g. family/category) of the one row the key names. A hand-written
+            CSV (currency, jewels_quest, unique, gold, catch_all) is its own source and is changed
+            in place; a generated one gets an overrides.csv row (so does any CSV with --profile)
         rule SECTION --where COL=VAL ... --delete
             remove that row
         rule SECTION --add-after|--add-before "COL=VAL;COL=VAL" --where <new row key> (--set|--cells) ...
@@ -20,11 +22,21 @@ HOW:  python -m engine.tune <command> ...   (every write also accepts --dry-run 
             drop the override rows of that key (back to the generated rule)
         set TABLE.KEY VALUE [--create]
             one structure.toml value, e.g. set categories.charm.border "155 155 155 255"
+        set TABLE.KEY --remove   /   set TABLE --remove
+            remove a key or a whole table, with the comment lines directly above it
+        exclude NAME [NAME ...] [--note TEXT]
+            items the data lists but the game never drops: rows in not_in_game.csv (class from the
+            item data) and the generated CSVs regenerated in the same change (maintainer, config/)
+        rename OLD NEW [OLD NEW ...]
+            items renamed by a game patch (all pairs in one change, validated together): every `name`
+            cell and override anchor equal to OLD in the hand-written CSVs and overrides.csv;
+            generated CSVs follow by regen_all.py
 
       Key columns (--where): name, match, item_class, rarity, gem_level, waystone_tier, area_min,
       area_max; a column left out means empty, as in the CSV. Cells: 0-5, b (beam), i (icon), H.
       Every write: backup to tmp/<date>_tune/, validate (restored on any error), build, block diff.
-      --dry-run builds into a temporary folder and restores the changed file afterwards.
+      --dry-run builds in memory and restores the changed files afterwards. --repoe-version and
+      --out as in engine.build (e.g. during /update-poe2, before [repoe] version is switched).
 
       Examples (charms, user 2026-12-15: normal 1, magic 2, rare 2b):
         python -m engine.tune rule flasks --where name=* match=class item_class=Charms rarity=rare --set 2b
@@ -35,17 +47,18 @@ HOW:  python -m engine.tune <command> ...   (every write also accepts --dry-run 
 import argparse
 import csv
 import datetime
+import importlib.util
 import io
 import json
+import subprocess
 import re
 import shutil
 import sys
-import tempfile
 import tomllib
 from pathlib import Path
 
 from engine.build import build_files, output_folder
-from engine.catalog import excluded_bases, load_catalog, resolve_version
+from engine.catalog import ascii_fold, excluded_bases, is_kept, load_catalog, resolve_version, snapshot_path
 from engine.config import (OVERRIDE_KEY, apply_overrides, band_columns, parse_anchor, print_report, read_csv,
                            row_key, validate)
 from engine.logsetup import get_logger
@@ -56,6 +69,7 @@ OVERRIDE_HEADER_START = ["section", "action", "anchor"]
 HEADER_LINE = re.compile(r"^\s*\[([^\[\]]+)\]\s*(#.*)?$")
 ANY_HEADER = re.compile(r"^\s*\[")
 SHOWN_BLOCKS = 6
+REGEN_ALL = Path(__file__).resolve().parent / "rulegen" / "regen_all.py"
 
 
 # ----------------------------------------------------------------------------------------------
@@ -295,6 +309,58 @@ def set_toml_text(text, dotted, raw_value, create):
         raise
 
 
+def attached_comments(lines, index):
+    """First line of the comment block directly above lines[index] (index itself if none)."""
+    try:
+        while index > 0 and lines[index - 1].lstrip().startswith("#"):
+            index -= 1
+        return index
+    except Exception:
+        LOGGER.exception("attached_comments failed: %d", index)
+        raise
+
+
+def removed_toml_text(text, dotted):
+    """structure.toml text without the key or table `dotted`; verified against a full re-parse."""
+    try:
+        lines = text.splitlines(keepends=True)
+        span = table_span(lines, dotted)
+        if span is not None:
+            start, end = span
+            while end > start and lines[end - 1].lstrip().startswith("#"):
+                end -= 1          # comments directly above the next header belong to it
+            first = attached_comments(lines, start - 1)
+        else:
+            table, _dot, key = dotted.rpartition(".")
+            span = table_span(lines, table)
+            pattern = re.compile(rf"^\s*{re.escape(key)}\s*=\s*(.*)$", re.DOTALL)
+            found = None if span is None else next((i for i in range(*span) if pattern.match(lines[i])), None)
+            if found is None:
+                raise ValueError(f"no key or table {dotted!r} in this file")
+            if value_end(pattern.match(lines[found]).group(1)) is None:
+                raise ValueError(f"{dotted} spans several lines: edit it by hand")
+            first, end = attached_comments(lines, found), found + 1
+        del lines[first:end]
+        if 0 < first < len(lines) and not lines[first - 1].strip() and not lines[first].strip():
+            del lines[first]
+        new_text = "".join(lines)
+        expected = tomllib.loads(text)
+        parents, node = [], expected
+        for part in dotted.split(".")[:-1]:
+            parents.append((node, part))
+            node = node[part]
+        del node[dotted.split(".")[-1]]
+        for parent, part in reversed(parents):
+            if parent[part] == {}:
+                del parent[part]      # an implicit parent table goes with its last child
+        if tomllib.loads(new_text) != expected:
+            raise ValueError(f"removing {dotted} would change more than that - edit it by hand")
+        return new_text
+    except Exception:
+        LOGGER.exception("removed_toml_text failed: %s", dotted)
+        raise
+
+
 def check_known_setting(structure, dotted, create):
     """A setting must exist in the merged structure unless --create (catches typos)."""
     try:
@@ -319,14 +385,19 @@ def build_now(args, quiet=False):
     """(files, error count) of the config as it is on disk now; files is None when it has errors."""
     try:
         config_dir, structure = load_config(args.config, args.profile)
-        version = resolve_version(None, structure["repoe"])
+        version = resolve_version(args.repoe_version, structure["repoe"])
         catalog = load_catalog(args.project_root, structure["repoe"], version, excluded_bases(config_dir, structure))
         findings = validate(config_dir, structure, catalog)
         errors = sum(1 for f in findings if f.level == "error") if quiet else print_report(findings)
-        if errors:
+        if errors and not quiet:
             return None, errors
-        files, _built, _skipped = build_files(config_dir, structure, catalog, version)
-        return files, 0
+        try:
+            files, _built, _skipped = build_files(config_dir, structure, catalog, version)
+        except Exception:
+            if not quiet:
+                raise
+            files = None    # the state before a fix may not build; the diff then lists every block
+        return files, errors
     except Exception:
         LOGGER.exception("build_now failed")
         raise
@@ -368,44 +439,48 @@ def report_diff(before, after):
         raise
 
 
-def apply_change(args, target, new_text):
-    """Back up `target`, write `new_text`, validate and build; restore on errors or --dry-run."""
+def apply_change(args, changes):
+    """Back up and write {path: new text}, validate and build; restore every file on errors or --dry-run."""
     try:
-        original = target.read_text(encoding="utf-8") if target.exists() else None
+        originals = {path: path.read_text(encoding="utf-8") if path.exists() else None for path in changes}
+        names = ", ".join(str(path) for path in changes)
         before, _errors = build_now(args, quiet=True)
         backup = Path(args.project_root) / "tmp" / f"{datetime.date.today():%Y-%m-%d}_tune"
         backup.mkdir(parents=True, exist_ok=True)
-        if original is not None:
-            stamp = datetime.datetime.now().strftime("%H%M%S")
-            shutil.copy2(target, backup / f"{target.parent.name}_{target.stem}_{stamp}{target.suffix}")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(new_text, encoding="utf-8", newline="\n")
+        stamp = datetime.datetime.now().strftime("%H%M%S")
+        for path, original in originals.items():
+            if original is not None:
+                shutil.copy2(path, backup / f"{path.parent.name}_{path.stem}_{stamp}{path.suffix}")
         restore = True
         try:
+            for path, text in changes.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8", newline="\n")
             after, errors = build_now(args)
             if errors:
-                print(f"\033[91m{target} restored: the change leaves {errors} config error(s).\033[0m")
+                print(f"\033[91m{names} restored: the change leaves {errors} config error(s).\033[0m")
                 return 1
             report_diff(before or {}, after)
             if args.dry_run:
-                print(f"\033[92mDry run: {target} restored, no filter written.\033[0m")
+                print(f"\033[92mDry run: {names} restored, no filter written.\033[0m")
                 return 0
             config_dir, structure = load_config(args.config, args.profile)
-            out_dir = output_folder(None, config_dir, structure)
+            out_dir = output_folder(args.out, config_dir, structure)
             out_dir.mkdir(parents=True, exist_ok=True)
             for name, text in after.items():
                 (out_dir / name).write_text(text, encoding="utf-8", newline="\n")
             restore = False
-            print(f"\033[92mSaved {target}; {len(after)} filters written to {out_dir}.\033[0m")
+            print(f"\033[92mSaved {names}; {len(after)} filters written to {out_dir}.\033[0m")
             return 0
         finally:
             if restore:
-                if original is None:
-                    target.unlink(missing_ok=True)
-                else:
-                    target.write_text(original, encoding="utf-8", newline="\n")
+                for path, original in originals.items():
+                    if original is None:
+                        path.unlink(missing_ok=True)
+                    else:
+                        path.write_text(original, encoding="utf-8", newline="\n")
     except Exception:
-        LOGGER.exception("apply_change failed: %s", target)
+        LOGGER.exception("apply_change failed: %r", list(changes))
         raise
 
 
@@ -454,15 +529,48 @@ def table_row(table, row):
         raise
 
 
+def section_source(structure, section):
+    """File name of a section's rule CSV."""
+    try:
+        return next(s["source"] for s in structure["output"]["sections"] if s["name"] == section)
+    except StopIteration:
+        raise ValueError(f"unknown section {section!r}") from None
+    except Exception:
+        LOGGER.exception("section_source failed: %s", section)
+        raise
+
+
+def rows_text(header, rows):
+    """CSV text of rule rows [(line, dict)] in header order (same format as the hand-written files)."""
+    try:
+        buffer = io.StringIO()
+        writer = csv.writer(buffer, lineterminator="\n")
+        writer.writerow(header)
+        writer.writerows([row.get(column) or "" for column in header] for _line, row in rows)
+        return buffer.getvalue()
+    except Exception:
+        LOGGER.exception("rows_text failed")
+        raise
+
+
 def command_rule(args):
-    """rule / unset: change overrides.csv of the write layer."""
+    """rule / unset: a hand-written CSV in place (config layer), else overrides.csv of the write layer."""
     try:
         config_dir, structure = load_config(args.config, args.profile)
+        source = section_source(structure, args.section)
+        if args.command == "rule" and not args.profile and source not in generated_csvs():
+            header, table = section_table(structure, config_dir, args.section)
+            change = changed_rule_rows(args, structure, config_dir, [])
+            rows, problems = apply_overrides(header, table, [(0, row) for row in change], args.section)
+            if problems:
+                raise ValueError("; ".join(message for _line, message in problems))
+            print(f"{source}: hand-written, changed in place")
+            return apply_change(args, {Path(args.config) / source: rows_text(header, rows)})
         target = write_layer(args) / structure["overrides"]["file"]
         source = target if target.exists() else config_dir / structure["overrides"]["file"]
         header, rows = read_overrides(source, structure, config_dir)
         rows = changed_rule_rows(args, structure, config_dir, rows)
-        return apply_change(args, target, overrides_text(header, rows))
+        return apply_change(args, {target: overrides_text(header, rows)})
     except ValueError as error:
         print(f"\033[91m{error}\033[0m")
         return 1
@@ -475,17 +583,160 @@ def command_set(args):
     """set: one structure.toml value in the write layer."""
     try:
         _config_dir, structure = load_config(args.config, args.profile)
-        check_known_setting(structure, args.setting, args.create)
         target = write_layer(args) / STRUCTURE_FILE
         text = target.read_text(encoding="utf-8") if target.exists() else ""
+        if args.remove:
+            return apply_change(args, {target: removed_toml_text(text, args.setting)})
+        if args.value is None:
+            print("\033[91mset needs a VALUE (or --remove).\033[0m")
+            return 1
+        check_known_setting(structure, args.setting, args.create)
         # a profile file holds only changed keys, so new tables and keys are normal there
         new_text = set_toml_text(text, args.setting, args.value, args.create or bool(args.profile))
-        return apply_change(args, target, new_text)
+        return apply_change(args, {target: new_text})
     except ValueError as error:
         print(f"\033[91m{error}\033[0m")
         return 1
     except Exception:
         LOGGER.exception("command_set failed")
+        raise
+
+
+def generated_csvs():
+    """Names of the CSVs written by engine/rulegen/regen_all.py (their names come from the data)."""
+    try:
+        spec = importlib.util.spec_from_file_location("regen_all", REGEN_ALL)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return set(module.GENERATORS)
+    except Exception:
+        LOGGER.exception("generated_csvs failed")
+        raise
+
+
+def renamed_csv(text, old, new):
+    """(new text, count) of CSV text with every `name` cell and anchor `name=` equal to OLD renamed."""
+    try:
+        rows = list(csv.reader(io.StringIO(text)))
+        if not rows or "name" not in rows[0]:
+            return text, 0
+        header, count = rows[0], 0
+        name_at = header.index("name")
+        anchor_at = header.index("anchor") if "anchor" in header else None
+        for row in rows[1:]:
+            if len(row) > name_at and row[name_at] == old:
+                row[name_at], count = new, count + 1
+            if anchor_at is not None and len(row) > anchor_at:
+                parts = [f"name={new}" if part.strip() == f"name={old}" else part for part in row[anchor_at].split(";")]
+                if ";".join(parts) != row[anchor_at]:
+                    row[anchor_at], count = ";".join(parts), count + 1
+        buffer = io.StringIO()
+        csv.writer(buffer, lineterminator="\n").writerows(rows)
+        return buffer.getvalue(), count
+    except Exception:
+        LOGGER.exception("renamed_csv failed: %r", old)
+        raise
+
+
+def excluded_rows(args, structure):
+    """not_in_game.csv rows [name, RePoE class, note] for the names, from the item data of the version."""
+    try:
+        version = resolve_version(args.repoe_version, structure["repoe"])
+        path = snapshot_path(args.project_root, structure["repoe"], version, "base_items")
+        if not path.exists():
+            raise ValueError(f"exclude needs the item data snapshot {path} (maintainer command)")
+        classes = {}
+        with open(path, encoding="utf-8") as handle:
+            for entry in json.load(handle).values():
+                if is_kept(entry):
+                    classes.setdefault(entry["name"], set()).add(entry["item_class"])
+        rows = []
+        for name in args.names:
+            found = sorted(classes.get(name, ()))
+            if not found:
+                raise ValueError(f"{name!r} is not a kept item of {version}")
+            rows += [[ascii_fold(name), item_class, args.note] for item_class in found]
+        return rows, path
+    except Exception:
+        LOGGER.exception("excluded_rows failed: %r", args.names)
+        raise
+
+
+def command_exclude(args):
+    """exclude: rows in not_in_game.csv plus the regenerated CSVs, as one change."""
+    try:
+        if args.profile:
+            print("\033[91mA profile hides an item with `rule ... --set H` instead.\033[0m")
+            return 1
+        _config_dir, structure = load_config(args.config, None)
+        config = Path(args.config)
+        target = config / structure["not_in_game"]["file"]
+        text = target.read_text(encoding="utf-8")
+        listed = {tuple(row[:2]) for row in csv.reader(io.StringIO(text))}
+        rows, items_path = excluded_rows(args, structure)
+        rows = [row for row in rows if tuple(row[:2]) not in listed]
+        if not rows:
+            print("\033[93mAlready listed in not_in_game.csv.\033[0m")
+            return 0
+        buffer = io.StringIO()
+        csv.writer(buffer, lineterminator="\n").writerows(rows)
+        changes = {target: text + ("" if text.endswith("\n") else "\n") + buffer.getvalue()}
+        work = Path(args.project_root) / "tmp" / f"{datetime.date.today():%Y-%m-%d}_tune" / f"regen_{datetime.datetime.now():%H%M%S}"
+        shutil.copytree(config, work / "config")
+        (work / "config" / target.name).write_text(changes[target], encoding="utf-8", newline="\n")
+        (work / "out").mkdir()
+        result = subprocess.run([sys.executable, "-E", "-s", str(REGEN_ALL), str(items_path.resolve()),
+                                 "--config", str(work / "config"), "--out-dir", str(work / "out")],
+                                capture_output=True, text=True)
+        if result.returncode != 0:
+            raise ValueError(f"regen_all failed:\n{result.stdout}{result.stderr}")
+        for generated in sorted((work / "out").glob("*.csv")):
+            new_text = generated.read_text(encoding="utf-8")
+            if new_text != (config / generated.name).read_text(encoding="utf-8"):
+                changes[config / generated.name] = new_text
+        for row in rows:
+            print(f"not_in_game.csv: + {row[0]} ({row[1]})")
+        print("regenerated: " + (", ".join(p.name for p in changes if p != target) or "no generated CSV changed"))
+        return apply_change(args, changes)
+    except ValueError as error:
+        print(f"\033[91m{error}\033[0m")
+        return 1
+    except Exception:
+        LOGGER.exception("command_exclude failed: %r", args.names)
+        raise
+
+
+def command_rename(args):
+    """rename: item names in every hand-written CSV and overrides.csv of the write layer."""
+    try:
+        if len(args.names) % 2:
+            print("\033[91mrename needs OLD NEW pairs.\033[0m")
+            return 1
+        pairs = list(zip(args.names[::2], args.names[1::2]))
+        generated = generated_csvs()
+        texts = {path: path.read_text(encoding="utf-8") for path in sorted(write_layer(args).glob("*.csv"))}
+        changed, missing = set(), []
+        for old, new in pairs:
+            found = False
+            for path, text in texts.items():
+                renamed, count = renamed_csv(text, old, new)
+                if not count:
+                    continue
+                found = True
+                if path.name in generated:
+                    print(f"\033[93m{path.name}: {old!r} {count} row(s) - generated, follows the data on regen_all.py\033[0m")
+                    continue
+                print(f"{path.name}: {old!r} -> {new!r}, {count} cell(s)")
+                texts[path] = renamed
+                changed.add(path)
+            if not found:
+                missing.append(old)
+        if missing:
+            print(f"\033[91mNo CSV in {write_layer(args)} names {missing}.\033[0m")
+            return 1
+        return apply_change(args, {path: texts[path] for path in changed}) if changed else 0
+    except Exception:
+        LOGGER.exception("command_rename failed: %r", args.names)
         raise
 
 
@@ -498,6 +749,8 @@ def parser_of():
         common.add_argument("--profile", default=None, help="write into this profile folder instead of --config")
         common.add_argument("--project-root", default=".")
         common.add_argument("--dry-run", action="store_true", help="show the filter change, keep every file")
+        common.add_argument("--repoe-version", default=None, help="item data version (default: [repoe] version)")
+        common.add_argument("--out", default=None, help="filter folder (default: as engine.build)")
         commands = parser.add_subparsers(dest="command", required=True)
         show = commands.add_parser("show", parents=[common], help="effective rows of a rule section")
         show.add_argument("section")
@@ -518,8 +771,14 @@ def parser_of():
         unset.add_argument("--where", nargs="+", required=True)
         setting = commands.add_parser("set", parents=[common], help="one structure.toml value")
         setting.add_argument("setting", help="TABLE.KEY, e.g. categories.charm.border")
-        setting.add_argument("value")
+        setting.add_argument("value", nargs="?", default=None)
+        setting.add_argument("--remove", action="store_true", help="remove the key or table")
         setting.add_argument("--create", action="store_true", help="allow a new key or table")
+        exclude = commands.add_parser("exclude", parents=[common], help="items the game never drops")
+        exclude.add_argument("names", nargs="+")
+        exclude.add_argument("--note", default="not in the game", help="reason, written into the row")
+        rename = commands.add_parser("rename", parents=[common], help="an item renamed by a game patch")
+        rename.add_argument("names", nargs="+", help="OLD NEW [OLD NEW ...]")
         return parser
     except Exception:
         LOGGER.exception("parser_of failed")
@@ -529,7 +788,8 @@ def parser_of():
 def main():
     args = parser_of().parse_args()
     try:
-        handlers = {"show": command_show, "rule": command_rule, "unset": command_rule, "set": command_set}
+        handlers = {"show": command_show, "rule": command_rule, "unset": command_rule, "set": command_set,
+                    "rename": command_rename, "exclude": command_exclude}
         sys.exit(handlers[args.command](args))
     except SystemExit:
         raise

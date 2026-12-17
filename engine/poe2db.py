@@ -389,6 +389,12 @@ def main():
         with open(args.structure, "rb") as handle:
             structure = tomllib.load(handle)
         repoe, poe2db = structure["repoe"], structure["poe2db"]
+        if not poe2db.get("secondary_version"):
+            # removed when RePoE caught up with 1.0 (user 2026-12-17); poe2db is used again only
+            # when RePoE lags behind a new game version
+            print("\033[91mSet [poe2db] secondary_version in structure.toml to the newest stored RePoE "
+                  "version (engine.fetch --dry-run lists them) before using poe2db again.\033[0m")
+            sys.exit(1)
         root = Path(args.project_root)
         version = POE2DB_PREFIX + args.date
         pages_folder = root / repoe["folder"] / poe2db["pages_pattern"].format(version=version)

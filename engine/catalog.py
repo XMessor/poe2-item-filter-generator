@@ -302,7 +302,7 @@ def source_note(version, structure):
     try:
         if version.startswith(POE2DB_PREFIX):
             return (f"Derived from PoE2DB ({structure['poe2db']['base_url']}, content under CC BY-NC-SA 3.0), "
-                    f"merged over the RePoE PoE2 export {structure['poe2db']['secondary_version']} "
+                    f"merged over the RePoE PoE2 export {structure['poe2db'].get('secondary_version', '(see NOTICE.md)')} "
                     f"({structure['repoe']['base_url']}). This file is shared under CC BY-NC-SA 3.0. "
                     "Game data (c) Grinding Gear Games; see NOTICE.md.")
         return (f"Derived from the RePoE PoE2 export ({structure['repoe']['base_url']}). "

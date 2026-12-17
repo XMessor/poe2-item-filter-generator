@@ -65,6 +65,11 @@ python -E -s -m engine.tune set categories.charm.border "155 155 155 255"
 ```
 
 The key (`--where`) uses the columns of the next section; a key column you leave out means empty.
+Without `--profile` (maintainers editing `config/`), `rule` changes a hand-written table (`currency`,
+`jewels_quest`, `unique`, `gold`, `catch_all`) in place, because that file is its own source; a
+generated table gets an `overrides.csv` row. Maintainer commands for game updates: `rename OLD NEW
+...` (items a patch renamed), `exclude NAME ...` (listed in the data but never dropped:
+`not_in_game.csv`, with the generated tables regenerated) and `set TABLE.KEY --remove`.
 With `--profile`, a profile without its own `overrides.csv` starts from a copy of the default rows
 (a profile file replaces the default file of the same name).
 

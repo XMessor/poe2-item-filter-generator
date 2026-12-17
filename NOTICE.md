@@ -4,7 +4,7 @@ Author: Ivan Czar (<https://www.linkedin.com/in/ivan-czar/>)
 
 The [MIT License](LICENSE.md) covers the code, configuration and documentation
 written for this project. It does not cover the game data described below, nor
-an item catalog derived from PoE2DB (CC BY-NC-SA 3.0, see below).
+the item catalogs derived from PoE2DB (CC BY-NC-SA 3.0, see below).
 
 ## Game data: Grinding Gear Games
 
@@ -32,17 +32,18 @@ removed.
   Games. This repository therefore does not redistribute RePoE's files: it ships
   a reduced catalog with only the fields the filter engine uses, and the engine
   downloads the full export from RePoE when the maintainer updates it.
-- **PoE2DB:** <https://poe2db.tw/>. Since the Path of Exile 2 1.0 release
-  (December 2026), PoE2DB is the primary item source: on release day RePoE still
-  exported the earlier game version. The engine reads PoE2DB's item class pages
+- **PoE2DB:** <https://poe2db.tw/>. From the Path of Exile 2 1.0 release
+  (2026-12-11) until RePoE exported 1.0 (2026-12-17), PoE2DB was the primary item
+  source: on release day RePoE still exported the earlier game version. The engine reads PoE2DB's item class pages
   (which bases exist, their classes, level and attribute requirements, defences)
   and merges them over a RePoE export, which supplies the fields those pages do
   not show. PoE2DB's content is available under
   [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), so
   an item catalog built from it (`data/catalog_poe2db-<date>.json`, its header
   names the source) is shared under the same license: attribution, non-commercial
-  use, share-alike. Once RePoE exports the current game version, the project
-  switches back to RePoE as its primary source. PoE2DB was also the reference for
+  use, share-alike. The filters are built from RePoE again since 2026-12-17
+  (`data/catalog_1.0.0.5.json`); the earlier PoE2DB catalog stays in `data/` so
+  that older builds can be reproduced. PoE2DB was also the reference for
   the area level of each act when the level bands were chosen, and the base type
   source of an earlier, unpublished prototype.
 - **Fextralife Path of Exile 2 Wiki:** the currency list of the same earlier
